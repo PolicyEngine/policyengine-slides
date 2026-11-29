@@ -852,7 +852,7 @@ export function MarginSlide() {
         </div>
         <div className={fps.marginLabel}>
           Cost to the budget, £bn a year
-          <span>the same pay and capital offsets netted from both</span>
+          <span>pay rise and capital gain on in both (the pay rise reaches all employees under wage cuts)</span>
         </div>
         <div className={fps.marginValue}>{margins.job.cost.toFixed(1)}</div>
         <div className={`${fps.marginValue} ${fps.marginHigh}`}>{margins.wage.cost.toFixed(1)}</div>
