@@ -163,15 +163,15 @@ export const scenarioInputs: Stat[] = [
 export const scenarioChips: Chip[] = [
   { icon: IconHourglass, text: "Out of work for the full year: no re-employment or redundancy pay (model limit: no spell length)" },
   { icon: IconLifebuoy, text: "UC only for households already flagged as claimants; no contributory JSA for the newly displaced (survey data and model limit)" },
-  { icon: IconBriefcase, text: "Employees only: the self-employed are outside the shock (as in Doorley et al.)" },
+  { icon: IconBriefcase, text: "Employees only: the self-employed are outside the shock" },
   { icon: IconDice5, text: "Who loses the job is picked at random, so we repeat it and average: 50 runs (our method; 1.85–2.25m displaced per run)" },
 ];
 
 // Slide 11: one titled card per shock; the plain line and the detail.
-export const shockCards: { title: string; plain: string; detail: string; source: string }[] = [
-  { title: "Job loss", plain: "of employees lose their job for the whole year", detail: "Central rule: higher rates in more exposed groups (four other rules later); pay and pension contributions set to zero", source: "From: Doorley et al. 2026, from Goldman Sachs; the rule by exposure is ours" },
-  { title: "Pay of those who stay", plain: "average pay rise, paid to those who keep their jobs", detail: "Groups where AI helps the worker (high θ) gain more", source: "From: Doorley et al. 2026; the split by θ is ours" },
-  { title: "Capital income", plain: "on savings interest and dividends", detail: "Return on capital 1.0% → 1.4%: +40% on this low base, +10% on a 4% base", source: "From: Doorley et al. 2026, based on Cazzaniga et al. 2024 (IMF)" },
+export const shockCards: { title: string; plain: string; detail: string }[] = [
+  { title: "Job loss", plain: "of employees lose their job for the whole year", detail: "More job losses in the groups most exposed to AI (four other rules are tested later); they lose all pay and pension contributions" },
+  { title: "Pay of those who stay", plain: "average pay rise for those who keep their jobs", detail: "Bigger rises where AI helps workers rather than replacing them (high θ)" },
+  { title: "Capital income", plain: "more income from savings interest and dividends", detail: "The return on savings rises from 1.0% to 1.4%: +40% only because the starting rate is low (from 4% it would be +10%)" },
 ];
 
 export const scenarioCaveats: Point[] = [
