@@ -443,7 +443,7 @@ export const parts = [
     icon: IconGitCompare,
     title: "Backup",
     short: "Backup",
-    text: "The models compared, known limits, routes in",
+    text: "PolicyEngine, the IPPR model and UKMOD compared",
   },
 ] as const;
 
@@ -1569,12 +1569,18 @@ export const rulesCompare: CompareRow[] = [
     step: 3,
   },
 ];
-// The one comparison slide: the rows that matter most, from both tables.
-const pick = (rows: CompareRow[], labels: string[]) => labels.map((label) => rows.find((row) => row.label === label)!);
+// The one comparison slide: six rows, each cell cut to a few words. The full
+// cells, with their sources, are dataCompare and rulesCompare above.
+const byLabel = (rows: CompareRow[], label: string) => rows.find((row) => row.label === label)!.icon;
 export const compareRows: CompareRow[] = [
-  ...pick(dataCompare, ["Base survey", "Top incomes", "Benefit take-up", "Weights and effective sample"]),
-  ...pick(rulesCompare, ["Licence and maintainer", "Behaviour"]),
-].map((row) => ({ ...row, step: 1 }));
+  { icon: byLabel(dataCompare, "Base survey"), label: "Base survey", cells: ["FRS 2024–25", "FRS and HBAI 2024–25", "FRS 2024–25, since June 2026"], step: 1 },
+  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI incomes added", "HBAI incomes", "Optional HBAI extension"], step: 1 },
+  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Drawn at build, to DWP and HMRC", "Calibrated to DWP and HMRC", "Official rates, editable"], step: 1 },
+  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Fitted to 1,536 official targets", "RF reweights projection years", "FRS grossing weights"], step: 1 },
+  { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Open source (AGPL, MIT)", "Licensed for a fee", "Free (EUPL; CC BY-NC-ND)"], step: 1 },
+  { icon: byLabel(rulesCompare, "Behaviour"), label: "Behaviour", cells: ["Two responses on by default", "Static", "Static; add-on available"], step: 1 },
+];
+export const compareShortHeads = ["PolicyEngine UK", "IPPR model, as RF uses it", "UKMOD"];
 
 
 // ---------- Slide 8: calibration ----------
@@ -1893,10 +1899,16 @@ export const optionsFoot =
 
 // ---------- Slide 19: a possible pilot ----------
 export const pilotFlow = [
-  { icon: IconTargetArrow, title: "Choose", text: "One published chart and its definitions" },
-  { icon: IconRefresh, title: "Reproduce", text: "The same measures, year and income definition in PolicyEngine" },
-  { icon: IconArrowsSplit, title: "Reconcile", text: "Split each difference into data, rules, take-up and uprating" },
-  { icon: IconBook, title: "Decide", text: "A short note on what matched, what did not and what it would take" },
+  { icon: IconTargetArrow, title: "Choose", text: "One RF chart" },
+  { icon: IconRefresh, title: "Reproduce", text: "Same measures and year" },
+  { icon: IconArrowsSplit, title: "Reconcile", text: "Explain each difference" },
+  { icon: IconBook, title: "Decide", text: "What it would take" },
+];
+
+export const pilotRoles: TileItem[] = [
+  { icon: IconFileDescription, title: "RF brings", text: "The chart, its definitions and a reviewer" },
+  { icon: IconCode, title: "PolicyEngine brings", text: "The run, the code and a reconciliation note" },
+  { icon: IconReceiptTax, title: "A possible first chart", text: "Spread thin, Fig 8 (Autumn Budget 2026)" },
 ];
 
 export const pilotBrings = {

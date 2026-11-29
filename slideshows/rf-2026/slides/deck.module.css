@@ -3278,3 +3278,108 @@
 .offerGrid .tile {
   align-items: flex-start;
 }
+
+/* Energy slide: link pills and the note, on one row under a hairline. */
+.energyFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 1) calc(var(--u) * 2);
+  border-top: 1px solid var(--line);
+  padding-top: calc(var(--u) * 1);
+}
+.linkPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.8);
+}
+.linkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.5);
+  border: 1px solid color-mix(in srgb, var(--pe-teal) 35%, white);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pe-teal) 6%, white);
+  padding: calc(var(--u) * 0.45) calc(var(--u) * 1.1);
+  color: var(--pe-teal-dark);
+  font-size: calc(var(--u) * 1.2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.linkPill:hover {
+  background: color-mix(in srgb, var(--pe-teal) 14%, white);
+}
+.linkPill svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.energyNote {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.5);
+  color: var(--color-gray-500);
+  font-size: calc(var(--u) * 1.15);
+}
+.energyNote svg {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  color: var(--color-gray-400);
+}
+
+/* Pilot slide: who brings what, under the flow. */
+.pilotRoles {
+  border-top: 1px solid var(--line);
+  padding-top: calc(var(--u) * 1.2);
+}
+
+/* The comparison slide: a light grid, PolicyEngine's column tinted. */
+.cmp {
+  display: grid;
+  grid-template-columns: 1.1fr 1.5fr 1.5fr 1.5fr;
+  column-gap: calc(var(--u) * 0.8);
+  align-items: stretch;
+}
+.cmpHead {
+  border-radius: calc(var(--u) * 0.5) calc(var(--u) * 0.5) 0 0;
+  padding: calc(var(--u) * 0.6) calc(var(--u) * 0.9);
+  background: var(--color-gray-100);
+  color: var(--pe-dark);
+  font-size: calc(var(--u) * 1.25);
+  font-weight: 700;
+}
+.cmpHeadPe {
+  background: var(--pe-teal);
+  color: white;
+}
+.cmpLabel {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.6);
+  border-top: 1px solid var(--line);
+  padding: calc(var(--u) * 0.75) 0;
+  color: var(--pe-dark);
+  font-size: calc(var(--u) * 1.25);
+  font-weight: 600;
+}
+.cmpLabel svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  color: var(--pe-teal);
+}
+.cmpCell {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: calc(var(--u) * 0.75) calc(var(--u) * 0.9);
+  color: var(--color-gray-700);
+  font-size: calc(var(--u) * 1.25);
+  line-height: 1.3;
+}
+.cmpCellPe {
+  background: color-mix(in srgb, var(--pe-teal) 7%, white);
+  color: var(--pe-dark);
+  font-weight: 500;
+}

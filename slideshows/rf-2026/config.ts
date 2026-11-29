@@ -9,7 +9,6 @@ import {
   DataCompareSlide,
   EnergySlide,
   InBriefSlide,
-  LimitsSlide,
   MicrocosmBuildSlide,
   ModelSlide,
   OffersSlide,
@@ -17,16 +16,15 @@ import {
   AdaptSlide,
   PilotSlide,
   QuestionsSlide,
-  RoutesSlide,
   RulesSlide,
   TitleSlide,
   WhoSlide,
   whole,
 } from "./slides";
 
-// 21 slides: 18 in four parts, then three backup slides, shown by the part tracker along the top of each
+// 19 slides: 18 in four parts, then one backup slide, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
-// meaning (slide 16, the first project); reference slides,
+// meaning (none at present); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
 // "builds" reveal their content in steps when presented live;
 // "exportBuilds: 1" gives each one page in a PDF export, where every step is
@@ -60,13 +58,11 @@ export const rf2026Config: SlideshowConfig = {
     whole(OffersSlide),
     whole(AdaptSlide),
     whole(EnergySlide),
-    { component: PilotSlide, builds: 3, exportBuilds: 1 },
+    whole(PilotSlide),
     // Part 4. Questions.
     QuestionsSlide,
     ClosingSlide,
     // Backup.
     whole(DataCompareSlide),
-    LimitsSlide,
-    whole(RoutesSlide),
   ],
 };

@@ -5,8 +5,7 @@ import {
   IconBrandGithub,
   IconExternalLink,
   IconFileCode,
-  IconHandStop,
-  IconLink,
+  IconInfoCircle,
   IconMail,
   IconWorld,
   type Icon,
@@ -17,6 +16,8 @@ import { speakers } from "@/lib/speakers";
 import { SlideshowProvider, useSlideshowContextSafe } from "@/components/core/SlideshowContext";
 import {
   breakdowns,
+  compareShortHeads,
+  pilotRoles,
   offers,
   adaptGroups,
   compareRows,
@@ -25,7 +26,6 @@ import {
   microcosmFootItems,
   modelFootItems,
   rfMethodFootItems,
-  routesFootItems,
   budgetRunLabel,
   budgetTabs,
   budgetViews,
@@ -34,22 +34,17 @@ import {
   compareHeads,
   coverage,
   energy,
-  knownLimits,
   microcosmFlow,
   microcosmResult,
   modelFlow,
-  notClaimed,
   notFound,
   options,
   parts,
-  pilotBrings,
-  pilotCandidates,
   pilotFlow,
   questions,
   rfMethod,
   rfReports,
   rfReportsFoot,
-  routes,
   rulesCode,
   rulesCompare,
   rulesEntities,
@@ -878,17 +873,22 @@ export function EnergySlide() {
           <p className={styles.runLabel}>{energy.runLabel}</p>
         </Reveal>
       </div>
-      <Reveal step={2} className={styles.linkRow}>
-        <a href={sources.energyDiscount.href} target="_blank" rel="noopener noreferrer" className="pointer-events-auto" onClick={(event) => event.stopPropagation()}>
-          <IconLink stroke={1.8} aria-hidden="true" />
-          policyengine.org/uk/targeted-energy-discount
-        </a>
-        <a href={sources.energyCode.href} target="_blank" rel="noopener noreferrer" className="pointer-events-auto" onClick={(event) => event.stopPropagation()}>
-          <IconBrandGithub stroke={1.8} aria-hidden="true" />
-          github.com/PolicyEngine/uk-energy-reforms
-        </a>
+      <Reveal step={2} className={styles.energyFoot}>
+        <div className={styles.linkPills}>
+          <a href={sources.energyDiscount.href} target="_blank" rel="noopener noreferrer" className={`${styles.linkPill} pointer-events-auto`} onClick={(event) => event.stopPropagation()}>
+            <IconExternalLink stroke={1.8} aria-hidden="true" />
+            Open the dashboard
+          </a>
+          <a href={sources.energyCode.href} target="_blank" rel="noopener noreferrer" className={`${styles.linkPill} pointer-events-auto`} onClick={(event) => event.stopPropagation()}>
+            <IconBrandGithub stroke={1.8} aria-hidden="true" />
+            Analysis code
+          </a>
+        </div>
+        <p className={styles.energyNote}>
+          <IconInfoCircle stroke={1.75} aria-hidden="true" />
+          {energy.foot}
+        </p>
       </Reveal>
-      <Foot step={2}>{energy.foot}</Foot>
     </Frame>
   );
 }
@@ -928,10 +928,30 @@ export function DataCompareSlide() {
     <Frame
       section="compare"
       title="PolicyEngine, the IPPR model and UKMOD"
-      scale={0.95}
-      subtitle="Six points of comparison, from published sources"
+      scale={1.15}
+      subtitle="Six points of comparison, from published sources; please correct us on the IPPR model"
     >
-      <CompareTable rows={compareRows} />
+      <div className={styles.cmp}>
+        <span />
+        {compareShortHeads.map((head, index) => (
+          <span key={head} className={`${styles.cmpHead} ${index === 0 ? styles.cmpHeadPe : ""}`}>
+            {head}
+          </span>
+        ))}
+        {compareRows.map((row) => (
+          <Fragment key={row.label}>
+            <span className={styles.cmpLabel}>
+              <row.icon stroke={1.75} aria-hidden="true" />
+              {row.label}
+            </span>
+            {row.cells.map((cell, index) => (
+              <span key={index} className={`${styles.cmpCell} ${index === 0 ? styles.cmpCellPe : ""}`}>
+                {cell}
+              </span>
+            ))}
+          </Fragment>
+        ))}
+      </div>
     </Frame>
   );
 }
@@ -1031,67 +1051,7 @@ export function CalibrationSlide() {
 
 // ---------- 20. What we do not claim ----------
 
-export function LimitsSlide() {
-  return (
-    <Frame section="compare" title="What we do not claim, and known limits" scale={1.3} subtitle="What has and has not been tested">
-      <div className={styles.limits}>
-        <div className={styles.limitCol}>
-          <p className={`${styles.rowLabel} ${styles.footItem}`}>
-            <IconHandStop stroke={1.75} aria-hidden="true" />
-            Not claimed
-          </p>
-          <Bullets items={notClaimed} />
-        </div>
-        <div className={styles.limitCol}>
-          <p className={`${styles.rowLabel} ${styles.footItem}`}>
-            <IconAlertTriangle stroke={1.75} aria-hidden="true" />
-            Known limits
-          </p>
-          <Bullets items={knownLimits} />
-        </div>
-      </div>
-    </Frame>
-  );
-}
-
 // ---------- 21. Routes in ----------
-
-export function RoutesSlide() {
-  return (
-    <Frame
-      section="compare"
-      title="Four routes in: web app, connector, plugin, Python"
-      scale={1.15}
-      subtitle="From a web page to a prompt to code"
-    >
-      <div className={`${styles.cards} ${styles.cardsBoxed}`} style={{ gridTemplateColumns: "repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr)" }}>
-        {routes.map((route, index) => (
-          <Reveal key={route.title} step={index + 1} ghost className={`${styles.card} ${styles.cardCompact}`}>
-            <div className={styles.cardHead}>
-              <Badge icon={route.icon} size="large" />
-              <StatusTag tag={route.tag} />
-            </div>
-            <h2>{route.title}</h2>
-            <p>{route.text}</p>
-            {"code" in route && route.code && (
-              <div className={styles.codeLines}>
-                {route.code.map((line) => (
-                  <code key={line}>{line}</code>
-                ))}
-              </div>
-            )}
-            {"extra" in route && route.extra && (
-              <div className={styles.cardNote}>
-                {route.extra.text}
-              </div>
-            )}
-          </Reveal>
-        ))}
-      </div>
-      <FootItems step={4} items={routesFootItems} />
-    </Frame>
-  );
-}
 
 // ---------- 22. Options ----------
 
@@ -1154,26 +1114,14 @@ export function PilotSlide() {
   return (
     <Frame
       section="uses"
-      title="A first project: one RF chart, side by side"
-      scale={0.92}
-      subtitle="Reproduce one Resolution Foundation chart in PolicyEngine and explain as much of the difference as we can"
+      title="A suggested pilot project, together"
+      scale={1.15}
+      subtitle="Reproduce one RF chart in PolicyEngine and explain the difference"
     >
       <Flow steps={pilotFlow} />
-      <Reveal step={2} className={`${styles.cards} ${styles.cardsOpen}`} style={columns(2)}>
-        <div className={`${styles.card} ${styles.cardCompact}`}>
-          <p className={styles.rowLabel}>RF brings</p>
-          <Bullets items={pilotBrings.rf} />
-        </div>
-        <div className={`${styles.card} ${styles.cardCompact}`}>
-          <p className={styles.rowLabel}>PolicyEngine brings</p>
-          <Bullets items={pilotBrings.pe} />
-        </div>
-      </Reveal>
-      <Reveal step={3} className={styles.candidates}>
-        {pilotCandidates.map((item) => (
-          <Mini key={item.title} icon={item.icon} title={item.title} text={item.text} />
-        ))}
-      </Reveal>
+      <div className={styles.pilotRoles}>
+        <Tiles items={pilotRoles} count={3} />
+      </div>
     </Frame>
   );
 }
