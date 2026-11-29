@@ -34,7 +34,7 @@ import {
 // ministry runs the deck from its own machine, so it goes to them as a PDF
 // export: no slide has build steps; slide 27 embeds a live dashboard (a screenshot in the PDF).
 export const fpsBerlin2026Config: SlideshowConfig = {
-  id: "fps-berlin-2026",
+  id: "berlin-2026",
   title: "Who bears the AI shock?",
   description:
     "The distributional and fiscal incidence in the UK of an AI-driven labour-market shock: who loses the job, how the loss arrives, and what the tax-benefit system absorbs.",
