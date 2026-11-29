@@ -692,7 +692,7 @@ export function CentralSlide() {
   const pct = (value: number) => `${(Math.abs(value) / top) * 100}%`;
   const afterWage = top + channels[1].value;
   return (
-    <Frame section="central" title="£7.3bn a year: what is left after much larger flows cancel out" subtitle="A scenario, not a forecast. Central case: job losses follow exposure; 2027–28, average of 50 runs" scale={0.86}>
+    <Frame section="central" title="£7.3bn a year: what is left after much larger flows cancel out" subtitle="A scenario, not a forecast. Central case: the exposure-proportional rule, one of five tested on slide 18 (2027–28, average of 50 runs)" scale={0.86}>
       <Stats items={central} small />
       <Chips items={centralChips} />
       <div>
@@ -727,7 +727,7 @@ export function CentralSlide() {
           </div>
           <p className={fps.wfLabel}>
             Net cost
-            <span>average of 20 runs</span>
+            <span>these 20 runs; all 50 give 7.3</span>
           </p>
           <div className={fps.wfTrack}>
             <div className={`${fps.wfBar} ${fps.wfNet}`} style={{ left: 0, width: pct(7.2) }}>

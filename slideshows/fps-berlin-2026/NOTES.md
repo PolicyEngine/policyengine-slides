@@ -164,7 +164,7 @@ interval.
 **13. Central case.** 2.04 million displaced, £7.3bn a year, poverty +2.4
 points, Gini +1.8. The £7.3bn nets £42.5bn of displacement cost against
 about £18bn from each offsetting channel, so the sign depends on the offset
-assumptions. Read the qualifier line: the cost and the poverty rise both assume a
+assumptions. If asked why the chart says 7.2: the channel split needs extra runs, so it uses 20 of the 50 runs, whose average is £7.2bn; the bars add to 7.1 because the channels interact by about £0.1bn. Read the qualifier line: the cost and the poverty rise both assume a
 full year out of work, and shorter spells lower both (the cost breaks
 even at 9.5 months or less); +0.82
 on the relative line; +1.99 with full take-up and JSA. Then say: "In a
