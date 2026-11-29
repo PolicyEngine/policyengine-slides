@@ -553,6 +553,10 @@
   max-height: calc(var(--u0) * 31);
 }
 
+.figureTight .figure img {
+  max-height: calc(var(--u0) * 28);
+}
+
 .kpiInline {
   display: grid;
   grid-template-columns: calc(var(--u) * 16) minmax(0, 1fr);

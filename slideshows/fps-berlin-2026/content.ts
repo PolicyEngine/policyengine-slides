@@ -267,11 +267,11 @@ export const incidenceRows: {
 ];
 
 export const incidenceRules: Point[] = [
-  { icon: IconUsers, lead: "Uniform: £1.9bn", text: "Every employee equally likely to lose the job" },
-  { icon: IconSchool, lead: "Junior-concentrated: £7.0bn", text: "Under-25s more likely, within each occupation group" },
-  { icon: IconChartBar, lead: "Exposure-proportional (central): £7.3bn", text: "More likely in the groups most exposed to AI" },
-  { icon: IconTrendingDown, lead: "Expertise compression: £11.3bn", text: "High earners in exposed groups twice as likely (our choice)" },
-  { icon: IconCoins, lead: "Top-loaded: £27.7bn", text: "Strongly tilted towards high earners: an extreme case" },
+  { icon: IconUsers, lead: "Uniform: £1.9bn", text: "Everyone equally likely" },
+  { icon: IconSchool, lead: "Junior-concentrated: £7.0bn", text: "Under-25s more likely" },
+  { icon: IconChartBar, lead: "Exposure-proportional: £7.3bn", text: "Central: most exposed groups more likely" },
+  { icon: IconTrendingDown, lead: "Expertise compression: £11.3bn", text: "Exposed high earners twice as likely" },
+  { icon: IconCoins, lead: "Top-loaded: £27.7bn", text: "Strongly tilted to high earners" },
 ];
 
 export const incidenceChips: Chip[] = [

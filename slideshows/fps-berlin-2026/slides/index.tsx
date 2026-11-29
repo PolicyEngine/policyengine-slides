@@ -47,7 +47,6 @@ import {
   imputationLegend,
   imputationPoints,
   imputationTex,
-  incidenceChips,
   incidenceRules,
   decompositionPoints,
   gridPoints,
@@ -824,19 +823,16 @@ export function IncidenceSlide() {
       subtitle="The same 2.04m job losses, shared out by five different rules (average of 50 runs)"
       scale={0.82}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.1fr)", gap: "calc(var(--u) * 3)", alignItems: "center" }}>
+      <div className={fps.figureTight}>
         <Figure
-          src="/images/fps-berlin-2026/incidence_cost_poverty.png"
-          width={964}
-          height={800}
-          alt="Cost to the budget against the rise in absolute poverty for each of the five rules"
+          src="/images/fps-berlin-2026/incidence_families.png"
+          width={2179}
+          height={915}
+          alt="Left: share displaced by decile under five rules. Right: cost to the budget against the rise in absolute poverty for each rule."
           caption=""
         />
-        <div style={{ display: "grid", gap: "calc(var(--u) * 2)" }}>
-          <Points items={incidenceRules} head="Who is more likely to lose the job: cost to the budget" />
-          <Chips items={incidenceChips} />
-        </div>
       </div>
+      <Points items={incidenceRules} cols={5} />
     </Frame>
   );
 }
