@@ -17,12 +17,13 @@ import { speakers } from "@/lib/speakers";
 import { SlideshowProvider, useSlideshowContextSafe } from "@/components/core/SlideshowContext";
 import {
   breakdowns,
+  offers,
+  adaptGroups,
   compareRows,
   calibrationPages,
   stepsGroups,
   microcosmFootItems,
   modelFootItems,
-  optionsFootItems,
   rfMethodFootItems,
   routesFootItems,
   budgetRunLabel,
@@ -33,7 +34,6 @@ import {
   compareHeads,
   coverage,
   energy,
-  inBrief,
   knownLimits,
   microcosmFlow,
   microcosmResult,
@@ -357,7 +357,7 @@ export function TitleSlide() {
 
 export function InBriefSlide() {
   return (
-    <Frame section="intro" title="Outline" scale={1.15} subtitle="Five parts, then discussion">
+    <Frame section="intro" title="Outline" scale={1.15} subtitle="Four parts, then discussion; backup slides at the end">
       <ol className={styles.agenda}>
         {parts.map((part, index) => (
           <li key={part.key} className={styles.enter} style={enter(index)}>
@@ -1059,7 +1059,7 @@ export function LimitsSlide() {
 export function RoutesSlide() {
   return (
     <Frame
-      section="next"
+      section="compare"
       title="Four routes in: web app, connector, plugin, Python"
       scale={1.15}
       subtitle="From a web page to a prompt to code"
@@ -1098,10 +1098,10 @@ export function RoutesSlide() {
 export function OptionsSlide() {
   return (
     <Frame
-      section="next"
-      title="Three ways the Resolution Foundation could use PolicyEngine"
-      scale={0.94}
-      subtitle="Options for discussion; none depends on the others"
+      section="uses"
+      title="Three ways to work together"
+      scale={1.15}
+      subtitle="For discussion; they can be combined"
     >
       <div className={`${styles.cards} ${styles.cardsBoxed}`} style={columns(3)}>
         {options.map((item, index) => (
@@ -1121,7 +1121,29 @@ export function OptionsSlide() {
           </Reveal>
         ))}
       </div>
-      <FootItems step={3} label="C would also need:" items={optionsFootItems} />
+    </Frame>
+  );
+}
+
+export function OffersSlide() {
+  return (
+    <Frame section="uses" title="What PolicyEngine offers" scale={1.4} subtitle="Whichever way RF chooses">
+      <div className={styles.offerGrid}>
+        <Tiles items={offers} count={4} />
+      </div>
+    </Frame>
+  );
+}
+
+export function AdaptSlide() {
+  return (
+    <Frame
+      section="uses"
+      title="Adapting PolicyEngine to RF’s projections"
+      scale={1.1}
+      subtitle="What is ready, what we would build together, and what stays with RF"
+    >
+      <StatusColumns groups={adaptGroups} />
     </Frame>
   );
 }
@@ -1131,8 +1153,8 @@ export function OptionsSlide() {
 export function PilotSlide() {
   return (
     <Frame
-      section="next"
-      title="A possible pilot: one published analysis, side by side"
+      section="uses"
+      title="A first project: one RF chart, side by side"
       scale={0.92}
       subtitle="Reproduce one Resolution Foundation chart in PolicyEngine and explain as much of the difference as we can"
     >
@@ -1160,15 +1182,7 @@ export function PilotSlide() {
 
 export function QuestionsSlide() {
   return (
-    <Frame section="next" title="Questions for discussion" scale={0.92} subtitle="Our reading so far, and where we need RF’s view">
-      <div className={`${styles.answers} ${styles.answersTop}`}>
-        <p className={styles.rowLabel}>Our reading so far, for you to correct</p>
-        <div className={styles.briefRow} style={columns(inBrief.length)}>
-          {inBrief.map((answer) => (
-            <Mini key={answer.label} icon={answer.icon} title={answer.label} text={answer.text} />
-          ))}
-        </div>
-      </div>
+    <Frame section="next" title="Questions for discussion" scale={1.05} subtitle="Where we need RF’s view">
       <ol className={styles.questions}>
         {questions.map((question, index) => (
           <li key={question.text} className={styles.question}>

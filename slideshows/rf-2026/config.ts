@@ -12,18 +12,19 @@ import {
   LimitsSlide,
   MicrocosmBuildSlide,
   ModelSlide,
+  OffersSlide,
   OptionsSlide,
+  AdaptSlide,
   PilotSlide,
   QuestionsSlide,
   RoutesSlide,
   RulesSlide,
-  StepsSlide,
   TitleSlide,
   WhoSlide,
   whole,
 } from "./slides";
 
-// 20 slides in five parts, shown by the part tracker along the top of each
+// 21 slides: 18 in four parts, then three backup slides, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
 // meaning (slides 17 and 18); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
@@ -54,17 +55,18 @@ export const rf2026Config: SlideshowConfig = {
     CalibrationDashboardSlide,
     whole(BreakdownsSlide),
     BudgetDashboardSlide,
-    // Part 3. The Resolution Foundation's uses.
-    whole(StepsSlide),
+    // Part 3. Working together.
+    whole(OptionsSlide),
+    whole(OffersSlide),
+    whole(AdaptSlide),
     whole(EnergySlide),
-    // Part 4. Checks.
-    whole(DataCompareSlide),
-    LimitsSlide,
-    // Part 5. Routes in and a possible pilot.
-    whole(RoutesSlide),
-    { component: OptionsSlide, builds: 3, exportBuilds: 1 },
     { component: PilotSlide, builds: 3, exportBuilds: 1 },
+    // Part 4. Questions.
     QuestionsSlide,
     ClosingSlide,
+    // Backup.
+    whole(DataCompareSlide),
+    LimitsSlide,
+    whole(RoutesSlide),
   ],
 };

@@ -426,24 +426,24 @@ export const parts = [
   },
   {
     key: "uses",
-    icon: IconFileSearch,
-    title: "The Resolution Foundation’s research",
-    short: "RF’s uses",
-    text: "RF’s projection steps, mapped to PolicyEngine",
+    icon: IconHeartHandshake,
+    title: "Working together",
+    short: "Working together",
+    text: "Three ways to work together, what we offer, a first project",
+  },
+  {
+    key: "next",
+    icon: IconMessageQuestion,
+    title: "Questions",
+    short: "Questions",
+    text: "For discussion",
   },
   {
     key: "compare",
     icon: IconGitCompare,
-    title: "Checks",
-    short: "Checks",
-    text: "The models compared, known limits",
-  },
-  {
-    key: "next",
-    icon: IconRoute,
-    title: "Routes in and a possible pilot",
-    short: "Next steps",
-    text: "Options and questions",
+    title: "Backup",
+    short: "Backup",
+    text: "The models compared, known limits, routes in",
   },
 ] as const;
 
@@ -1809,33 +1809,73 @@ export const routesFoot =
   "Web app: no data access. Python: an access token for Microcosm UK (FRS-derived). Code and outputs reviewable like any script.";
 
 // ---------- Slide 18: three options ----------
+// What PolicyEngine can offer RF: each line is something that exists
+// today or is open work in our repositories; no prices, dates or
+// commitments. Training follows grant 1's listed areas (Nuffield page).
+export const offers: TileItem[] = [
+  { icon: IconLockOpen, title: "Open model and code", text: "Rules, data pipeline and tests, all public" },
+  { icon: IconDatabase, title: "Microcosm UK data", text: "National and local-area files, by token" },
+  { icon: IconBrandPython, title: "Python and AI tools", text: "policyengine.py; a Claude Code plugin" },
+  { icon: IconPuzzle, title: "Features RF needs", text: "Built in the open, for everyone to use" },
+  { icon: IconSchool, title: "Training", text: "Sessions for analysts new to the model" },
+  { icon: IconGitCompare, title: "Joint checks", text: "One RF result reproduced and reconciled" },
+  { icon: IconChartBar, title: "Dashboards", text: "Budgets by constituency, age and income" },
+  { icon: IconMessageChatbot, title: "Direct support", text: "A named contact in the team" },
+];
+
+// Adapting PolicyEngine to RF's projections: the steps of slide 12's earlier
+// version, regrouped by who would do what (sources as stepsTable).
+export const adaptGroups: StatusGroup[] = [
+  {
+    tag: tag("Ready now", "built"),
+    items: [
+      { icon: IconTrendingUp, title: "OBR uprating", text: "October 2026 forecast, to 2031–32" },
+      { icon: IconShoppingCart, title: "VAT and fuel duty", text: "Other duties partial" },
+      { icon: IconUsers, title: "HBAI measures", text: "Four poverty measures; deciles" },
+      { icon: IconHome, title: "Benefit rules", text: "Including the LHA freeze" },
+    ],
+  },
+  {
+    tag: tag("Build together", "caution"),
+    items: [
+      { icon: IconScale, title: "Future-year weights", text: "Today one year, 2025" },
+      { icon: IconHeartHandshake, title: "Take-up per run", text: "Today drawn at build" },
+      { icon: IconCalendarStats, title: "Earlier-policy baseline", text: "For a Parliament’s impact" },
+      { icon: IconUsers, title: "Poverty closer to HBAI", text: "Below HBAI after calibration (slide 8)" },
+    ],
+  },
+  {
+    tag: tag("Stays with RF", "muted"),
+    items: [
+      { icon: IconChartLine, title: "Anchoring to outturn", text: "Or added as an option" },
+      { icon: IconFileDescription, title: "RF’s own assumptions", text: "Set as parameters in a run" },
+    ],
+  },
+];
+
 export const options = [
   {
     icon: IconWorld,
-    title: "A. Use what is public",
+    title: "A. Use our public tools",
     rows: [
-      { label: "What it is", text: "Web app, dashboards and analyses as a second source" },
-      { label: "What it needs", text: "No data access, no code" },
-      { label: "What it gives", text: "A quick cross-check" },
+      { label: "What it is", text: "The web app, Budget dashboards and published analyses, as a second source" },
+      { label: "What it needs", text: "Nothing: no data access, no code" },
     ],
   },
   {
     icon: IconArrowsSplit,
-    title: "B. PolicyEngine runs, RF specifies",
+    title: "B. Analyses together",
     rows: [
-      { label: "What it is", text: "RF specifies; PolicyEngine runs it and returns tables and code" },
-      { label: "What it needs", text: "A specification; time to review" },
-      { label: "What it gives", text: "A side-by-side and a first reconciliation" },
+      { label: "What it is", text: "RF specifies an analysis; PolicyEngine runs it and returns tables and code" },
+      { label: "What it needs", text: "A specification, and time to review the results" },
     ],
   },
   {
     icon: IconCode,
-    title: "C. RF runs it",
+    title: "C. Run it in-house",
     rows: [
-      { label: "What it is", text: "RF analysts run it, in Python or with an AI assistant" },
-      { label: "What it needs", text: "A token, a data route and the missing steps" },
-      { label: "What it costs", text: "A break in RF’s series; past figures reconciled" },
-      { label: "What it gives", text: "Open code, local-area outputs, changes by pull request" },
+      { label: "What it is", text: "RF’s analysts run PolicyEngine, in Python or with an AI assistant" },
+      { label: "What it needs", text: "Data access, onboarding, and the steps on the next slides" },
     ],
   },
 ];
@@ -1886,12 +1926,12 @@ export const pilotCandidates = [
 
 // ---------- Slide 20: questions ----------
 export const questions = [
-  { icon: IconFileSearch, text: "Which of RF’s analyses would matter most in PolicyEngine?" },
-  { icon: IconGitCompare, text: "Which analysis is most worth reproducing side by side?" },
+  { icon: IconRoute, text: "Which way of working suits RF: public tools, joint analyses or in-house?" },
+  { icon: IconTargetArrow, text: "Which analysis is most worth trying first?" },
   { icon: IconArrowsSplit, text: "Which projection steps would stay in RF’s own code?" },
-  { icon: IconTargetArrow, text: "What agreement, against which benchmark, would you want to see?" },
+  { icon: IconCircleCheck, text: "What would RF need to see to trust the results?" },
   { icon: IconDatabase, text: "How could RF hold FRS-derived data such as Microcosm UK?" },
-  { icon: IconMessageQuestion, text: "Which route in suits RF, and should a pilot’s code be public?" },
+  { icon: IconUsers, text: "Who at RF would use it, and what support would help?" },
 ];
 
 // ---------- Slide 21: closing ----------

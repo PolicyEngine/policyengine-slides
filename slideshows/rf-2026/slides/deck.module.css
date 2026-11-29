@@ -3270,3 +3270,11 @@
   line-height: 1.2;
   text-align: center;
 }
+
+/* Slide 13: the offer tiles, spread over the slide. */
+.offerGrid .tiles {
+  row-gap: calc(var(--u) * 2.4);
+}
+.offerGrid .tile {
+  align-items: flex-start;
+}
