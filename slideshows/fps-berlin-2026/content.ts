@@ -280,9 +280,9 @@ export const marginChips: Chip[] = [
 ];
 
 export const marginWhy: Point[] = [
-  { icon: IconReceiptTax, lead: "Wage cuts hit the marginal rate", text: "Each £1 cut loses tax at the worker's marginal rate; UC rises for claimants" },
-  { icon: IconWallet, lead: "Job loss takes whole earnings", text: "Including the tax-free allowance; extra UC is less than the tax lost" },
-  { icon: IconUserMinus, lead: "Job loss concentrates the loss", text: "The loss lands on fewer households, and more of them fall below the poverty line" },
+  { icon: IconReceiptTax, lead: "Wage cuts: every £1 cut was taxed", text: "At the worker's top rate (often 40p), so the budget loses more per £1" },
+  { icon: IconWallet, lead: "Job loss: part of the lost pay was never taxed", text: "The first £12,570 is tax-free, so less tax is lost per £1; UC adds a little back" },
+  { icon: IconUserMinus, lead: "Job loss: the loss falls on fewer households", text: "Each loses all their pay, so more of them fall below the poverty line" },
 ];
 
 // Table 6 (tab:breakeven) and the take-up paragraph of Section 4.5.

@@ -850,11 +850,11 @@ export function MarginSlide() {
         <div />
         <div className={fps.marginHead}>
           <Badge icon={IconUserMinus} size="small" />
-          Job loss
+          Job loss (the central case)
         </div>
         <div className={fps.marginHead}>
           <Badge icon={IconArrowsSplit} size="small" />
-          Wage cuts
+          Wage cuts instead (same loss)
         </div>
         <div className={fps.marginLabel}>
           Cost to the budget, £bn a year
@@ -875,7 +875,7 @@ export function MarginSlide() {
         <div className={fps.marginValue}>{margins.job.perPound}p</div>
         <div className={`${fps.marginValue} ${fps.marginHigh}`}>{margins.wage.perPound}p</div>
       </div>
-      <Points items={marginWhy} cols={3} />
+      <Points items={marginWhy} cols={3} head="Why the two differ" />
     </Frame>
   );
 }
