@@ -1,12 +1,12 @@
 # PolicyEngine UK and the Resolution Foundation's modelling, 30 November 2026
 
-21 slides at `/slides/rf-2026`, for a meeting with the Resolution
+19 slides at `/slides/rf-2026`, for a meeting with the Resolution
 Foundation. The deck is public: anyone with the link can open it, and this
 folder is public on GitHub, so everything here is written to be read
 publicly.
 
 Four parts, shown by the part tracker along the top of every slide, then
-three backup slides after the closing slide; there are no divider slides.
+one backup slide after the closing slide; there are no divider slides.
 Slides carry little text: icon tiles, columns and one table. Presenter
 notes, with the full wording and source behind every tile, are in
 [NOTES.md](NOTES.md).
@@ -37,7 +37,7 @@ notes, with the full wording and source behind every tile, are in
 14. Adapting PolicyEngine to RF's projections (ready now; build together;
     could stay with RF)
 15. An RF proposal already modelled: the targeted energy bill discount
-16. A first project: one RF chart, side by side
+16. A suggested pilot project, together
 
 4 · Questions
 
@@ -46,14 +46,12 @@ notes, with the full wording and source behind every tile, are in
 
 Backup
 
-19. PolicyEngine, the IPPR model and UKMOD (six rows)
-20. What we do not claim, and known limits
-21. Four routes in: web app, connector, plugin, Python
+19. PolicyEngine, the IPPR model and UKMOD (six short rows)
 
 The spoken path, about 10 minutes, is 1, 2, 3, 4, 8, 12, 13, 14, 16 and
 17; slides 12 to 16 take most of it. The other slides before 17 are clicked
 through on the way, a live look at slide 9 is optional, and the backup
-slides are shown only if asked. NOTES.md has the timings and checkpoints.
+slide is shown only if asked. NOTES.md has the timings and checkpoints.
 
 ## Files
 
@@ -76,12 +74,12 @@ slides are shown only if asked. NOTES.md has the timings and checkpoints.
   certified national build of 22 November 2026 (b891aa69, policyengine.py
   6.20.3), with the local-area build of 23 November (7081d968), as the
   public calibration dashboard reports it.
-- **Untargeted checks against HBAI (slides 8, 14, 20)**: microcosm#1334
+- **Untargeted checks against HBAI (slide 8 and the notes to 14 and 19)**: microcosm#1334
   (19 October build) and microcosm#1710 (22 November build, children).
 - **Rule-base counts (slide 5)**: policyengine-uk 2.179.0, from the BIST
   deck; the programme registry line from `programs.yaml` at 2.180.0.
 - **Coverage (slide 6)**: `programs.yaml` at policyengine-uk 2.180.0.
-- **What the code does today (slides 14 and 21, and the notes to 14)**:
+- **What the code does today (slide 14 and the notes to 12 and 14)**:
   code read on 25 November 2026 at policyengine-uk 5987eb3, microcosm
   cac12ab, policyengine.py 81bac43 and policyengine-app-v2 d27867f. These
   describe what the code can do, not a build's results.
@@ -96,32 +94,31 @@ slides are shown only if asked. NOTES.md has the timings and checkpoints.
   2023–2030 (working paper 8/26, April 2026) and microsimulation.ac.uk for
   UKMOD.
 - **Results run on other builds**: the Autumn Budget 2026 dashboard (slide
-  11) and the comparison with the OBR in the notes to slide 20
+  11) and the comparison with the OBR in the notes to slide 19
   (policyengine 6.11.1, Microcosm build of 25 October 2026, as published 31
   October); the Billing me softly dashboard (slide 15: policyengine-uk
-  2.102.3); the scorecard rows in the notes to slide 20 (policyengine-uk
+  2.102.3); the scorecard rows in the notes to slide 19 (policyengine-uk
   2.132.6, Microcosm build of 19 October 2026); the £46k example there
   (policyengine-uk 2.89.2, an earlier data build, bundle dated 19 June
   2026).
-- **Scorecard (notes to slide 20)**: policyengine-scorecard 771c028
+- **Scorecard (notes to slide 19)**: policyengine-scorecard 771c028
   (`app/public/data/lanes.json` and `populations.json`).
 
 ## Decisions
 
 - Part order: PolicyEngine first (who we are, the model, the data), then
-  working together, then questions. The model comparison, limits and routes
-  in are backup slides after the closing slide.
+  working together, then questions. The model comparison is the one backup slide, after the closing slide.
 - Working together is the heart of the deck: three ways to work together,
-  what PolicyEngine offers, what RF's projections would need, and a first
-  project. Nothing in it gives a price, a date or a commitment; each offer
+  what PolicyEngine can bring, what RF's projections would need, and a
+  suggested pilot. Nothing in it gives a price, a date or a commitment; each offer
   is something that exists today or is open work in our repositories.
 - Less text: tiles of a title and one short line. The full wording, code
   paths and reasons are in NOTES.md.
 - Removed slides, and where their facts now sit as "if asked" notes: what
   the Nuffield Foundation funds (slide 3); the steps of a projection, RF's
   published analyses and RF's method from Annex 1 (slide 14); the costings
-  beside the OBR's (slide 20).
-- Builds only on slide 16. Every other slide is shown whole.
+  beside the OBR's, and limits (slide 19); routes in (slide 12).
+- No slide builds; every slide is shown whole.
 - Slide 3 shows cards for government, Parliament and published research,
   each linked to a public source, and a row of logos for other
   organisations in policyengine.org's home-page logo strip; the site states
@@ -140,30 +137,30 @@ slides are shown only if asked. NOTES.md has the timings and checkpoints.
   the code does today (done, partly, not yet), with whose code does each
   step in RF's method. Savings income (a different method), behaviour,
   managed migration and sanctions are in NOTES.md.
-- Other tags: In progress (firms, slide 6); In-sample (calibration); on
-  slide 21, Done and Preview (the Claude connector). No tally of statuses
-  anywhere.
-- Slide 19 is one comparison table of six rows. The rows left off stay in
-  `content.ts` and, briefly, in the notes.
-- IPPR model column: what we found published, with "please correct us";
-  empty cells read "Not found in published sources". No quote from the 2018
-  description.
+- Other tags: In progress (firms, slide 6) and In-sample (calibration). No
+  tally of statuses anywhere.
+- Slide 19 is one comparison table of six rows with cells of a few words.
+  The fuller cells and the rows left off stay in `content.ts` and the
+  notes.
+- IPPR model column: what we found published; the subtitle asks RF to
+  correct us. No quote from the 2018 description.
 - TAXBEN has no column: too little is published for a fair one. NOTES.md
   says so on slide 19.
-- Slide 20 has no scorecard panel: RF's three rows (No half measures,
+- The deck shows no scorecard rows: RF's three rows (No half measures,
   October 2025) predate the two-child limit's abolition and use an earlier
   forecast, data year and baseline, so they are not like-for-like. They are
-  in the notes to slide 20, for questions only.
-- The OBR comparison in the notes to slide 20 gives the Pension Tax
+  in the notes to slide 19, for questions only.
+- The OBR comparison in the notes to slide 19 gives the Pension Tax
   Allowance as income tax only and the Carer's Allowance taper before
   income tax, and no Pension Tax Allowance net figure until the coincidence
   below is confirmed. The 1p basic-rate comparison is left out until the
   build behind it is named.
-- HM Treasury's pilot is stated as its record has it (slides 3 and 20),
-  with no year the record does not give.
+- HM Treasury's pilot is stated as its record has it (slide 3 and the notes
+  to slide 19), with no year the record does not give.
 - Slide 11 gives no count of Budget measures, because sources differ.
-- Slide 16 gives one chart and who brings what, and no dates, prices or
-  commitments.
+- Slide 16 suggests one pilot: four steps, who brings what and one
+  possible first chart, with no dates, prices or commitments. The smaller
+  alternative, Billing me softly, is in the notes.
 - Slide 17 shows six questions and no summary. Slide 18 has links and
   contacts only.
 - Commit hashes and file pins sit in the notes, except the version labels
@@ -182,7 +179,7 @@ slides are shown only if asked. NOTES.md has the timings and checkpoints.
 - Scorecard: re-read the counts at the commit shown before the meeting.
 - Slide 8: the raw FRS 2024–25 household count, as a comparator for
   78,450 records and an effective sample of about 7,500, once sourced.
-- OBR comparison (notes to slide 20): the Pension Tax Allowance net cost in
+- OBR comparison (notes to slide 19): the Pension Tax Allowance net cost in
   the briefing's Table 6 equals the OBR's income tax line in 2028–29 and
   2029–30; confirm that it is a coincidence and not a copying error in the
   briefing. The briefing calls the run static; confirm in the run's code
@@ -203,7 +200,7 @@ slides are shown only if asked. NOTES.md has the timings and checkpoints.
   newer than 2018; whether RF's top-income treatment can be described more
   precisely than "HBAI incomes".
 - Spread thin: figure numbers and 27.7% to 25.1% (no PDF saved; read once).
-- The Claude connector's status on the day (slide 21).
+- The Claude connector's status on the day (notes to slide 12).
 - Live frames (slides 9 and 11): load each once on the day (they need a
   network connection). On slide 11 no view button opens the constituency
   map tab directly, so open that tab inside the frame.

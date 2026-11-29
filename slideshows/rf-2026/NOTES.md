@@ -1,24 +1,23 @@
 # Presenter notes: PolicyEngine UK and the Resolution Foundation's modelling
 
-21 slides: 18 in the talk, then three backup slides after "Thank you".
-About 10 minutes of talk, then discussion on slide 17. Ten slides are
-spoken: 1, 2, 3, 4, 8, 12, 13, 14, 16 and 17. Seven are passed without
-stopping: 5, 6, 7, 9, 10, 11 and 15. Slide 18 closes; 19, 20 and 21 are
-shown only if asked.
+19 slides: 18 in the talk, then one backup slide after "Thank you". About
+10 minutes of talk, then discussion on slide 17. Ten slides are spoken: 1,
+2, 3, 4, 8, 12, 13, 14, 16 and 17. Seven are passed without stopping: 5, 6,
+7, 9, 10, 11 and 15. Slide 18 closes; slide 19 is shown only if asked.
 
-Working together (slides 12 to 16) is the heart of the talk and takes 6:30
-of it. Spoken time is 9:30; passing the reference slides adds about 30
-seconds, so discussion opens by 10:00. Checkpoints, on arriving: slide 4 at
+Working together (slides 12 to 16) is the heart of the talk and takes 6:15
+of it. Spoken time is 9:15; passing the reference slides adds about 30
+seconds, so discussion opens by 9:45. Checkpoints, on arriving: slide 4 at
 1:05, slide 8 at 1:55, slide 12 at 3:05, slide 13 at 4:35, slide 14 at
-6:05, slide 16 at 8:25, slide 17 at 9:40. The live look at slide 9 is
+6:05, slide 16 at 8:25, slide 17 at 9:25. The live look at slide 9 is
 optional and not in these times: up to a minute keeps the talk inside 12
 minutes; add what you take to every later checkpoint.
 
 Use the arrow key, not the mouse: a click anywhere on a slide moves on one
 step. Slides 9 and 11 hold live pages, where a click inside the frame goes
 to the page instead, and so do the arrow keys until you click outside the
-frame. One slide builds: 16 (two presses). If time is short, cut slides 3,
-4 and 8 to a sentence each and keep 12 to 16 whole.
+frame. No slide builds. If time is short, cut slides 3, 4 and 8 to a
+sentence each and keep 12 to 16 whole.
 
 Years: the weights are fitted to calendar 2025 (fiscal-year sources are
 converted to 2025, 3/12 of 2024–25 plus 9/12 of 2025–26; DWP caseloads
@@ -41,7 +40,7 @@ about 7,500, and 57 source stages (a new-claimant UC draw; the build manifest na
 10% is unchanged. Results run on other builds carry a run label: the
 Autumn Budget 2026 dashboard (slide 11) and the Billing me softly
 dashboard (slide 15) on the slide; the OBR costings, the scorecard rows
-and the £46k example in the notes to slide 20.
+and the £46k example in the notes to slide 19.
 
 Behaviour, in one wording everywhere: no labour-supply response by
 default; two responses are on (capital gains realisations, employer NI
@@ -57,8 +56,8 @@ forecast it used.
 
 ### 1. Title (spoken, 15 seconds)
 
-Thank the Resolution Foundation for the time. The deck has 21 slides: the
-talk follows about half, and the last three are backup. What we say about
+Thank the Resolution Foundation for the time. The deck has 19 slides: the
+talk follows about half, and the last one is backup. What we say about
 RF's method comes from published sources; please correct us.
 
 ### 2. Outline (spoken, 20 seconds)
@@ -81,8 +80,8 @@ If asked:
   supplementary, experimental analysis.
 - HM Treasury: its transparency record (17 December 2024) describes a pilot
   alongside its own model and says HMT does not currently use PolicyEngine.
-  The record gives no start date, so do not quote one. Slide 20 gives the
-  record's findings.
+  The record gives no start date, so do not quote one. The notes to slide
+  19 give the record's findings.
 - House of Lords: the debate cited House of Commons Library research that
   used PolicyEngine.
 - Mosley and Cornforth (2023) is an LSE Centre for Macroeconomics paper
@@ -286,9 +285,20 @@ published series, and past figures would need reconciling. The lighter form
 of C is RF's own prepared file run through PolicyEngine's rules (notes to
 slide 14, B12).
 
-If asked which routes exist today: the web app covers parametric reforms
-and deciles; most other uses need Python, written by an analyst or an
-assistant (backup slide 21).
+If asked how an analyst would start, four routes in (no slide):
+
+- The web app, policyengine.org/uk: parametric reforms and standard
+  outputs, with no data access. Deciles, not vigintiles; no entitlement
+  switch; no structural reforms.
+- A Claude connector, asked in plain English: a preview, not yet launched.
+- A Claude Code plugin: an assistant writes and runs the code; the analyst
+  reviews.
+- Python: `pip install policyengine`. Population runs need a token for
+  Microcosm UK.
+
+A reform is a parameter path and a value; the code around it stays in a
+repository where it can be reviewed and rerun. An API exists; its UK
+endpoints are not in the deck.
 
 ### 13. What PolicyEngine can bring (spoken, 1 minute 30)
 
@@ -490,46 +500,43 @@ build-together list.
 
 ### 15. An RF proposal already modelled: the targeted energy bill discount (reference)
 
-Passed without comment; slide 16 names it as candidate 2.
-The proposal, for Great Britain, passports households on a means-tested benefit or applies a test
-on the highest individual income in a household. RF's "about 40%" is the
+Passed without comment. The two pills open the dashboard and the analysis
+code. The proposal, for Great Britain, passports households on a
+means-tested benefit or applies a test on the highest individual income in a household. RF's "about 40%" is the
 income test alone; PolicyEngine's 42% counts households passported or
 passing the test, and its income test alone gives 35% in 2026–27 (38% on
 2024–25 incomes). It is not validation: the two figures share the FRS and
-say nothing about which model is closer to the truth. It is the smaller of
-the two candidates on slide 16. The analysis code is at
+say nothing about which model is closer to the truth. It is a smaller
+alternative for the pilot on slide 16. The analysis code is at
 uk-energy-reforms 14bf3b0, `analyses/rf-billing-me-softly`; its README
 gives 28.6m Great Britain households in the run for 2026–27, the base of
 the 42%.
 
-### 16. A first project: one RF chart, side by side (spoken, 1 minute 15)
+### 16. A suggested pilot project, together (spoken, 1 minute)
 
-"The smallest useful step is to reproduce one RF chart in PolicyEngine and
-explain the difference." The four steps are on screen; one key press brings who
-brings what, a second the two candidates.
+"The smallest useful step: reproduce one RF chart in PolicyEngine and
+explain the difference." Walk the four steps in a breath: choose one chart,
+reproduce it with the same measures and year, reconcile, decide.
 
-The output that matters is the reconciliation, not agreement: a table that
-splits each difference into data, rules, take-up and uprating. PolicyEngine
-runs it and writes the note. RF specifies, reviews and supplies
-intermediate results where needed.
+The output that matters is the reconciliation, not agreement: each
+difference split into data, rules, take-up and uprating. Then the tiles. RF
+brings the chart, its definitions and a reviewer. PolicyEngine brings the
+run, the code and a reconciliation note.
 
-Then the candidates, one sentence each. Candidate 1 is the Budget
-distribution chart, Spread thin Fig 8; the first job is agreeing the list
-of measures, because the two headlines differ in scope. Candidate 2 is
-smaller: Billing me softly, already encoded, adding the non-take-up method.
-End: no commitment on timing; the scope is RF's to choose. Which analysis
-to try first is question 2 on slide 17.
+A possible first chart is the Budget distribution chart, Spread thin Fig 8.
+The first job would be agreeing the list of measures, because the two
+headlines differ in scope. End: no commitment on timing; the choice of
+chart is RF's. Which analysis to try first is question 2 on slide 17.
 
 If asked: we know of no published reconciled comparison between
 PolicyEngine and the IPPR model; the scorecard sets published figures side
 by side and reconciles nothing.
 
-Detail on the candidates, for questions:
+Detail, for questions:
 
-- Candidate 1, the Autumn Budget 2026 distribution chart (Spread thin,
-  Fig 8). Both sides have published on the same Budget, but the headlines
+- The Autumn Budget 2026 distribution chart (Spread thin, Fig 8). Both sides have published on the same Budget, but the headlines
   differ in scope: RF's £4.4bn cost-of-living package against PolicyEngine's
-  seven measures (£3.11bn in 2026–27). The project would start by agreeing the
+  seven measures (£3.11bn in 2026–27). The pilot would start by agreeing the
   list of measures. What it needs exists in Python: vigintiles, with RF's
   equivalised ranking passed in as a grouping, and indirect taxes on LCF
   2024–25 spending. Thin cells: vigintiles on an effective sample of about
@@ -537,8 +544,8 @@ Detail on the candidates, for questions:
   shown alongside. Two things to check first: the bottom-decile spending
   level (microcosm#1717) and where UC receipt sits in the income
   distribution on the current build.
-- Candidate 2, Billing me softly. The proposal is already encoded (slide
-  15); the project would add the report's non-take-up method. PolicyEngine can
+- A smaller alternative, not on the slide: Billing me softly. The proposal is already encoded (slide
+  15); the pilot would add the report's non-take-up method. PolicyEngine can
   run full entitlement for Universal Credit, Pension Credit, Child Benefit,
   pension-age Housing Benefit and Council Tax Reduction, not for working-age
   Housing Benefit or legacy benefits.
@@ -558,8 +565,8 @@ five follow from the answer: which analysis to try first, which projection
 steps stay in RF's code, what RF would need to see to trust the results,
 how RF could hold the data, and who would use it.
 
-The backup slides are past "Thank you": the model comparison (19), limits
-(20) and routes in (21). Press on to reach them; the left arrow steps back.
+The backup slide, the model comparison, is past "Thank you" (slide 19).
+Press on to reach it; the left arrow steps back.
 
 ### 18. Thank you (closing)
 
@@ -576,7 +583,7 @@ Backup. Show it if asked how PolicyEngine differs from the IPPR model or
 UKMOD.
 
 "Three models on the same survey. These are design differences, not a
-ranking." Then one row, "Weights and effective sample". PolicyEngine fits
+ranking." Then one row, "Weights". PolicyEngine fits
 weights to official totals, so benefit caseloads the raw FRS under-records
 are matched, in-sample. The cost is an effective sample of about 7,500 from
 78,450 records, and the poverty gap from slide 8. UKMOD keeps the FRS
@@ -587,7 +594,7 @@ All three inherit the FRS's under-recording of top incomes and of benefit
 receipt and handle it differently. The IPPR column is what we found
 published; "Not found in published sources" means only that.
 
-Fuller cells, row by row:
+The cells are a few words each. Fuller wording, row by row:
 
 - Base survey, UKMOD: input data on the 2024 wave of the FRS (2024–25)
   since release B2026.03 of 22 June 2026, single-year and three-year
@@ -637,15 +644,20 @@ Not on the slide, if asked:
 - TAXBEN is not a column because we hold too little published detail for a
   fair one.
 
-### 20. What we do not claim, and known limits (backup)
+Limits and checks, if asked "how do you know it is right" (no slide):
 
-Backup. Show it if asked "how do you know it is right" or about HM
-Treasury. Not claimed: no reconciled comparison with another model yet; the
-calibration fit is in-sample; HM Treasury piloted the model and did not
-deploy it. Known limits: poverty below HBAI's, one set of weights, a small
-effective sample. On HMT, say what the record says and no more.
+- Not claimed: no reconciled comparison with another model yet (a
+  scorecard is in progress); the calibration fit is in-sample, with
+  untargeted checks made case by case.
+- HM Treasury's pilot (record of December 2024): National Insurance results
+  close, income tax comparisons "less promising"; not deployed. Say what
+  the record says and no more.
+- Known limits: poverty below HBAI's (slide 8); firms and corporation tax
+  in progress; one set of weights, fitted to 2025; an effective sample of
+  about 7,500, and local areas need 10 or more survey households; the SPI
+  copies' industry is imputed.
 
-The scorecard rows are not on the slide, because they are not like-for-like
+The scorecard rows are not in the deck, because they are not like-for-like
 with RF: RF's figures predate the two-child limit's abolition and use an
 earlier forecast, data year and baseline, and reconciling them needs a
 rebuilt baseline (slide 16). If asked, give the figures but do not quote
@@ -679,13 +691,13 @@ the NI upper earnings limit to £46,000 (RF £9.0bn, PolicyEngine £6.62bn).
 The scorecard grades nothing, and the deck quotes no agreement rate from
 it.
 
-The calibration bullet: untargeted checks against HBAI are made case by
+On calibration: untargeted checks against HBAI are made case by
 case (microcosm#1334 on the 19 October build; microcosm#1710 on the 22
 November build, children only; figures in the notes to slide 8), and the
 OBR costings below are untargeted too. What is missing is a standing,
 published method, not checks.
 
-The OBR comparison, if asked. It has no slide. PolicyEngine's published
+The OBR comparison, if asked. PolicyEngine's published
 costings of the seven Autumn Budget 2026 measures ran from 52% to 134% of
 the OBR's (briefing of 31 October 2026: policyengine 6.11.1, Microcosm
 build of 25 October 2026). Two gaps are not yet explained.
@@ -720,19 +732,6 @@ build of 25 October 2026). Two gaps are not yet explained.
 - We make no claim about accuracy relative to the IPPR model, UKMOD or
   TAXBEN.
 
-### 21. Four routes in: web app, connector, plugin, Python (backup)
-
-Backup. Show it if asked how an analyst would start.
-
-A reform is a parameter path and a value; the code around it can be
-written by hand or by an assistant, and it stays in a repository where it
-can be reviewed and rerun. PolicyEngine can review a first project's code. Be
-straight on maturity. The Claude connector is a preview and not yet
-launched. The web app covers parametric reforms and standard outputs
-(deciles, not vigintiles; no entitlement switch; no structural reforms).
-Example-household calculations are done in both the web app and Python. An
-API exists; its UK endpoints are not on the slide.
-
 ## Likely questions, with what we can say
 
 Short answers for the five questions most likely to come up. "Say we will
@@ -760,7 +759,7 @@ If asked for the take-up rate: there is no single rate to quote. Reporters claim
 
 If asked what has changed since the pilot: the record is dated 17 December 2024 and predates the Microcosm UK builds used here. Whether its income tax finding still holds has not been re-tested with HMT; say so. Do not claim it is fixed. Whether the pilot used the earlier Enhanced FRS file: say we will follow up.
 
-External checks we can point to, none of them a calibration target: the seven OBR costings in the notes to slide 20 (52% to 134% of the OBR's figure, two gaps not yet explained); one held-out statistic, NEET 16–24, 3.0% below ONS; the HBAI checks on slide 8, which the file fails on poverty levels. There is no out-of-sample page for the UK and no reconciled comparison with another model. That is what the first project on slide 16 is for.
+External checks we can point to, none of them a calibration target: the seven OBR costings in the notes to slide 19 (52% to 134% of the OBR's figure, two gaps not yet explained); one held-out statistic, NEET 16–24, 3.0% below ONS; the HBAI checks on slide 8, which the file fails on poverty levels. There is no out-of-sample page for the UK and no reconciled comparison with another model. That is what the pilot on slide 16 is for.
 
 If asked how the constituency figures are made: a separate file of 150,000 records fitted to 28,725 local targets (98.6% within 10%, in-sample; effective sample about 97,000), published only where 10 or more survey households lie behind a number, with 90% intervals. How the intervals are computed, whether copies count towards the 10, and any out-of-sample check of local results: say we will follow up.
 
