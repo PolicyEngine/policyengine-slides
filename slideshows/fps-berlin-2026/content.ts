@@ -342,10 +342,10 @@ export const policyPoints: Point[] = [
 ];
 
 // Slide 26: three short findings, then where the work goes next.
-export const takeaways: { icon: Icon; title: string }[] = [
-  { icon: IconUsers, title: "Who loses the job decides the budget cost (£1.9bn–£11.3bn); poverty rises by similar amounts" },
-  { icon: IconArrowsSplit, title: "Wage cuts instead of job losses: a higher budget cost, a much smaller rise in poverty" },
-  { icon: IconTrendingUp, title: "Whether the budget loses at all depends on assumptions: time out of work, pay of those who stay, and where the lost wages go" },
+export const takeaways: { icon: Icon; title: string; text: string }[] = [
+  { icon: IconUsers, title: "Who loses the job sets the cost", text: "£1.9bn to £11.3bn across four rules; poverty rises by a similar amount under each" },
+  { icon: IconArrowsSplit, title: "Wage cuts: higher cost, less poverty", text: "£19.1bn and +0.3 points, against £7.2bn and +2.4 points for job loss" },
+  { icon: IconTrendingUp, title: "The overall cost rests on assumptions", text: "Time out of work, pay of those who stay, and where the lost wages go" },
 ];
 
 export const nextSteps: Point[] = [

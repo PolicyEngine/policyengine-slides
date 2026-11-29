@@ -1024,6 +1024,7 @@ export function ConclusionsSlide() {
                 </span>
                 <div>
                   <h2>{item.title}</h2>
+                  <p className={fps.pointText}>{item.text}</p>
                 </div>
               </div>
             ))}
