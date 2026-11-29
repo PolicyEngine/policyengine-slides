@@ -48,6 +48,7 @@ import {
   imputationPoints,
   imputationTex,
   incidenceChips,
+  incidenceRules,
   decompositionPoints,
   gridPoints,
   indexPoints,
@@ -820,20 +821,22 @@ export function IncidenceSlide() {
     <Frame
       section="comparisons"
       title="Who loses the job changes the cost a lot, and poverty very little"
-      subtitle="Same 2.04m job losses, five rules: uniform (equal chance), junior-concentrated (under-25s), exposure-proportional (central), expertise compression (exposed high earners), top-loaded (high earners)"
-      scale={0.88}
-      fill
+      subtitle="The same 2.04m job losses, shared out by five different rules (average of 50 runs)"
+      scale={0.82}
     >
-      <div className={fps.figureShort}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.1fr)", gap: "calc(var(--u) * 3)", alignItems: "center" }}>
         <Figure
-          src="/images/fps-berlin-2026/incidence_families.png"
-          width={2179}
-          height={915}
-          alt="Left: share displaced by decile under five rules. Right: cost to the budget against the rise in absolute poverty for each rule."
+          src="/images/fps-berlin-2026/incidence_cost_poverty.png"
+          width={964}
+          height={800}
+          alt="Cost to the budget against the rise in absolute poverty for each of the five rules"
           caption=""
         />
+        <div style={{ display: "grid", gap: "calc(var(--u) * 2)" }}>
+          <Points items={incidenceRules} head="Who is more likely to lose the job: cost to the budget" />
+          <Chips items={incidenceChips} />
+        </div>
       </div>
-      <Chips items={incidenceChips} />
     </Frame>
   );
 }
@@ -843,7 +846,7 @@ export function MarginSlide() {
     <Frame
       section="comparisons"
       title="As wage cuts, the same loss costs more and raises poverty less"
-      subtitle="Same total earnings loss, spread as wage cuts that are larger in more exposed jobs (average of 20 runs)"
+      subtitle="Same total earnings loss, spread as wage cuts that are larger in more exposed jobs (average of 20 runs, so 7.2 and +2.38 rather than 7.3 and +2.40)"
       scale={0.86}
     >
       <div className={fps.margins}>
@@ -1047,7 +1050,7 @@ export function ConclusionsSlide() {
 
 export function DirectionsSlide() {
   return (
-    <Frame title="Beyond this paper" subtitle="Other directions for the same tools" scale={1.05} fill>
+    <Frame title="Beyond this research" subtitle="Other directions for the same tools" scale={1.05} fill>
       <div className={fps.directionsSplit}>
         <div className={fps.embed}>
           <DashboardEmbed src={growthDashboard.href} title={growthDashboard.title} image="/images/fps-berlin-2026/dashboard.jpg" />
@@ -1118,7 +1121,7 @@ export function IndexBackupSlide() {
   return (
     <Frame
       section="sensitivity"
-      title="Five ways to measure AI exposure give a cost of £4–8bn"
+      title="Backup: five ways to measure AI exposure give a cost of £4–8bn"
       subtitle="The central shock under five exposure measures, one run each, corrected to the same number of people displaced"
       scale={1.05}
     >

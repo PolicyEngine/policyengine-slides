@@ -5,13 +5,13 @@ Finances", Federal Ministry of Finance, Berlin, 1–2 December 2026. 25
 minutes of presentation, then 20 minutes of open discussion.
 
 The ministry runs the deck from its own machine, so it is sent as a PDF
-by 27 November. No slide has build steps. Slide 26 embeds the live
+by 27 November. No slide has build steps. Slide 25 embeds the live
 dashboard in the browser deck; the PDF shows a screenshot (no QR code: the dashboard is not yet published).
 
 Every number on the slides is the merged paper's (PolicyEngine/uk-ai-study main at
 c42be9f, tax year 2027–28). The unmerged revision on PR #26 (calibrated
 spells, and a closed capital account built into every run) is not in the
-deck; slide 23 is the merged paper's own static closed account. If asked about spell
+deck; slide 22 is the merged paper's own static closed account. If asked about spell
 length, say it is the main revision under way. The paper's 9.5-month
 spell break-even (see "If asked how solid the £7.3bn is") varies spell
 length alone, so it does not preview the revision.
@@ -27,7 +27,7 @@ in the notes for slides 10, 15 and 16).
 
 ## Timing
 
-27 slides (five of them section dividers) in 25 minutes is under a minute each, so pace by part rather
+26 slides plus one backup (five of them section dividers) in 25 minutes is under a minute each, so pace by part rather
 than by slide:
 
 | Part | Slides | Minutes | Ends by |
@@ -37,15 +37,15 @@ than by slide:
 | 2 Data and method | 7–11 | 4.5 | 8:30 |
 | 3 The central case | 12–16 | 5.5 | 14:00 |
 | 4 Who and how | 17–19 | 4 | 18:00 |
-| 5 What moves it | 20–24 | 4 | 22:00 |
-| Close | 25–27 | 3 | 25:00 |
+| 5 What moves it | 20–23 | 4 | 22:00 |
+| Close | 24–26 | 3 | 25:00 |
 
 Slides 4, 7, 12, 17 and 20 are section dividers: say the part's title and
 move on (a few seconds each).
 
 The slides carry one headline per slide; the detail behind each is in
-these notes. Spend about 15 seconds each on slides 14, 15 and 22 (one
-sentence, then move on), with the time going to slides 13, 16, 18, 19 and 23.
+these notes. Spend about 15 seconds each on slides 14 and 15 (one
+sentence, then move on), with the time going to slides 13, 16, 18, 19 and 22.
 Slide numbers are in the footer for questions.
 
 The slides call each random pick of who loses the job a "run" (the paper says "draw"). If asked: one run picks one set of displaced workers; repeating and averaging smooths out the luck of the pick.
@@ -124,7 +124,7 @@ exposed group is zero, my normalisation. θ enters only relative to its
 minimum and mean, so the rebuilt series' level offset does not matter.
 Exposure varies between nine groups only. If asked: for the four groups
 with a negative AIOE, a higher θ raises the score; the unadjusted AIOE
-gives £8.0bn against £8.2bn after the displaced-count adjustment (slide 22).
+gives £8.0bn against £8.2bn after the displaced-count adjustment (backup slide 27).
 If the PDF from 27 November is on screen, correct it aloud: it says a
 higher θ lowers exposure, but for the four groups with a negative AIOE
 (caring, skilled trades, process, elementary) a higher θ moves the score
@@ -230,16 +230,7 @@ with pay rises up to 4 per cent (−0.32 per cent) and rises at 5 per cent
 (+0.15). With no pay rise, it already falls at 4 per cent job loss
 (−0.38). The pay assumption drives living standards as well as the budget.
 
-**22. Other exposure scores.** Explain "same number displaced": each
-measure's single run displaces a slightly different number of people by
-chance, and each extra million displaced adds £11.6bn, so every run is
-corrected to the average number displaced before comparing. Adjusted,
-five scores give £4bn to £8bn; Felten's AIOE (£8.0bn) and the
-C-AIOE (£8.2bn) are within single-draw scatter (£1.7bn). If asked why the
-adjusted C-AIOE is above the 50-draw mean of £7.3bn: seed 0 sits above
-the fitted cost-count line.
-
-**23. Closure.** The capital uplift is not tied to the labour shock. If a
+**22. Closure.** The capital uplift is not tied to the labour shock. If a
 share of the £68.3bn net labour-income fall becomes profit taxed at 25 per
 cent, the result runs from a £0.9bn gain to a £14.4bn cost. The range runs
 from half the fall becoming profit, half of it UK-owned (£14.4bn cost), to
@@ -247,7 +238,7 @@ all of it becoming UK-owned profit (£0.9bn gain); the cells between are
 £12.1bn and £3.6bn. This is where
 the tax-base question for this audience sits.
 
-**24. Policy.** Three stylised responses, compared on cost and poverty only.
+**23. Policy.** Three stylised responses, compared on cost and poverty only.
 The slide names the reforms without codes; the paper calls them R1 (wage insurance), R2 (UC allowance +20%) and R3 (no benefit cap, lower taper). R1 replaces 50 per cent of lost earnings (capped at £15,000): poverty −1.89
 points at £26.9bn, £14.3bn per point; R2 and R3 cost £8.6bn and £6.7bn per
 point. They aim at different things: R1 replaces earnings for the
@@ -257,7 +248,7 @@ reaches deciles 8–10; R2 and R3 place 77 and 73 per cent in deciles 1–5.
 
 ## Close
 
-**25. Conclusions and next steps.** Three findings, quickly: who
+**24. Conclusions and next steps.** Three findings, quickly: who
 loses the job drives the budget cost (£1.9bn to £11.3bn across four rules)
 while poverty moves far less; job loss raises poverty far more than wage
 cuts of the same size (+2.4 against +0.3 points); and whether the state
@@ -274,7 +265,7 @@ take-up for the newly displaced. Hiring and retraining: the entry margin
 for young workers (Brynjolfsson et al. 2026) and the cost of retraining
 (Hyman et al. 2025).
 
-**26. Beyond this paper (with the live dashboard).** Not results: directions for the same tools. The
+**25. Beyond this research (with the live dashboard).** Not results: directions for the same tools. The
 macro model next to this study; firms and production networks linked to
 households; what a slower US pace of AI development would mean for
 government, people and firms. Name them quickly. PolicyEngine's dashboard "AI and the
@@ -285,8 +276,17 @@ unemployment) asking a different question, so its slower pay growth
 (−1.27 per cent by 2030 against the OBR's forecast path: slower growth,
 not a cut) and this paper's 7 per cent job loss are not two answers to one question. Say the dashboard results are preliminary and not yet published.
 
-**27. Thank you.** Leave this up for the discussion. Two QR codes: the
+**26. Thank you.** Leave this up for the discussion. Two QR codes: the
 paper on SSRN (abstract 7174479) and my LinkedIn.
+
+**27. Backup: other exposure scores (after Thank you; show only if asked).** Explain "same number displaced": each
+measure's single run displaces a slightly different number of people by
+chance, and each extra million displaced adds £11.6bn, so every run is
+corrected to the average number displaced before comparing. Adjusted,
+five scores give £4bn to £8bn; Felten's AIOE (£8.0bn) and the
+C-AIOE (£8.2bn) are within single-draw scatter (£1.7bn). If asked why the
+adjusted C-AIOE is above the 50-draw mean of £7.3bn: seed 0 sits above
+the fitted cost-count line.
 
 ## Hardest questions, with answers from the paper
 
@@ -295,7 +295,7 @@ paper on SSRN (abstract 7174479) and my LinkedIn.
    Irish calibration; the same 0.4 points on a 4 per cent base is a 10 per
    cent uplift. With 10 per cent the cost is £20.6bn, with 20 per cent
    £16.2bn, with the uplift on dividends only £11.0bn (20 draws). That is
-   why slide 23 replaces the uplift with an explicit account.
+   why slide 22 replaces the uplift with an explicit account.
 2. **"Dolls et al. find unemployment shocks absorbed more than income
    shocks; you find the reverse."** For this shock the job losses fall on
    above-average earners with capital, working partners and owned homes,

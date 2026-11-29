@@ -241,7 +241,7 @@ export const absorptionVariants: Point[] = [
 ];
 
 export const absorptionChips: Chip[] = [
-  { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 24" },
+  { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 23" },
 ];
 
 // Table 4 (tab:incidence), 50 paired draws, means ± s.d.
@@ -262,9 +262,16 @@ export const incidenceRows: {
   { rule: "Top-loaded", text: "tilted strongly to high earners (upper bound)", cost: "27.7", sd: "2.7", bhc: "+3.00", ahc: "+3.38", gini: "+1.77", stress: true },
 ];
 
+export const incidenceRules: Point[] = [
+  { icon: IconUsers, lead: "Uniform: £1.9bn", text: "Every employee equally likely to lose the job" },
+  { icon: IconSchool, lead: "Junior-concentrated: £7.0bn", text: "Under-25s more likely, within each occupation group" },
+  { icon: IconChartBar, lead: "Exposure-proportional (central): £7.3bn", text: "More likely in the groups most exposed to AI" },
+  { icon: IconTrendingDown, lead: "Expertise compression: £11.3bn", text: "High earners in exposed groups twice as likely (our choice)" },
+  { icon: IconCoins, lead: "Top-loaded: £27.7bn", text: "Strongly tilted towards high earners: an extreme case" },
+];
+
 export const incidenceChips: Chip[] = [
-  { icon: IconReceiptTax, text: "Cost: £1.9bn (uniform) to £11.3bn (expertise compression); £27.7bn top-loaded" },
-  { icon: IconHome, text: "Poverty rises 2.4–3.0 points under every rule (right: average of 50 runs)" },
+  { icon: IconHome, text: "Poverty rises 2.4–3.0 points under every rule (the cost moves far more)" },
 ];
 
 // Table 5 (tab:wagemargin), 20 paired draws, channels on in both rows; and

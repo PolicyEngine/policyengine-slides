@@ -71,12 +71,13 @@ export const fpsBerlin2026Config: SlideshowConfig = {
     // 5. What moves the cost, and policy
     SectionSensitivitySlide,
     GridSlide,
-    IndexBackupSlide,
     ClosureSlide,
     PolicySlide,
     // Close
     ConclusionsSlide,
     DirectionsSlide,
     ClosingSlide,
+    // Backup, for questions
+    IndexBackupSlide,
   ],
 };
