@@ -230,7 +230,7 @@ export const gridPoints: Point[] = [
 // paragraph of Section 4.1.
 export const absorption: Stat[] = [
   { icon: IconScale, value: "29%", label: "of lost earnings absorbed by lower income tax and NI, and higher benefits" },
-  { icon: IconCoins, value: "1.8p", label: "of higher benefits per £1 of earnings lost (3.0p in cash benefits alone); lower tax and NI do the rest" },
+  { icon: IconCoins, value: "1.8p", label: "of each £1 lost comes back as higher benefits: Universal Credit adds 3.0p, but statutory pay and childcare support stop with the job. Lower tax and NI give back the other 27p" },
 ];
 
 export const absorptionVariants: Point[] = [
@@ -242,7 +242,6 @@ export const absorptionVariants: Point[] = [
 
 export const absorptionChips: Chip[] = [
   { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 25" },
-  { icon: IconInfoCircle, text: "Not comparable with Dolls et al. (UK 41.5%, 2010; EU 47%, 2012): they assume full take-up and people like today's unemployed" },
 ];
 
 // Table 4 (tab:incidence), 50 paired draws, means ± s.d.
