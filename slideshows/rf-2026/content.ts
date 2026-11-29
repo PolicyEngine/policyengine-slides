@@ -14,7 +14,7 @@
 //   cites). Results run on other builds carry a run label where they are
 //   shown (on the slide, or in the notes for the scorecard rows).
 // - Statements about what the code can do (the mapping tables on slide 13
-//   and 14, the routes on slide 19) were read on 25 November 2026 at
+//   and 14, the routes on slide 17) were read on 25 November 2026 at
 //   policyengine-uk 5987eb3 (v2.180.0), microcosm cac12ab, policyengine.py
 //   81bac43 (v6.20.3) and policyengine-app-v2 d27867f. These are
 //   capabilities of the code, not figures from a build.
@@ -425,13 +425,6 @@ export const parts = [
     text: "PolicyEngine UK and Microcosm UK 2024–25",
   },
   {
-    key: "nuffield",
-    icon: IconHeartHandshake,
-    title: "What the Nuffield Foundation funds",
-    short: "Nuffield",
-    text: "Local data, open tools, Budget analysis by place",
-  },
-  {
     key: "uses",
     icon: IconFileSearch,
     title: "The Resolution Foundation’s research",
@@ -456,8 +449,8 @@ export const parts = [
 
 export type PartKey = (typeof parts)[number]["key"];
 
-// ---------- Slide 22: our reading so far, before the questions ----------
-// Summaries of slides 11 and 13 to 14, with no tally of statuses. On slide 22,
+// ---------- Slide 20: our reading so far, before the questions ----------
+// Summaries of slides 11 and 13 to 14, with no tally of statuses. On slide 20,
 // not slide 2, so RF has seen the mapping before the summary, and question 1
 // asks whether it is right.
 export const inBrief = [
@@ -500,7 +493,9 @@ export type Logo = {
   icon?: Icon;
 };
 
-export type WhoUser = { icon: Icon; name: string; source: Source; caption: string };
+export type WhoLogo = { src: string; darken?: boolean };
+export type WhoUser = { icon: Icon; name: string; source: Source; caption: string; logo?: WhoLogo };
+export type WhoOther = { name: string; logo: WhoLogo };
 
 export const whoWeAre = {
   facts: [
@@ -524,14 +519,14 @@ export const whoWeAre = {
   government: [
     {
       icon: IconBuildingEstate,
-      name: "10 Downing Street",
+      name: "10 Downing Street", logo: { src: "/logos/orgs/10-downing-street.png" },
       source: sources.no10,
       caption: "Its data science team and our co-founder built 10ds-microsim on it (experimental)",
     },
     { icon: IconBuildingBank, name: "HM Treasury", source: sources.hmt, caption: "Piloted it; not deployed (record of Dec 2024)" },
     {
       icon: IconBuildingMonument,
-      name: "House of Lords",
+      name: "House of Lords", logo: { src: "/logos/orgs/house-of-lords.svg" },
       source: sources.hansard,
       caption: "A debate cited Commons Library research using it (Feb 2026)",
     },
@@ -540,28 +535,28 @@ export const whoWeAre = {
   // UK entries with a stated use and a source), plus the CPS paper and the
   // LSE paper the BIST deck cites.
   research: [
-    { icon: IconChartLine, name: "NIESR", source: sources.niesrReview, caption: "UK Living Standards Review 2025" },
-    { icon: IconBriefcase, name: "New Economics Foundation", source: sources.nef, caption: "Employer NI and inactivity, 2026" },
-    { icon: IconReceiptTax, name: "Tax Policy Associates", source: sources.tpa, caption: "Checked a National Insurance costing, 2026" },
-    { icon: IconUsers, name: "Centre for Policy Studies", source: sources.cps, caption: "Family-friendly taxation, 2023" },
+    { icon: IconChartLine, name: "NIESR", logo: { src: "/logos/orgs/niesr.png" }, source: sources.niesrReview, caption: "UK Living Standards Review 2025" },
+    { icon: IconBriefcase, name: "New Economics Foundation", logo: { src: "/logos/orgs/new-economics-foundation.png" }, source: sources.nef, caption: "Employer NI and inactivity, 2026" },
+    { icon: IconReceiptTax, name: "Tax Policy Associates", logo: { src: "/logos/orgs/tax-policy-associates.svg" }, source: sources.tpa, caption: "Checked a National Insurance costing, 2026" },
+    { icon: IconUsers, name: "Centre for Policy Studies", logo: { src: "/logos/orgs/centre-for-policy-studies.png" }, source: sources.cps, caption: "Family-friendly taxation, 2023" },
     { icon: IconBook, name: "Mosley and Cornforth", source: sources.niesr, caption: "LSE CFM paper, with NIESR’s NiGEM, 2023" },
   ] as WhoUser[],
   // The other UK organisations in policyengine.org's logo list (same file);
   // the site states no specific use for these, so the slide claims none.
   others: [
-    "Social Market Foundation",
-    "Adam Smith Institute",
-    "WPI Economics",
-    "Good Growth Foundation",
-    "Centre Think Tank",
-    "UK in a Changing Europe",
-    "UBI Center",
-    "UBILabs",
-    "Digital Public Goods Alliance",
-    "Citizens’ Economic Council",
-    "Green Party",
-    "Liberal Party",
-  ],
+    { name: "Social Market Foundation", logo: { src: "/logos/orgs/smf.png" } },
+    { name: "Adam Smith Institute", logo: { src: "/logos/orgs/asi.png" } },
+    { name: "WPI Economics", logo: { src: "/logos/orgs/wpi-economics.svg" } },
+    { name: "Good Growth Foundation", logo: { src: "/logos/orgs/good-growth-foundation.png", darken: true } },
+    { name: "Centre Think Tank", logo: { src: "/logos/orgs/centre.png" } },
+    { name: "UK in a Changing Europe", logo: { src: "/logos/orgs/ukeu.svg" } },
+    { name: "UBI Center", logo: { src: "/logos/orgs/ubicenter.png" } },
+    { name: "UBILabs", logo: { src: "/logos/orgs/ubilabs.png" } },
+    { name: "Digital Public Goods Alliance", logo: { src: "/logos/orgs/dpga.svg" } },
+    { name: "Citizens’ Economic Council", logo: { src: "/logos/orgs/cec.svg" } },
+    { name: "Green Party", logo: { src: "/logos/orgs/gpew.png" } },
+    { name: "Liberal Party", logo: { src: "/logos/orgs/liberal-party.png" } },
+  ] as WhoOther[],
 };
 
 // ---------- Slide 4: how a run works ----------
@@ -573,7 +568,7 @@ export const whoWeAre = {
 // wording across the deck: labour supply elasticities are 0 unless switched
 // on; capital gains
 // realisations (elasticity 1.0, Advani, Lonsdale and Summers 2024) and
-// employer NI passed to pay run by default (BIST NOTES, slide 12; policyengine-
+// employer NI passed to pay run by default (BIST NOTES, slide 11; policyengine-
 // uk parameters/gov/simulation/capital_gains_responses/elasticity.yaml).
 export const modelFlow = [
   {
@@ -599,7 +594,7 @@ export const modelFlow = [
   },
 ];
 
-// The one wording for behaviour, used on slides 4 and 17, and the notes.
+// The one wording for behaviour, used on slides 4 and 15, and the notes.
 export const behaviourLine =
   "No labour-supply response by default; two responses are on (capital gains realisations, employer NI passed through to pay).";
 
@@ -922,7 +917,7 @@ export const grant1Foot =
 export const grant2Foot =
   "Grant 2, under way: Budget analysis by constituency; local Council Tax Reduction; outreach to local journalists.";
 
-// ---------- Slide 12: the Autumn Budget 2026 dashboard ----------
+// ---------- Slide 11: the Autumn Budget 2026 dashboard ----------
 // Tabs and run: the Autumn Budget 2026 deck (commit c6c7d53) and the
 // dashboard's run receipt (uk-autumn-budget-dashboard-2026):
 // policyengine 6.11.1, Microcosm build of 25 October 2026, OBR October 2026
@@ -1013,7 +1008,7 @@ export const rfReports = [
 export const rfReportsFoot =
   "Some work uses no model: Hard truths (PIP); Saving private renters.";
 
-// ---------- Slide 12: RF's projection method ----------
+// ---------- Slide 11: RF's projection method ----------
 // Living Standards Outlook 2026, Annex 1 ("lso26"), with the October 2026
 // base year from Spread thin ("spreadThin"). The split between RF's own
 // processing and the IPPR model is our reading of the annex; the slide asks
@@ -1066,7 +1061,7 @@ export const rfMethodFootItems = [
   { icon: IconHandStop, text: "Sanctions" },
 ];
 
-// ---------- Slides 13 and 14: the mapping tables ----------
+// ---------- Slides 13 and 12: the mapping tables ----------
 // Each row: RF's use (or method step), where RF publishes it (or whose step
 // it is), a short cell on what PolicyEngine does today, and a status. The
 // long text and the code paths for each row are in NOTES.md; the sources
@@ -1343,7 +1338,7 @@ export const stepsAlsoLabel = "Also in RF’s analysis, outside the five steps";
 export const stepsCaution =
   "Known gap: calibrated to one year (2025), on FRS 2024–25 data; take-up drawn at build; RF projects to 2029–30.";
 
-// ---------- Slide 15: Billing me softly ----------
+// ---------- Slide 13: Billing me softly ----------
 // Left: "billingMeSoftly" (Great Britain; passported by a means-tested
 // benefit or a £24,000 test on the highest individual income in the
 // household; about 40% of households pass the income test; a £2bn scheme,
@@ -1374,7 +1369,7 @@ export const energy = {
   foot: "An illustration of encoding a proposal, not a test of either model.",
 };
 
-// ---------- Slide 17: comparison tables ----------
+// ---------- Slide 15: comparison tables ----------
 // Columns: PolicyEngine UK | IPPR model, as RF uses it | UKMOD.
 // PolicyEngine cells from the BIST deck and the code read on 25 November;
 // IPPR cells only from published notes, each dated (LSO 2026, Spread thin,
@@ -1616,7 +1611,7 @@ export const calibration = {
   footNote: "microcosm#1710. Targets are for 2025.",
 };
 
-// ---------- Slide 16: Autumn Budget 2026 against the OBR ----------
+// ---------- Slide 14: Autumn Budget 2026 against the OBR ----------
 // "budgetBriefing": PolicyEngine's estimates against the OBR's detailed
 // table 1.1, £m, for all seven measures the briefing models. Run:
 // policyengine 6.11.1, Microcosm build of 25 October 2026. The percentage
@@ -1729,13 +1724,13 @@ export const budgetBehaviour = "Most official costings include behaviour; the br
 
 export const budgetLabel = "As published, 31 Oct 2026: policyengine 6.11.1; Microcosm build of 25 Oct 2026";
 
-// ---------- Slide 18: what we do not claim ----------
+// ---------- Slide 16: what we do not claim ----------
 // Not claimed: "scorecard", "scorecardCode"; "hbaiCheck" (untargeted
 // checks against HBAI, case by case); "hmt".
 // Known limits, only those no other slide states (behaviour is on slide 4,
 // 17 and 19; take-up at build on 14; restricted data on 9 and 21; CTR on 8
 // and 14): the BIST deck; "manifest" and "bundleSpec" (one dataset).
-// The scorecard rows that were on this slide are in NOTES.md (slide 18):
+// The scorecard rows that were on this slide are in NOTES.md (slide 16):
 // RF's figures predate the two-child limit's abolition and use an earlier
 // forecast, data year and baseline, so they are not like-for-like.
 export const notClaimed = [
@@ -1752,7 +1747,7 @@ export const knownLimits = [
   { icon: IconCopy, text: "SPI copies’ industry is imputed" },
 ];
 
-// Source for the scorecard rows now in NOTES.md (slide 18): policyengine-scorecard
+// Source for the scorecard rows now in NOTES.md (slide 16): policyengine-scorecard
 // 771c028, app/public/data/populations.json (built 30 October 2026),
 // harvest sources/harvest-uk-ab2025-2026-09-24/. The three RF rows labelled
 // "comparable", all from RF's No half measures (October 2025). PolicyEngine
@@ -1766,7 +1761,7 @@ export const knownLimits = [
 // example (higher-rate threshold and NI upper earnings limit to £46k: RF
 // £9.0bn, PolicyEngine £6.62bn). The notes give the rows; they do not quote
 // the gaps as agreement.
-// ---------- Slide 19: routes in ----------
+// ---------- Slide 17: routes in ----------
 // Web app: a parametric reform with a national report needs no data access
 // ("appReport"); structural reforms without code are not available (only
 // pre-coded switches, hidden from parameter search: "appSearch"); vigintiles
@@ -1814,7 +1809,7 @@ export const routesFootItems = [
 export const routesFoot =
   "Web app: no data access. Python: an access token for Microcosm UK (FRS-derived). Code and outputs reviewable like any script.";
 
-// ---------- Slide 20: three options ----------
+// ---------- Slide 18: three options ----------
 export const options = [
   {
     icon: IconWorld,
@@ -1857,7 +1852,7 @@ export const optionsFootItems = [
 export const optionsFoot =
   "C would also need: future-year weights, an earlier-policy baseline, run-time take-up, anchoring to outturn, poverty closer to HBAI’s.";
 
-// ---------- Slide 21: a possible pilot ----------
+// ---------- Slide 19: a possible pilot ----------
 export const pilotFlow = [
   { icon: IconTargetArrow, title: "Choose", text: "One published chart and its definitions" },
   { icon: IconRefresh, title: "Reproduce", text: "The same measures, year and income definition in PolicyEngine" },
@@ -1890,9 +1885,9 @@ export const pilotCandidates = [
   { icon: IconBolt, title: "Candidate 2, smaller: Billing me softly", text: "Already encoded; add the non-take-up method" },
 ];
 
-// ---------- Slide 22: questions ----------
+// ---------- Slide 20: questions ----------
 export const questions = [
-  { icon: IconFileSearch, text: "Is our list of RF’s uses right, and which matters most?" },
+  { icon: IconFileSearch, text: "Which of RF’s analyses would matter most in PolicyEngine?" },
   { icon: IconGitCompare, text: "Which analysis is most worth reproducing side by side?" },
   { icon: IconArrowsSplit, text: "Which projection steps would stay in RF’s own code?" },
   { icon: IconTargetArrow, text: "What agreement, against which benchmark, would you want to see?" },
@@ -1900,7 +1895,7 @@ export const questions = [
   { icon: IconMessageQuestion, text: "Which route in suits RF, and should a pilot’s code be public?" },
 ];
 
-// ---------- Slide 23: closing ----------
+// ---------- Slide 21: closing ----------
 // Emails as used in other decks in this repository. The Nuffield credit
 // follows the Autumn Budget 2026 deck: "Funded by" and the white logo on a
 // dark background, linking to the grant 1 project page.

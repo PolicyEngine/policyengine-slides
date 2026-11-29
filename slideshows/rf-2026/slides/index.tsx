@@ -2,7 +2,6 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
   IconAlertTriangle,
   IconArrowRight,
-  IconAward,
   IconBrandGithub,
   IconExternalLink,
   IconFileCode,
@@ -20,17 +19,12 @@ import {
   breakdowns,
   compareRows,
   calibrationPages,
-  usesGroups,
   stepsGroups,
-  grantTiles,
   microcosmFootItems,
   modelFootItems,
   optionsFootItems,
   rfMethodFootItems,
   routesFootItems,
-  budgetLabel,
-  budgetPackage,
-  budgetRows,
   budgetRunLabel,
   budgetTabs,
   budgetViews,
@@ -64,7 +58,6 @@ import {
   sources,
   stepsCaution,
   tags,
-  usesFoot,
   whoWeAre,
   type CompareRow,
   type TileItem,
@@ -397,7 +390,19 @@ function WhoCards({ users, count }: { users: WhoUser[]; count: number }) {
           onClick={(event) => event.stopPropagation()}
           className={`${styles.whoCard} pointer-events-auto`}
         >
-          <user.icon stroke={1.75} aria-hidden="true" />
+          {user.logo ? (
+            <span className={styles.whoLogo}>
+              <BasePathImage
+                src={user.logo.src}
+                alt=""
+                width={160}
+                height={80}
+                className={user.logo.darken ? styles.logoDarken : undefined}
+              />
+            </span>
+          ) : (
+            <user.icon stroke={1.75} aria-hidden="true" />
+          )}
           <span className={styles.whoName}>{user.name}</span>
           <span className={styles.whoCaption}>{user.caption}</span>
         </a>
@@ -454,10 +459,19 @@ export function WhoSlide() {
         </section>
         <section className={styles.whoOthers}>
           <p className={styles.rowLabel}>Also listed on policyengine.org</p>
-          <div className={styles.whoChips}>
-            {others.map((name) => (
-              <span key={name} className={styles.whoChip}>
-                {name}
+          <div className={styles.whoLogos}>
+            {others.map((org) => (
+              <span key={org.name} className={styles.whoLogoCell}>
+                <span className={styles.whoLogoMark}>
+                  <BasePathImage
+                    src={org.logo.src}
+                    alt={`${org.name} logo`}
+                    width={160}
+                    height={80}
+                    className={org.logo.darken ? styles.logoDarken : undefined}
+                  />
+                </span>
+                <span className={styles.whoLogoName}>{org.name}</span>
               </span>
             ))}
           </div>
@@ -661,30 +675,6 @@ function Tiles({ items, count }: { items: readonly TileItem[]; count: number }) 
   );
 }
 
-export function NuffieldSlide() {
-  return (
-    <Frame
-      section="nuffield"
-      title="What the Nuffield Foundation funds"
-      scale={1.1}
-      subtitle="Two grants; each tile shows what exists today"
-    >
-      <div className={styles.grantCols}>
-        {grantTiles.map((grant, index) => (
-          <Reveal key={grant.grant} step={index + 1} className={styles.grantCol}>
-            <p className={`${styles.rowLabel} ${styles.footItem}`}>
-              <IconAward stroke={1.75} aria-hidden="true" />
-              {grant.grant} · {grant.meta}
-            </p>
-            <h2 className={styles.grantName}>“{grant.name}”</h2>
-            <Tiles items={grant.tiles} count={1} />
-          </Reveal>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
 // ---------- 5. The Autumn Budget 2026 dashboard ----------
 
 function BudgetCard() {
@@ -756,7 +746,7 @@ export function CalibrationDashboardSlide() {
 export function BudgetDashboardSlide() {
   return (
     <Frame
-      section="nuffield"
+      section="model"
       title="The Autumn Budget 2026 dashboard, by constituency"
       scale={1.1}
       fill
@@ -837,22 +827,6 @@ function StatusColumns({ groups }: { groups: readonly StatusGroup[] }) {
         </Reveal>
       ))}
     </div>
-  );
-}
-
-export function UsesSlide() {
-  return (
-    <Frame
-      section="uses"
-      title="RF’s published analyses, in PolicyEngine today"
-      scale={1.15}
-      subtitle="Grouped by what works now"
-    >
-      <StatusColumns groups={usesGroups} />
-      <Foot step={3}>
-        {usesFoot[0]}
-      </Foot>
-    </Frame>
   );
 }
 
@@ -1054,54 +1028,6 @@ export function CalibrationSlide() {
 
 // ---------- 19. Autumn Budget 2026 against the OBR ----------
 
-const money = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("en-GB")}`;
-const ratio = (pe: number, obr: number) => `${Math.round((100 * pe) / obr)}%`;
-
-export function BudgetObrSlide() {
-  const all = [...budgetRows, budgetPackage];
-  const max = Math.max(...all.flatMap((row) => [Math.abs(row.pe), Math.abs(row.obr)]));
-  const width = (value: number) => `${(82 * Math.abs(value)) / max}%`;
-  return (
-    <Frame
-      section="compare"
-      title="Autumn Budget 2026: PolicyEngine’s costings beside the OBR’s"
-      scale={0.86}
-      subtitle="All seven measures, as published on 31 October 2026; £m, negative is a cost"
-    >
-      <div className={styles.obrChart}>
-        <div className={styles.obrLegend}>
-          <span><i className={styles.obrKeyPe} /> PolicyEngine</span>
-          <span><i className={styles.obrKeyObr} /> OBR</span>
-          <span className={styles.obrRatioHead}>PE as % of OBR</span>
-        </div>
-        {all.map((row) => (
-          <div key={row.measure} className={`${styles.obrRow} ${row === budgetPackage ? styles.obrTotal : ""}`}>
-            <RowLabel icon={row.icon}>
-              {row.measure}
-              <span className={styles.obrYear}>{row.year}</span>
-            </RowLabel>
-            <div className={styles.obrBars}>
-              <span className={styles.obrBar}>
-                <i className={styles.obrPe} style={{ width: width(row.pe) }} />
-                <b>{money(row.pe)}</b>
-              </span>
-              <span className={styles.obrBar}>
-                <i className={styles.obrObr} style={{ width: width(row.obr) }} />
-                <b>{money(row.obr)}</b>
-              </span>
-            </div>
-            <span className={styles.obrRatio}>{ratio(row.pe, row.obr)}</span>
-          </div>
-        ))}
-      </div>
-      <Foot step={1}>
-        <span className={styles.footMuted}>
-          * Government estimate; the OBR could not certify it. † Income tax only. ‡ Before income tax. PolicyEngine’s run is static; reasons for each gap in the notes. {budgetLabel}
-        </span>
-      </Foot>
-    </Frame>
-  );
-}
 
 // ---------- 20. What we do not claim ----------
 

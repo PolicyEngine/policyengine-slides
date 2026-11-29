@@ -2,7 +2,6 @@ import type { SlideshowConfig } from "@/lib/types";
 import {
   BreakdownsSlide,
   BudgetDashboardSlide,
-  BudgetObrSlide,
   CalibrationSlide,
   CalibrationDashboardSlide,
   ClosingSlide,
@@ -13,7 +12,6 @@ import {
   LimitsSlide,
   MicrocosmBuildSlide,
   ModelSlide,
-  NuffieldSlide,
   OptionsSlide,
   PilotSlide,
   QuestionsSlide,
@@ -21,14 +19,13 @@ import {
   RulesSlide,
   StepsSlide,
   TitleSlide,
-  UsesSlide,
   WhoSlide,
   whole,
 } from "./slides";
 
-// 23 slides in six parts, shown by the part tracker along the top of each
+// 20 slides in five parts, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
-// meaning (slides 11, 20 and 21); reference slides,
+// meaning (slides 16 and 17); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
 // "builds" reveal their content in steps when presented live;
 // "exportBuilds: 1" gives each one page in a PDF export, where every step is
@@ -56,18 +53,14 @@ export const rf2026Config: SlideshowConfig = {
     whole(CalibrationSlide),
     CalibrationDashboardSlide,
     whole(BreakdownsSlide),
-    // Part 3. What the Nuffield Foundation funds.
-    { component: NuffieldSlide, builds: 2, exportBuilds: 1 },
     BudgetDashboardSlide,
-    // Part 4. The Resolution Foundation's uses.
-    whole(UsesSlide),
+    // Part 3. The Resolution Foundation's uses.
     whole(StepsSlide),
     whole(EnergySlide),
-    // Part 5. Checks.
-    whole(BudgetObrSlide),
+    // Part 4. Checks.
     whole(DataCompareSlide),
     LimitsSlide,
-    // Part 6. Routes in and a possible pilot.
+    // Part 5. Routes in and a possible pilot.
     whole(RoutesSlide),
     { component: OptionsSlide, builds: 3, exportBuilds: 1 },
     { component: PilotSlide, builds: 3, exportBuilds: 1 },
