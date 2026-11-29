@@ -9,7 +9,6 @@ import {
   DirectionsSlide,
   DecompositionSlide,
   GridSlide,
-  IndexBackupSlide,
   ExposureMethodSlide,
   ExposureSlide,
   AgendaSlide,
@@ -77,7 +76,5 @@ export const fpsBerlin2026Config: SlideshowConfig = {
     ConclusionsSlide,
     DirectionsSlide,
     ClosingSlide,
-    // Backup, for questions
-    IndexBackupSlide,
   ],
 };

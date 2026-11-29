@@ -27,7 +27,7 @@ in the notes for slides 10, 15 and 16).
 
 ## Timing
 
-26 slides plus one backup (five of them section dividers) in 25 minutes is under a minute each, so pace by part rather
+26 slides (five of them section dividers) in 25 minutes is under a minute each, so pace by part rather
 than by slide:
 
 | Part | Slides | Minutes | Ends by |
@@ -124,7 +124,7 @@ exposed group is zero, my normalisation. θ enters only relative to its
 minimum and mean, so the rebuilt series' level offset does not matter.
 Exposure varies between nine groups only. If asked: for the four groups
 with a negative AIOE, a higher θ raises the score; the unadjusted AIOE
-gives £8.0bn against £8.2bn after the displaced-count adjustment (backup slide 27).
+gives £8.0bn against £8.2bn after the displaced-count adjustment (see "If asked about other exposure scores").
 If the PDF from 27 November is on screen, correct it aloud: it says a
 higher θ lowers exposure, but for the four groups with a negative AIOE
 (caring, skilled trades, process, elementary) a higher θ moves the score
@@ -279,7 +279,9 @@ not a cut) and this paper's 7 per cent job loss are not two answers to one quest
 **26. Thank you.** Leave this up for the discussion. Two QR codes: the
 paper PDF in the uk-ai-study repository (github.com/PolicyEngine/uk-ai-study, paper/main.pdf) and my LinkedIn. SSRN still has the older version (£17.7bn, 1.87 points), so point people to the repo. If the 27 November PDF is on screen, its QR code opens SSRN: say the current paper is in the repo.
 
-**27. Backup: other exposure scores (after Thank you; show only if asked).** Explain "same number displaced": each
+## If asked about other exposure scores (not on the slides)
+
+ Explain "same number displaced": each
 measure's single run displaces a slightly different number of people by
 chance, and each extra million displaced adds £11.6bn, so every run is
 corrected to the average number displaced before comparing. Adjusted,
