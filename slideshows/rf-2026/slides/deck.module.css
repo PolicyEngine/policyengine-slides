@@ -2990,3 +2990,232 @@
 .briefRow .mini .badge {
   margin-top: calc(var(--u) * 0.1);
 }
+
+/* Slide 3: who uses PolicyEngine, as icon cards and a row of name chips. */
+.whoGroups {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.3);
+}
+.whoCards {
+  display: grid;
+  gap: calc(var(--u) * 1);
+  margin-top: calc(var(--u) * 0.7);
+}
+.whoCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: calc(var(--u) * 0.7);
+  row-gap: calc(var(--u) * 0.15);
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--u) * 0.6);
+  background: color-mix(in srgb, var(--pe-teal) 4%, white);
+  padding: calc(var(--u) * 0.8) calc(var(--u) * 1);
+  text-decoration: none;
+}
+.whoCard:hover {
+  border-color: var(--pe-teal);
+}
+.whoCard svg {
+  grid-row: 1 / span 2;
+  width: calc(var(--u) * 2.2);
+  height: calc(var(--u) * 2.2);
+  color: var(--pe-teal);
+}
+.whoName {
+  color: var(--pe-dark);
+  font-size: calc(var(--u) * 1.35);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.whoCaption {
+  color: var(--color-gray-600);
+  font-size: calc(var(--u) * 1.1);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.whoChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 0.5);
+  margin-top: calc(var(--u) * 0.6);
+}
+.whoChip {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: calc(var(--u) * 0.2) calc(var(--u) * 0.8);
+  color: var(--color-gray-700);
+  font-size: calc(var(--u) * 1.05);
+  white-space: nowrap;
+}
+
+/* Icon tiles: a title and one short line beside a large teal icon. */
+.tiles {
+  display: grid;
+  gap: calc(var(--u) * 1.1) calc(var(--u) * 2);
+  margin-top: calc(var(--u) * 1);
+}
+.tile {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1);
+}
+.tile > svg {
+  flex: none;
+  width: calc(var(--u) * 2.8);
+  height: calc(var(--u) * 2.8);
+  color: var(--pe-teal);
+}
+.tileTitle {
+  color: var(--pe-dark);
+  font-size: calc(var(--u) * 1.5);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.tileTitle .tag {
+  vertical-align: middle;
+  font-size: calc(var(--u) * 0.85);
+}
+.tileText {
+  margin-top: calc(var(--u) * 0.15);
+  color: var(--color-gray-600);
+  font-size: calc(var(--u) * 1.25);
+  line-height: 1.3;
+}
+
+/* The Nuffield slide: one column per grant. */
+.grantCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--u) * 3);
+}
+.grantCol {
+  border-top: 2px solid var(--pe-teal);
+  padding-top: calc(var(--u) * 0.9);
+}
+.grantName {
+  margin-top: calc(var(--u) * 0.4);
+  color: var(--pe-dark);
+  font-size: calc(var(--u) * 1.4);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Status columns: Done, Partly, Not yet, each with its tiles. */
+.statusCols {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr 1fr;
+  gap: calc(var(--u) * 2.4);
+  align-items: start;
+}
+.statusCol {
+  border-top: 1px solid var(--line);
+  padding-top: calc(var(--u) * 0.9);
+}
+.statusCol > .tag {
+  font-size: calc(var(--u) * 1.05);
+}
+.statusCol .tiles {
+  gap: calc(var(--u) * 1);
+}
+.statusCol .tile > svg {
+  width: calc(var(--u) * 2.3);
+  height: calc(var(--u) * 2.3);
+}
+.statusCol .tileTitle {
+  font-size: calc(var(--u) * 1.35);
+}
+.statusCol .tileText {
+  font-size: calc(var(--u) * 1.15);
+}
+
+/* The OBR comparison as paired bars. */
+.obrChart {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 0.35);
+}
+.obrLegend {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--u) * 1.6);
+  color: var(--color-gray-600);
+  font-size: calc(var(--u) * 1.1);
+}
+.obrLegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.4);
+}
+.obrKeyPe,
+.obrKeyObr {
+  display: inline-block;
+  width: calc(var(--u) * 1);
+  height: calc(var(--u) * 0.6);
+  border-radius: 2px;
+}
+.obrKeyPe,
+.obrPe {
+  background: var(--pe-teal);
+}
+.obrKeyObr,
+.obrObr {
+  background: var(--color-gray-300);
+}
+.obrRow {
+  display: grid;
+  grid-template-columns: 2.3fr 4fr 0.6fr;
+  align-items: center;
+  gap: calc(var(--u) * 1.4);
+  border-top: 1px solid var(--line);
+  padding-top: calc(var(--u) * 0.35);
+}
+.obrTotal {
+  border-top: 2px solid var(--pe-teal);
+}
+.obrTotal .targetTopic {
+  font-weight: 700;
+}
+.obrYear {
+  margin-left: calc(var(--u) * 0.6);
+  color: var(--color-gray-500);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+.obrBars {
+  display: grid;
+  gap: calc(var(--u) * 0.2);
+}
+.obrBar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 0.5);
+  font-size: calc(var(--u) * 1.05);
+}
+.obrBar i {
+  display: block;
+  height: calc(var(--u) * 0.7);
+  min-width: 2px;
+  border-radius: 2px;
+}
+.obrBar b {
+  color: var(--color-gray-700);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.obrRatio {
+  color: var(--pe-dark);
+  font-size: calc(var(--u) * 1.4);
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.obrBar i {
+  flex: none;
+}
+.obrRatioHead {
+  min-width: calc(var(--u) * 9);
+  justify-content: flex-end;
+  font-weight: 600;
+}

@@ -18,7 +18,11 @@ import { speakers } from "@/lib/speakers";
 import { SlideshowProvider, useSlideshowContextSafe } from "@/components/core/SlideshowContext";
 import {
   breakdowns,
-  coverageFootItems,
+  compareRows,
+  calibrationPages,
+  usesGroups,
+  stepsGroups,
+  grantTiles,
   microcosmFootItems,
   modelFootItems,
   optionsFootItems,
@@ -39,7 +43,6 @@ import {
   coverage,
   dataCompare,
   energy,
-  funder,
   grant1Foot,
   grant2Foot,
   grantRows,
@@ -77,6 +80,9 @@ import {
   whoWeAre,
   type CompareRow,
   type Logo,
+  type TileItem,
+  type StatusGroup,
+  type WhoUser,
   type MapRow,
   type PartKey,
   type Tag,
@@ -453,13 +459,34 @@ function LogoSection({ title, logos, cells }: { title: string; logos: Logo[]; ce
   );
 }
 
+function WhoCards({ users, count }: { users: WhoUser[]; count: number }) {
+  return (
+    <div className={styles.whoCards} style={columns(count)}>
+      {users.map((user) => (
+        <a
+          key={user.name}
+          href={user.source.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => event.stopPropagation()}
+          className={`${styles.whoCard} pointer-events-auto`}
+        >
+          <user.icon stroke={1.75} aria-hidden="true" />
+          <span className={styles.whoName}>{user.name}</span>
+          <span className={styles.whoCaption}>{user.caption}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function WhoSlide() {
-  const { facts, government, thinkTanks } = whoWeAre;
+  const { facts, government, research, others } = whoWeAre;
   return (
     <Frame
       section="intro"
       title="Who we are"
-      scale={1.1}
+      scale={1.05}
       subtitle="A non-partisan non-profit building open-source tax-benefit models"
     >
       <Reveal step={1} className={styles.facts}>
@@ -490,34 +517,25 @@ export function WhoSlide() {
           </div>
         ))}
       </Reveal>
-      <div className={styles.logoGroups}>
-        <Reveal step={2}>
-          <section className={styles.logoSection}>
-            <h2 className={styles.rowLabel}>Government and Parliament: used, trialled or cited</h2>
-            <ul className={styles.govList}>
-              {government.map((org) => (
-                <li key={org.name}>
-                  {org.icon && <org.icon stroke={1.75} aria-hidden="true" />}
-                  <span>
-                    <a
-                      href={org.source?.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(event) => event.stopPropagation()}
-                      className="pointer-events-auto"
-                    >
-                      {org.name}
-                    </a>
-                    : {org.caption}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Reveal>
-        <Reveal step={3}>
-          <LogoSection title="Think tanks and researchers: published work using PolicyEngine" logos={thinkTanks} cells={thinkTanks.length} />
-        </Reveal>
+      <div className={styles.whoGroups}>
+        <section>
+          <p className={styles.rowLabel}>Government and Parliament</p>
+          <WhoCards users={government} count={3} />
+        </section>
+        <section>
+          <p className={styles.rowLabel}>Published research using PolicyEngine</p>
+          <WhoCards users={research} count={5} />
+        </section>
+        <section className={styles.whoOthers}>
+          <p className={styles.rowLabel}>Also among policyengine.org’s users</p>
+          <div className={styles.whoChips}>
+            {others.map((name) => (
+              <span key={name} className={styles.whoChip}>
+                {name}
+              </span>
+            ))}
+          </div>
+        </section>
       </div>
     </Frame>
   );
@@ -618,7 +636,6 @@ export function CoverageSlide() {
           </Reveal>
         ))}
       </div>
-      <FootItems step={coverage.length + 1} label="In the code, not yet in the registry:" items={coverageFootItems} />
     </Frame>
   );
 }
@@ -693,45 +710,51 @@ export function BreakdownsSlide() {
 
 // ---------- 4. The Nuffield Foundation grants ----------
 
+/** Icon tiles: a short title and at most one short line each. */
+function Tiles({ items, count }: { items: readonly TileItem[]; count: number }) {
+  return (
+    <div className={styles.tiles} style={columns(count)}>
+      {items.map((item) => (
+        <div key={item.title} className={styles.tile}>
+          <item.icon stroke={1.6} aria-hidden="true" />
+          <div>
+            <p className={styles.tileTitle}>
+              {item.title}
+              {item.tag && (
+                <>
+                  {" "}
+                  <StatusTag tag={item.tag} />
+                </>
+              )}
+            </p>
+            {item.text && <p className={styles.tileText}>{item.text}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function NuffieldSlide() {
   return (
     <Frame
       section="nuffield"
-      title="The Nuffield Foundation grants: what they named and what exists today"
-      scale={0.96}
-      subtitle="Local-area analysis first, then Budget analysis by constituency and Council Tax Reduction"
+      title="What the Nuffield Foundation funds"
+      scale={1.1}
+      subtitle="Two grants: local data and open tools, then Budget analysis by place"
     >
-      <Reveal step={1} className={styles.grants}>
-        {grants.map((grant) => (
-          <div key={grant.title} className={styles.grant}>
+      <div className={styles.grantCols}>
+        {grantTiles.map((grant, index) => (
+          <Reveal key={grant.grant} step={index + 1} className={styles.grantCol}>
             <p className={`${styles.rowLabel} ${styles.footItem}`}>
               <IconAward stroke={1.75} aria-hidden="true" />
-              {grant.title}
+              {grant.grant} · {grant.meta}
             </p>
-            <h2>“{grant.name}”</h2>
-            <p>
-              <strong>{grant.amount}</strong> · {grant.dates}
-            </p>
-          </div>
+            <h2 className={styles.grantName}>“{grant.name}”</h2>
+            <Tiles items={grant.tiles} count={1} />
+          </Reveal>
         ))}
-      </Reveal>
-      <Reveal step={2}>
-        <p className={`${styles.rowLabel} ${styles.tableLabel}`}>Grant 1: the areas Nuffield lists, and what exists today</p>
-        <Table
-          dense
-          template="1.5fr 2.6fr 0.7fr"
-          heads={["What Nuffield lists", "What exists today", "Status"]}
-          rows={grantRows.map((row) => ({
-            key: row.area,
-            step: 2,
-            cells: [<RowLabel key="l" icon={row.icon}>{row.area}</RowLabel>, row.today, <StatusTag key="t" tag={row.tag} />],
-          }))}
-        />
-      </Reveal>
-      <Foot step={2}>
-        <span className={styles.footStrong}>{grant1Foot}</span>
-      </Foot>
-      <Foot step={3}>{grant2Foot}</Foot>
+      </div>
     </Frame>
   );
 }
@@ -771,6 +794,36 @@ function BudgetCard() {
         </p>
       </div>
     </div>
+  );
+}
+
+export function CalibrationDashboardSlide() {
+  return (
+    <Frame
+      section="model"
+      title="The calibration dashboard, live"
+      scale={1.1}
+      fill
+      subtitle="Every target and its fit, for the certified build of 22 November 2026"
+    >
+      <Only when="live">
+        <Embed href={sources.dashboard.href} title={sources.dashboard.label} zoom={0.8} />
+      </Only>
+      <Only when="export">
+        <div className={styles.dashCard}>
+          <div className={styles.embedBar}>
+            <span className={styles.embedAddress}>
+              <IconWorld stroke={1.8} aria-hidden="true" />
+              {new URL(sources.dashboard.href).host}
+            </span>
+          </div>
+          <div className={styles.dashBody}>
+            <h2 className={styles.figureTitle}>On the live page</h2>
+            <Tiles items={calibrationPages} count={2} />
+          </div>
+        </div>
+      </Only>
+    </Frame>
   );
 }
 
@@ -888,15 +941,29 @@ function MapTable({
   );
 }
 
+/** Three columns by status, each a list of icon tiles. */
+function StatusColumns({ groups }: { groups: readonly StatusGroup[] }) {
+  return (
+    <div className={styles.statusCols}>
+      {groups.map((group, index) => (
+        <Reveal key={group.tag.label} step={index + 1} className={styles.statusCol}>
+          <StatusTag tag={group.tag} />
+          <Tiles items={group.items} count={1} />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
 export function UsesSlide() {
   return (
     <Frame
       section="uses"
-      title="RF’s published analyses, mapped to PolicyEngine"
-      scale={0.9}
-      subtitle="What RF publishes, and what PolicyEngine does today"
+      title="RF’s published analyses, in PolicyEngine today"
+      scale={1.15}
+      subtitle="Grouped by what works now"
     >
-      <MapTable rows={usesTable} firstHead="RF’s use" whereHead="Where" template="2.2fr 1.5fr 3.1fr 1.3fr" />
+      <StatusColumns groups={usesGroups} />
       <Foot step={3}>
         {usesFoot[0]}
         <br />
@@ -910,17 +977,11 @@ export function StepsSlide() {
   return (
     <Frame
       section="uses"
-      title="Each step of the projection method, mapped to PolicyEngine"
-      scale={0.85}
-      subtitle="Which steps are the model’s, which are RF’s own, and what PolicyEngine does today"
+      title="Projecting incomes: each step in PolicyEngine today"
+      scale={1.08}
+      subtitle="Base data, weights, uprating, rules and take-up"
     >
-      <MapTable
-        rows={stepsTable}
-        firstHead="Step"
-        whereHead="Whose"
-        alsoLabel={stepsAlsoLabel}
-        template="2.15fr 1.35fr 3.3fr 1.3fr"
-      />
+      <StatusColumns groups={stepsGroups} />
       <Foot step={2} tone="caution">
         <span className={styles.footItem}>
           <IconAlertTriangle stroke={1.75} aria-hidden="true" />
@@ -1009,11 +1070,11 @@ export function DataCompareSlide() {
   return (
     <Frame
       section="compare"
-      title="The data: PolicyEngine, the IPPR model and UKMOD"
-      scale={0.9}
-      subtitle="Three ways of preparing the same survey. IPPR column: as RF uses it, from published notes"
+      title="PolicyEngine, the IPPR model and UKMOD"
+      scale={0.95}
+      subtitle="Seven points of difference. IPPR column: as RF uses it, from published notes"
     >
-      <CompareTable rows={dataCompare} />
+      <CompareTable rows={compareRows} />
     </Frame>
   );
 }
@@ -1039,7 +1100,7 @@ export function CalibrationSlide() {
   const max = Math.max(...publishers.map((row) => row.count));
   return (
     <Frame
-      section="compare"
+      section="model"
       title="Calibration: weights fitted to official statistics"
       scale={1.1}
       subtitle="Certified build of 22 November 2026. In-sample fit"
@@ -1121,61 +1182,45 @@ const budgetGroups = [
 ];
 
 export function BudgetObrSlide() {
-  const all = [...budgetRows, { ...budgetPackage, step: 2 }];
+  const all = [...budgetRows, budgetPackage];
+  const max = Math.max(...all.flatMap((row) => [Math.abs(row.pe), Math.abs(row.obr)]));
+  const width = (value: number) => `${(82 * Math.abs(value)) / max}%`;
   return (
     <Frame
       section="compare"
       title="Autumn Budget 2026: PolicyEngine’s costings beside the OBR’s"
-      scale={0.92}
-      subtitle="All seven measures, as published on 31 October 2026, with the main reason where known"
+      scale={0.86}
+      subtitle="All seven measures, as published on 31 October 2026; £m, negative is a cost"
     >
-      <div>
-        <Table
-          dense
-          template="2.1fr 0.7fr 0.95fr 0.7fr 0.85fr 3.9fr"
-          heads={[
-            "Measure, £m",
-            "Year",
-            <span key="p" className={styles.num}>PolicyEngine</span>,
-            <span key="o" className={styles.num}>OBR</span>,
-            <span key="r" className={styles.num}>PE as % of OBR</span>,
-            "Main reason",
-          ]}
-          rows={all.flatMap((row, index) => {
-            const group = budgetGroups.find((g) => g.before === index);
-            const groupRow = group
-              ? [{ key: group.label, step: row.step, span: true, className: styles.mapGroup, cells: [<span key="g" className={styles.rowLabel}>{group.label}</span>] as ReactNode[] }]
-              : [];
-            return [
-              ...groupRow,
-              {
-                key: row.measure,
-                step: row.step,
-                span: false,
-                className: row.measure === budgetPackage.measure ? styles.mapTotal : undefined,
-                cells: [
-                  <RowLabel key="m" icon={row.icon}>{row.measure}</RowLabel>,
-                  row.year,
-                  <span key="p" className={styles.num}>{money(row.pe)}</span>,
-                  <span key="o" className={styles.num}>{money(row.obr)}</span>,
-                  <span key="r" className={`${styles.num} ${styles.targetSource}`}>{ratio(row.pe, row.obr)}</span>,
-                  <span key="w" className={styles.reasonCell}>{row.reason}</span>,
-                ] as ReactNode[],
-              },
-            ];
-          })}
-        />
-        <div className={styles.tableNotes}>
-          {budgetNotes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
+      <div className={styles.obrChart}>
+        <div className={styles.obrLegend}>
+          <span><i className={styles.obrKeyPe} /> PolicyEngine</span>
+          <span><i className={styles.obrKeyObr} /> OBR</span>
+          <span className={styles.obrRatioHead}>PE as % of OBR</span>
         </div>
+        {all.map((row) => (
+          <div key={row.measure} className={`${styles.obrRow} ${row === budgetPackage ? styles.obrTotal : ""}`}>
+            <RowLabel icon={row.icon}>
+              {row.measure.replace(/[*†‡]+$/, "")}
+              <span className={styles.obrYear}>{row.year}</span>
+            </RowLabel>
+            <div className={styles.obrBars}>
+              <span className={styles.obrBar}>
+                <i className={styles.obrPe} style={{ width: width(row.pe) }} />
+                <b>{money(row.pe)}</b>
+              </span>
+              <span className={styles.obrBar}>
+                <i className={styles.obrObr} style={{ width: width(row.obr) }} />
+                <b>{money(row.obr)}</b>
+              </span>
+            </div>
+            <span className={styles.obrRatio}>{ratio(row.pe, row.obr)}</span>
+          </div>
+        ))}
       </div>
-      <Foot step={3}>
-        {budgetYears}
-        <br />
+      <Foot step={1}>
         <span className={styles.footMuted}>
-          {budgetBehaviour} {budgetLabel}
+          Income tax measures shown for 2029–30. Main reason for each gap in the notes. {budgetBehaviour} {budgetLabel}
         </span>
       </Foot>
     </Frame>
@@ -1342,7 +1387,7 @@ export function ClosingSlide() {
   return (
     <Slide isEnd className={styles.deck}>
       <h1 className={`${styles.closingTitle} font-display font-bold text-center`}>Thank you</h1>
-      <p className={`${styles.closingSubtitle} text-center text-white/85`}>Sources for every figure are in the notes and the public repository</p>
+      <p className={`${styles.closingSubtitle} text-center text-white/85`}>Sources for every figure are in the speaker notes</p>
       <div className={`${styles.closingContacts} grid w-full max-w-5xl grid-cols-2 self-center`}>
         {closingLinks.map(({ label, href }) => (
           <a
@@ -1353,21 +1398,11 @@ export function ClosingSlide() {
             onClick={(event) => event.stopPropagation()}
             className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 transition-colors hover:bg-white/20"
           >
-            <Badge icon={href.startsWith("mailto:") ? IconMail : href.includes("github.com") ? IconBrandGithub : IconWorld} size="small" />
+            <Badge icon={href.startsWith("mailto:") ? IconMail : IconWorld} size="small" />
             <span className="font-medium">{label}</span>
           </a>
         ))}
       </div>
-      <a
-        href={funder.source.href}
-        target="_blank"
-        rel="noreferrer"
-        onClick={(event) => event.stopPropagation()}
-        className={`${styles.closingFunder} self-center`}
-      >
-        <span>{funder.label}</span>
-        <BasePathImage src={funder.logo} alt={funder.name} width={funder.width} height={funder.height} />
-      </a>
     </Slide>
   );
 }

@@ -4,22 +4,20 @@ import {
   BudgetDashboardSlide,
   BudgetObrSlide,
   CalibrationSlide,
+  CalibrationDashboardSlide,
   ClosingSlide,
   CoverageSlide,
   DataCompareSlide,
   EnergySlide,
   InBriefSlide,
   LimitsSlide,
-  MethodSlide,
   MicrocosmBuildSlide,
   ModelSlide,
   NuffieldSlide,
   OptionsSlide,
   PilotSlide,
   QuestionsSlide,
-  ReportsSlide,
   RoutesSlide,
-  RulesCompareSlide,
   RulesSlide,
   StepsSlide,
   TitleSlide,
@@ -28,9 +26,9 @@ import {
   whole,
 } from "./slides";
 
-// 25 slides in six parts, shown by the part tracker along the top of each
+// 23 slides in six parts, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
-// meaning (slides 4, 12, 14's second group, 22 and 23); reference slides,
+// meaning (slides 11, 20 and 21); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
 // "builds" reveal their content in steps when presented live;
 // "exportBuilds: 1" gives each one page in a PDF export, where every step is
@@ -50,26 +48,24 @@ export const rf2026Config: SlideshowConfig = {
     TitleSlide,
     InBriefSlide,
     whole(WhoSlide),
-    // Part 2. The Nuffield Foundation grants.
-    { component: NuffieldSlide, builds: 3, exportBuilds: 1 },
-    BudgetDashboardSlide,
-    // Part 3. The model and the data.
+    // Part 2. The model and the data.
     whole(ModelSlide),
     whole(RulesSlide),
     whole(CoverageSlide),
     whole(MicrocosmBuildSlide),
+    whole(CalibrationSlide),
+    CalibrationDashboardSlide,
     whole(BreakdownsSlide),
-    // Part 4. The Resolution Foundation's research.
-    ReportsSlide,
-    { component: MethodSlide, builds: 5, exportBuilds: 1 },
+    // Part 3. What the Nuffield Foundation funds.
+    { component: NuffieldSlide, builds: 2, exportBuilds: 1 },
+    BudgetDashboardSlide,
+    // Part 4. The Resolution Foundation's uses.
     whole(UsesSlide),
-    { component: StepsSlide, builds: 2, exportBuilds: 1 },
+    whole(StepsSlide),
     whole(EnergySlide),
     // Part 5. Checks.
+    whole(BudgetObrSlide),
     whole(DataCompareSlide),
-    whole(RulesCompareSlide),
-    whole(CalibrationSlide),
-    { component: whole(BudgetObrSlide) },
     LimitsSlide,
     // Part 6. Routes in and a possible pilot.
     whole(RoutesSlide),
