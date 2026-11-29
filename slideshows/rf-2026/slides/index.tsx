@@ -836,7 +836,7 @@ export function StepsSlide() {
       section="uses"
       title="Projecting incomes: each step in PolicyEngine today"
       scale={1.08}
-      subtitle="RF’s steps as we read LSO 2026, Annex 1"
+      subtitle="RF’s steps as we read Annex 1, plus three of ours: VAT, Council Tax Support, RF’s own file"
     >
       <StatusColumns groups={stepsGroups} />
       <Foot step={2} tone="caution">

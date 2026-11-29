@@ -72,8 +72,8 @@ end, on slide 19.
 "We are a non-profit, funded in the UK by the Nuffield Foundation. The
 models are open source. They have been used in government and Parliament,
 and in published research." Do not read the cards. The bottom row of logos
-is other organisations on policyengine.org's users page; the site states no
-specific use for them, so we claim none.
+is other organisations in the logo strip on policyengine.org's home page;
+the site states no specific use for them, so we claim none.
 
 If asked:
 
@@ -270,8 +270,9 @@ analysis.
 ### 12. Projecting incomes: each step in PolicyEngine today (spoken, 2 minutes 45)
 
 "Each tile is a step of an RF projection, as we read Annex 1 of the Living
-Standards Outlook 2026, placed by what PolicyEngine does today. Please
-correct us." Then the key. "Done": a standard output or the code does it
+Standards Outlook 2026, placed by what PolicyEngine does today. Three are
+our additions: VAT and fuel duty, Council Tax Support, and RF's own file.
+Please correct us." Then the key. "Done": a standard output or the code does it
 today. "Partly": the pieces exist, but something RF's method needs is
 missing or works only in Python. "Not yet": it would need building, or is
 untested. Then three gaps, in this order.
@@ -295,7 +296,8 @@ slide 17. Finish on the "Known gap" line.
 
 Last, one sentence on RF's published analyses, which have no slide: decile
 charts and the LHA freeze run today; projections, child poverty and
-non-take-up partly; a Parliament's cumulative impact not yet. Question 1 on
+non-take-up partly; a Parliament's cumulative impact not yet, because there
+is no earlier-policy baseline. Question 1 on
 slide 19 asks which would matter most. Which steps would stay in RF's own
 code is question 3.
 
@@ -628,8 +630,9 @@ C.
   it. It needs a token, a route for RF to hold Microcosm under its own UK
   Data Service terms, and the missing steps.
 
-The strip along the bottom lists those steps. They are the gaps from slide
-12, so do not go through them again. The alternative is RF's own file run
+The strip along the bottom lists those steps. Four are the gaps from slide
+12 and the fifth is the earlier-policy baseline mentioned there, so do not
+go through them again. The alternative is RF's own file run
 through PolicyEngine's rules, the last "Not yet" tile on slide 12. Say
 once, for slide 16: most of these uses need Python, written by an analyst
 or an assistant.
@@ -689,7 +692,7 @@ Stop presenting and leave this slide up. Read the two cells at the top as
 our reading, for RF to correct, one sentence each:
 
 - RF's uses: OBR uprating and VAT are done today (slide 12); most other
-  projection steps are part-built and need Python.
+  projection steps are part-built.
 - Main gaps: poverty levels below HBAI's, future-year weights, take-up
   fixed at build and an earlier-policy baseline.
 

@@ -429,14 +429,14 @@ export const parts = [
     icon: IconFileSearch,
     title: "The Resolution Foundation’s research",
     short: "RF’s uses",
-    text: "RF’s published analyses, mapped to PolicyEngine",
+    text: "RF’s projection steps, mapped to PolicyEngine",
   },
   {
     key: "compare",
     icon: IconGitCompare,
     title: "Checks",
     short: "Checks",
-    text: "Official costings, the models compared, known limits",
+    text: "The models compared, known limits",
   },
   {
     key: "next",
@@ -457,7 +457,7 @@ export const inBrief = [
   {
     label: "RF’s uses",
     icon: IconFileSearch,
-    text: "OBR uprating and VAT done; most projection steps part-built, in Python",
+    text: "OBR uprating and VAT done; most projection steps part-built",
   },
   {
     label: "Main gaps",
@@ -475,12 +475,11 @@ export const inBrief = [
 // experimental, on PolicyEngine ("no10"); HM Treasury's pilot, recorded on 17
 // December 2024, not deployed ("hmt"); a Lords debate of 24 February 2026
 // cited House of Commons Library research that used PolicyEngine
-// ("hansard"). Shown as a text list, not logos: the links are a use, a pilot
-// and a citation, and official logos would overstate them (Parliament's
-// portcullis is also restricted in use). The OBR's listing of PolicyEngine
-// among organisations it engaged with ("obr") is left off as too weak.
-// Think tanks: only those with a public source (the BIST deck's links); the
-// Good Growth Foundation and WPI Economics, which have none, are left off.
+// ("hansard"). No 10 and the House of Lords carry a logo; HM Treasury, which
+// policyengine.org does not list, has an icon. The OBR's listing of
+// PolicyEngine among organisations it engaged with ("obr") is left off as too
+// weak. Research cards: only organisations with a public source. The bottom
+// row is the rest of the site's UK logo strip, with no use claimed.
 export type Logo = {
   name: string;
   logo?: string;
@@ -1880,7 +1879,7 @@ export const pilotCandidates = [
   {
     icon: IconReceiptTax,
     title: "Candidate 1: Spread thin, Fig 8",
-    text: "Agree the measures first (RF £4.4bn; PolicyEngine £3.11bn). Deciles too: about 375 effective households per vigintile",
+    text: "Agree the list of measures first: the headlines differ in scope. Show deciles as well: about 375 effective households per vigintile",
   },
   { icon: IconBolt, title: "Candidate 2, smaller: Billing me softly", text: "Already encoded; add the non-take-up method" },
 ];

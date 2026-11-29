@@ -120,7 +120,7 @@ timings and checkpoints.
   other slide is shown whole, and slide 19 shows all six questions at once.
 - Slide 3 shows cards for government, Parliament and published research,
   each linked to a public source, and a row of logos for other
-  organisations on policyengine.org's users page; the site states no
+  organisations in policyengine.org's home-page logo strip; the site states no
   specific use for those, so the slide claims none.
 - One Microcosm build for every data figure; results from other builds
   carry a run label on the slide or in the notes.
