@@ -425,7 +425,7 @@ export function ScenarioSlide() {
       section="method"
       title="The shock has three channels: job loss, pay, capital income"
       subtitle="Step 3: a scenario, not a forecast. The job loss Goldman Sachs expects over about ten years of AI adoption, applied all at once in one year (Briggs and Kodnani 2023, as used by Doorley et al. 2026)"
-      scale={0.94}
+      scale={0.8}
     >
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={columns(3)}>
         {scenarioInputs.map((stat, index) => (
@@ -441,6 +441,7 @@ export function ScenarioSlide() {
               <span className={fps.kpiLabel} style={{ marginTop: 0 }}>{shockCards[index].plain}</span>
             </div>
             <p className={fps.pointText}>{shockCards[index].detail}</p>
+            <p className={fps.cardSource}>{shockCards[index].source}</p>
           </div>
         ))}
       </div>
