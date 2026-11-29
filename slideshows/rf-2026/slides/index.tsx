@@ -332,7 +332,7 @@ export function TitleSlide() {
           PolicyEngine UK and the Resolution Foundation’s modelling
         </h1>
         <p className="text-center text-2xl text-balance text-white opacity-80">
-          PolicyEngine UK, its Microcosm data, and how the Resolution Foundation’s analysis maps to it
+          PolicyEngine UK, its Microcosm data, and ways to work together
         </p>
         <div className="mt-4 flex items-start justify-center gap-16">
           {coverSpeakers.map((speaker) => (
