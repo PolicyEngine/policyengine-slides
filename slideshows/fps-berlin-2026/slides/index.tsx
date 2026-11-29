@@ -693,11 +693,11 @@ export function CentralSlide() {
   const pct = (value: number) => `${(Math.abs(value) / top) * 100}%`;
   const afterWage = top + channels[1].value;
   return (
-    <Frame section="central" title="£7.3bn a year, the net of flows several times larger" subtitle="A scenario, not a forecast. Central case: job losses follow exposure; 2027–28, average of 50 draws" scale={0.86}>
+    <Frame section="central" title="£7.3bn a year: what is left after much larger flows cancel out" subtitle="A scenario, not a forecast. Central case: job losses follow exposure; 2027–28, average of 50 runs" scale={0.86}>
       <Stats items={central} small />
       <Chips items={centralChips} />
       <div>
-        <p className={fps.sideHead}>The three channels alone, £bn a year (20 draws)</p>
+        <p className={fps.sideHead}>The three channels alone, £bn a year (average of 20 runs)</p>
         <div className={fps.waterfall}>
           <p className={fps.wfLabel}>
             {channels[0].label}
@@ -728,7 +728,7 @@ export function CentralSlide() {
           </div>
           <p className={fps.wfLabel}>
             Net cost
-            <span>20 of the 50 draws</span>
+            <span>average of 20 runs</span>
           </p>
           <div className={fps.wfTrack}>
             <div className={`${fps.wfBar} ${fps.wfNet}`} style={{ left: 0, width: pct(7.2) }}>
@@ -756,7 +756,7 @@ export function TransitionSlide() {
           width={1600}
           height={900}
           alt="Share of each income decile moving from employment to unemployment, rising from about 0.8 per cent in the bottom decile to about 5.6 per cent in the top"
-          caption="Central case, average of 50 draws; error bars: 95% interval for the mean (random draws only)"
+          caption="Central case, average of 50 runs; bars: 95% range from the random pick of who loses the job"
         />
         <div style={{ display: "grid", gap: "calc(var(--u) * 2)" }}>
           {transitionStats.map((stat, index) => (
@@ -774,7 +774,7 @@ export function DecompositionSlide() {
     <Frame
       section="central"
       title="The income loss falls in the upper-middle deciles"
-      subtitle="Change by decile in market income, benefits and taxes, as a share of baseline disposable income (one draw)"
+      subtitle="Change by decile in market income, benefits and taxes, as a share of baseline disposable income (one run)"
       scale={1.0}
       fill
     >
@@ -784,7 +784,7 @@ export function DecompositionSlide() {
           width={1800}
           height={900}
           alt="Change in disposable income, market income, benefits and taxes by income decile, central case, one draw"
-          caption="Central case, one draw; the residual is council tax and pension deductions"
+          caption="Central case, one run; 'other' is council tax and pension deductions"
         />
         <Points items={decompositionPoints} />
       </div>
@@ -797,7 +797,7 @@ export function AbsorptionSlide() {
     <Frame
       section="central"
       title="The system absorbs 29% of the loss, almost all through lower taxes"
-      subtitle="To isolate job loss: a smaller run with no pay or capital offsets (1.67% of employees, the size of the OBR's scenario)"
+      subtitle="To isolate job loss: a smaller shock with no pay rise or capital gain (1.67% of employees, the size of the OBR's scenario)"
       scale={0.9}
     >
       <Stats items={absorption} small />
@@ -837,7 +837,7 @@ export function MarginSlide() {
     <Frame
       section="comparisons"
       title="As wage cuts, the same loss costs more and raises poverty less"
-      subtitle="Same total earnings loss, spread as wage cuts graded by exposure (20 draws)"
+      subtitle="Same total earnings loss, spread as wage cuts that are larger in more exposed jobs (average of 20 runs)"
       scale={0.86}
     >
       <div className={fps.margins}>
@@ -918,7 +918,7 @@ export function GridSlide() {
     <Frame
       section="sensitivity"
       title="Average income falls unless pay rises keep pace with job loss"
-      subtitle="Change in average household disposable income (%), by job-loss rate and pay rise (one draw)"
+      subtitle="Change in average household disposable income (%), by job-loss rate and pay rise (one run)"
       scale={1.0}
       fill
     >
@@ -928,7 +928,7 @@ export function GridSlide() {
           width={2000}
           height={1000}
           alt="Grid of changes in average household disposable income by job-loss rate (0 to 10 per cent) and pay rise (0 to 5 per cent)"
-          caption="Across: job-loss rate. Up: pay rise for those who stay. One draw, capital shock on"
+          caption="Across: job-loss rate. Up: pay rise for those who stay. One run, capital-income rise included"
         />
         <Points items={gridPoints} />
       </div>
@@ -945,7 +945,7 @@ export function ClosureSlide() {
     <Frame
       section="sensitivity"
       title="Where the lost wage bill goes decides whether the budget gains or loses"
-      subtitle={`The rise in capital income was assumed; here part of the £${closure.labourFall}bn fall in labour income returns as company profit, taxed at 25% (one draw)`}
+      subtitle={`The rise in capital income was assumed; here part of the £${closure.labourFall}bn fall in labour income returns as company profit, taxed at 25% (one run)`}
       scale={1.05}
     >
       <div className={fps.rangeBox}>
@@ -962,7 +962,7 @@ export function ClosureSlide() {
           <span className={fps.rangeTick} style={{ left: at(7.3) }} />
           <span className={`${fps.rangeTag} ${fps.rangeAbove}`} style={{ left: at(7.3) }}>
             <strong>£7.3bn</strong>
-            central case, one draw
+            central case, one run
           </span>
           <span className={fps.rangeTick} style={{ left: at(14.4) }} />
           <span className={`${fps.rangeTag} ${fps.rangeBelow}`} style={{ left: at(14.4), transform: "translateX(-75%)" }}>
@@ -982,8 +982,8 @@ export function PolicySlide() {
   return (
     <Frame
       section="sensitivity"
-      title="Three stylised policy responses: cost per point of poverty avoided"
-      subtitle="Each added on top of the central shock, 2027–28 (average of 50 draws)"
+      title="Three possible policy responses: cost per point of poverty avoided"
+      subtitle="Each added on top of the central shock, 2027–28 (average of 50 runs)"
       scale={1.05}
     >
       <table className={fps.table}>
@@ -992,7 +992,7 @@ export function PolicySlide() {
             <th>Reform</th>
             <th className={fps.num}>Annual cost (£bn)</th>
             <th className={fps.num}>Change in absolute poverty (points)</th>
-            <th className={fps.num}>£bn per point of poverty avoided</th>
+            <th className={fps.num}>Cost per point of poverty avoided (£bn)</th>
           </tr>
         </thead>
         <tbody>
@@ -1112,22 +1112,22 @@ export function IndexBackupSlide() {
   return (
     <Frame
       section="sensitivity"
-      title="Five exposure scores give £4–8bn on one draw"
-      subtitle="The cost under five exposure scores, on one draw adjusted to the average number displaced"
+      title="Five ways to measure AI exposure give a cost of £4–8bn"
+      subtitle="The central shock under five exposure measures, one run each, corrected to the same number of people displaced"
       scale={1.05}
     >
       <div className={fps.split}>
         <table className={fps.table}>
           <thead>
             <tr>
-              <th>Score</th>
-              <th className={fps.num}>Cost on the draw (£bn)</th>
-              <th className={fps.num}>Adjusted (£bn)</th>
+              <th>Exposure measure</th>
+              <th className={fps.num}>Cost in the run (£bn)</th>
+              <th className={fps.num}>Same number displaced (£bn)</th>
             </tr>
           </thead>
           <tbody>
             {indexRows.map((row) => (
-              <tr key={row.index} className={row.index.startsWith("C-AIOE") ? fps.rowCentral : ""}>
+              <tr key={row.index} className={row.index.startsWith("Our adjusted") ? fps.rowCentral : ""}>
                 <td className={fps.rowName}>{row.index}</td>
                 <td className={fps.num}>{row.raw}</td>
                 <td className={fps.num}>

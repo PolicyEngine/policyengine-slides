@@ -48,6 +48,8 @@ these notes. Spend about 15 seconds each on slides 14, 15 and 22 (one
 sentence, then move on), with the time going to slides 13, 16, 18, 19 and 23.
 Slide numbers are in the footer for questions.
 
+The slides call each random pick of who loses the job a "run" (the paper says "draw"). If asked: one run picks one set of displaced workers; repeating and averaging smooths out the luck of the pick.
+
 Three bases appear, and the slides label them: 50-draw means (the central
 case, the five rules, the reforms), 20-draw means (the channel split, the
 margin comparison, the take-up and capital variants) and single draws at
@@ -228,8 +230,11 @@ with pay rises up to 4 per cent (−0.32 per cent) and rises at 5 per cent
 (+0.15). With no pay rise, it already falls at 4 per cent job loss
 (−0.38). The pay assumption drives living standards as well as the budget.
 
-**22. Other exposure scores.** On one draw, adjusted for the displaced
-count, five scores give £4bn to £8bn; Felten's AIOE (£8.0bn) and the
+**22. Other exposure scores.** Explain "same number displaced": each
+measure's single run displaces a slightly different number of people by
+chance, and each extra million displaced adds £11.6bn, so every run is
+corrected to the average number displaced before comparing. Adjusted,
+five scores give £4bn to £8bn; Felten's AIOE (£8.0bn) and the
 C-AIOE (£8.2bn) are within single-draw scatter (£1.7bn). If asked why the
 adjusted C-AIOE is above the 50-draw mean of £7.3bn: seed 0 sits above
 the fitted cost-count line.

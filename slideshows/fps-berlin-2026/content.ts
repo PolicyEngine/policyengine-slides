@@ -164,7 +164,7 @@ export const scenarioChips: Chip[] = [
   { icon: IconHourglass, text: "Out of work for the full year: no re-employment or redundancy pay (model limit: no spell length)" },
   { icon: IconLifebuoy, text: "UC only for households already flagged as claimants; no contributory JSA for the newly displaced (survey data and model limit)" },
   { icon: IconBriefcase, text: "Employees only: the self-employed are outside the shock (as in Doorley et al.)" },
-  { icon: IconDice5, text: "Who loses the job is drawn at random: results average 50 draws (our method; 1.85–2.25m displaced)" },
+  { icon: IconDice5, text: "Who loses the job is picked at random, so we repeat it and average: 50 runs (our method; 1.85–2.25m displaced per run)" },
 ];
 
 // Slide 11: one titled card per shock; the plain line and the detail.
@@ -264,7 +264,7 @@ export const incidenceRows: {
 
 export const incidenceChips: Chip[] = [
   { icon: IconReceiptTax, text: "Cost: £1.9bn (uniform) to £11.3bn (expertise compression); £27.7bn top-loaded" },
-  { icon: IconHome, text: "Poverty rises 2.4–3.0 points under every rule (right: 50 draws, bars ±1 s.d.)" },
+  { icon: IconHome, text: "Poverty rises 2.4–3.0 points under every rule (right: average of 50 runs)" },
 ];
 
 // Table 5 (tab:wagemargin), 20 paired draws, channels on in both rows; and
@@ -276,7 +276,7 @@ export const margins = {
 
 export const marginChips: Chip[] = [
   { icon: IconInfoCircle, text: "Channels off: poverty +2.88pp vs +0.92pp" },
-  { icon: IconTrendingDown, text: "Wage cuts alone lower the Gini 0.63pp (20 draws)" },
+  { icon: IconTrendingDown, text: "Wage cuts alone lower the Gini 0.63pp (20 runs)" },
 ];
 
 export const marginWhy: Point[] = [
@@ -319,28 +319,28 @@ export const closurePoints: Point[] = [
 
 // Table 8 (tab:policy), 50 draws, shocked-plus-reform minus shocked.
 export const policyRows: { reform: string; text: string; cost: string; bhc: string; perPoint: string }[] = [
-  { reform: "Wage insurance", text: "50% of lost earnings, capped at £15,000 a year", cost: "26.9", bhc: "−1.89", perPoint: "14.3" },
-  { reform: "UC standard allowance +20%", text: "For all claimants", cost: "6.9", bhc: "−0.79", perPoint: "8.6" },
-  { reform: "No benefit cap, lower taper", text: "UC withdrawal rate (taper) 55% → 45%", cost: "5.1", bhc: "−0.76", perPoint: "6.7" },
+  { reform: "Wage insurance", text: "Pays the displaced 50% of lost earnings, up to £15,000 a year", cost: "26.9", bhc: "−1.89", perPoint: "14.3" },
+  { reform: "Higher Universal Credit", text: "Basic UC amount up 20% for every claimant", cost: "6.9", bhc: "−0.79", perPoint: "8.6" },
+  { reform: "No benefit cap, slower withdrawal", text: "Cap removed; UC falls by 45p, not 55p, per £1 earned", cost: "5.1", bhc: "−0.76", perPoint: "6.7" },
 ];
 
 export const policyPoints: Point[] = [
-  { icon: IconTarget, lead: "Different targets", text: "Wage insurance pays the displaced; the other two pay all claimants" },
-  { icon: IconScale, lead: "Not a ranking", text: "No labour-supply or re-employment response" },
-  { icon: IconReceiptTax, lead: "Wage insurance is untaxed and not counted for benefits", text: "so at the top of its cost range" },
+  { icon: IconTarget, lead: "They help different people", text: "Wage insurance pays only the displaced; the other two also pay existing UC claimants" },
+  { icon: IconScale, lead: "Not a ranking", text: "Nobody changes how much they work or how fast they find a job" },
+  { icon: IconReceiptTax, lead: "Wage insurance is assumed tax-free and ignored by benefits", text: "so its cost here is at the high end" },
 ];
 
 // Slide 26: three short findings, then where the work goes next.
 export const takeaways: { icon: Icon; title: string }[] = [
-  { icon: IconUsers, title: "Who loses the job drives the cost to the budget; poverty moves far less" },
-  { icon: IconArrowsSplit, title: "As wage cuts, the same loss costs the budget more and raises poverty less" },
-  { icon: IconTrendingUp, title: "Whether the budget loses at all depends on where the lost wage bill goes" },
+  { icon: IconUsers, title: "Who loses the job decides the budget cost (£1.9bn–£11.3bn); poverty rises by similar amounts" },
+  { icon: IconArrowsSplit, title: "Wage cuts instead of job losses: a higher budget cost, a much smaller rise in poverty" },
+  { icon: IconTrendingUp, title: "Whether the budget loses at all depends on assumptions: time out of work, pay of those who stay, and where the lost wages go" },
 ];
 
 export const nextSteps: Point[] = [
-  { icon: IconWorld, lead: "A possible extension: Germany and France", text: "The method and open code carry over; it would need household data with incomes and occupations, and each tax-benefit system" },
-  { icon: IconTarget, lead: "Refine the UK study", text: "Detailed occupations, realistic spells and re-employment, the full benefit response" },
-  { icon: IconSchool, lead: "Hiring and retraining", text: "Fewer jobs for young entrants; what retraining support would cost" },
+  { icon: IconWorld, lead: "A possible extension: Germany and France", text: "The method and open code carry over; it would need household data with incomes and occupations, and each country's tax and benefit rules" },
+  { icon: IconTarget, lead: "Refine the UK study", text: "More detailed occupations, realistic time out of work, and every benefit the displaced can claim" },
+  { icon: IconSchool, lead: "Hiring and retraining", text: "Fewer jobs for young people starting out; what retraining support would cost" },
 ];
 
 // Section 5.
@@ -480,16 +480,16 @@ export const obrPoints: Point[] = [
 
 // Table (tab:indexsens), seed 0 adjusted to the mean displaced count.
 export const indexRows: { index: string; raw: string; adjusted: string; bhc: string; gini: string }[] = [
-  { index: "C-AIOE (central)", raw: "7.3", adjusted: "8.2", bhc: "+2.05", gini: "+1.53" },
-  { index: "Felten AIOE", raw: "9.3", adjusted: "8.0", bhc: "+2.88", gini: "+1.85" },
-  { index: "DfE AIOE", raw: "5.9", adjusted: "7.6", bhc: "+2.42", gini: "+1.79" },
-  { index: "DfE LLM", raw: "5.0", adjusted: "5.5", bhc: "+2.21", gini: "+1.67" },
-  { index: "Eloundou β", raw: "3.2", adjusted: "4.2", bhc: "+2.27", gini: "+1.86" },
+  { index: "Our adjusted score (central)", raw: "7.3", adjusted: "8.2", bhc: "+2.05", gini: "+1.53" },
+  { index: "Felten et al., unadjusted", raw: "9.3", adjusted: "8.0", bhc: "+2.88", gini: "+1.85" },
+  { index: "UK Department for Education", raw: "5.9", adjusted: "7.6", bhc: "+2.42", gini: "+1.79" },
+  { index: "UK DfE, large language models", raw: "5.0", adjusted: "5.5", bhc: "+2.21", gini: "+1.67" },
+  { index: "Eloundou et al. (OpenAI)", raw: "3.2", adjusted: "4.2", bhc: "+2.27", gini: "+1.86" },
 ];
 
 export const indexPoints: Point[] = [
-  { icon: IconCash, lead: "+£11.6bn per extra million displaced", text: "The adjustment puts every draw on the average number displaced" },
-  { icon: IconEqual, lead: "Felten and C-AIOE: £8.0bn vs £8.2bn", text: "Within single-draw scatter (s.d. £1.7bn around the fitted line)" },
+  { icon: IconCash, lead: "Why adjust: each score's run displaces a different number by chance", text: "Each extra million displaced adds £11.6bn, so we correct every run to the average number" },
+  { icon: IconEqual, lead: "Felten et al. and our score: £8.0bn vs £8.2bn", text: "The gap is smaller than run-to-run noise (about £1.7bn)" },
   { icon: IconScale, lead: "Gini rises under every score" },
   { icon: IconChartBar, lead: "More job loss in the top decile than the bottom", text: "under every score" },
 ];
