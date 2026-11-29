@@ -357,7 +357,7 @@ export function TitleSlide() {
 
 export function InBriefSlide() {
   return (
-    <Frame section="intro" title="Outline" scale={1.15} subtitle="Six parts, then discussion">
+    <Frame section="intro" title="Outline" scale={1.15} subtitle="Five parts, then discussion">
       <ol className={styles.agenda}>
         {parts.map((part, index) => (
           <li key={part.key} className={styles.enter} style={enter(index)}>

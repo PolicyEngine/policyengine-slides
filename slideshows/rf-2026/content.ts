@@ -457,7 +457,7 @@ export const inBrief = [
   {
     label: "RF’s uses",
     icon: IconFileSearch,
-    text: "Decile charts, the LHA freeze and OBR uprating done; most others part-built, in Python",
+    text: "OBR uprating and VAT done; most projection steps part-built, in Python",
   },
   {
     label: "Main gaps",

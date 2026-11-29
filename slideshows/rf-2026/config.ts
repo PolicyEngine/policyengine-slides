@@ -25,7 +25,7 @@ import {
 
 // 20 slides in five parts, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
-// meaning (slides 16 and 17); reference slides,
+// meaning (slides 17 and 18); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
 // "builds" reveal their content in steps when presented live;
 // "exportBuilds: 1" gives each one page in a PDF export, where every step is
@@ -34,7 +34,7 @@ export const rf2026Config: SlideshowConfig = {
   id: "rf-2026",
   title: "PolicyEngine UK and the Resolution Foundation's modelling",
   description:
-    "The Nuffield Foundation grants, PolicyEngine UK and its Microcosm data, RF's published analyses mapped to PolicyEngine, and checks against official figures.",
+    "PolicyEngine UK and its Microcosm data, how RF's projections map onto it, a comparison with the IPPR model and UKMOD, and next steps.",
   date: "2026-11-30",
   location: "Resolution Foundation",
   footerText: "Resolution Foundation · 30 November 2026",
