@@ -414,7 +414,7 @@ export function MethodSlide() {
       scale={1.15}
     >
       <Flow steps={methodFlow} />
-      <Points items={outcomeDefs} cols={3} head="Three outcomes, under 2027–28 tax and benefit rules" />
+      <Points items={outcomeDefs} cols={4} head="Four outcomes, under 2027–28 tax and benefit rules" />
     </Frame>
   );
 }

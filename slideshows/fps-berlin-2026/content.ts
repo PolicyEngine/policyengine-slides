@@ -556,6 +556,7 @@ export const microsimRules: Point[] = [
 export const outcomeDefs: Point[] = [
   { icon: IconReceiptTax, lead: "Cost to the budget", text: "Change in income tax, NI and benefits; no VAT" },
   { icon: IconHome, lead: "Absolute poverty", text: "Official UK line, fixed in real terms; 12% of people today" },
+  { icon: IconChartBar, lead: "Distributional impact", text: "Change in household income by income decile" },
   { icon: IconScale, lead: "Inequality", text: "Gini of household disposable income" },
 ];
 
