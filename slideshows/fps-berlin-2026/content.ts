@@ -191,6 +191,7 @@ export const central: Stat[] = [
 
 export const centralChips: Chip[] = [
   { icon: IconAlertTriangle, text: "The cost and the rise in poverty assume a full year out of work; shorter spells lower both" },
+  { icon: IconHourglass, text: "A provisional rerun (shorter spells, capital income treated differently, other changes) gives a much lower cost and a much smaller rise in poverty" },
   { icon: IconInfoCircle, text: "Cost excludes corporation tax, VAT and the £26.6bn pay bill of displaced public-sector staff" },
 ];
 
@@ -213,8 +214,8 @@ export const transitionPoints: Point[] = [
 
 // Section 4.1, Figure 4.4 (seed 0) and the paragraph on it.
 export const decompositionPoints: Point[] = [
-  { icon: IconTrendingDown, lead: "Decile 8 loses most: −3.7%", text: "Earnings −5.0%; benefits +0.3%, lower taxes +0.7%" },
-  { icon: IconScale, lead: "Taxes and benefits offset about a fifth", text: "of the earnings loss in decile 8" },
+  { icon: IconTrendingDown, lead: "Decile 8 loses most: −3.7%", text: "Market income −5.0%; benefits +0.3%, lower taxes +0.7%, other +0.3%" },
+  { icon: IconScale, lead: "Taxes and benefits offset about a fifth", text: "of the market-income loss in decile 8" },
   { icon: IconCoins, lead: "At the top, higher capital income offsets lost earnings" },
   { icon: IconInfoCircle, lead: "Ignore decile 1", text: "Its gain disappears under another household ranking" },
 ];
@@ -229,19 +230,19 @@ export const gridPoints: Point[] = [
 // paragraph of Section 4.1.
 export const absorption: Stat[] = [
   { icon: IconScale, value: "29%", label: "of lost earnings absorbed by lower income tax and NI, and higher benefits" },
-  { icon: IconCoins, value: "3p", label: "of extra cash benefits per £1 of earnings lost; nearly all the rest is lower tax" },
+  { icon: IconCoins, value: "1.8p", label: "of higher benefits per £1 of earnings lost (3.0p in cash benefits alone); lower tax and NI do the rest" },
 ];
 
 export const absorptionVariants: Point[] = [
   { icon: IconPigMoney, lead: "Many have savings", text: "42% of their families have savings above £16,000, the UC limit" },
   { icon: IconUsers, lead: "Many have a working partner", text: "59% of the displaced" },
   { icon: IconLifebuoy, lead: "Many entitled do not claim", text: "53% of those entitled claim UC" },
-  { icon: IconWallet, lead: "No contributory benefit (JSA) in the model", text: "Flat £95.55 a week for 26 weeks; not paid to the newly displaced" },
+  { icon: IconWallet, lead: "Contributory JSA only where the survey reports an award", text: "Flat £95.55 a week for 26 weeks; so the newly displaced get none" },
 ];
 
 export const absorptionChips: Chip[] = [
   { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 25" },
-  { icon: IconInfoCircle, text: "Not comparable with Dolls et al. (UK 41.5%, EU 47%): they assume full take-up and people like today's unemployed" },
+  { icon: IconInfoCircle, text: "Not comparable with Dolls et al. (UK 41.5%, 2010; EU 47%, 2012): they assume full take-up and people like today's unemployed" },
 ];
 
 // Table 4 (tab:incidence), 50 paired draws, means ± s.d.
@@ -259,11 +260,11 @@ export const incidenceRows: {
   { rule: "Junior-concentrated", text: "under-25s more likely, within each group", cost: "7.0", sd: "1.6", bhc: "+2.43", ahc: "+2.59", gini: "+1.77" },
   { rule: "Exposure-proportional", text: "central case", cost: "7.3", sd: "1.9", bhc: "+2.40", ahc: "+2.57", gini: "+1.76" },
   { rule: "Expertise compression", text: "high earners in the more exposed groups twice as likely", cost: "11.3", sd: "2.6", bhc: "+2.65", ahc: "+2.76", gini: "+1.78" },
-  { rule: "Top-loaded stress test", text: "tilted strongly to high earners (upper bound)", cost: "27.7", sd: "2.7", bhc: "+3.00", ahc: "+3.38", gini: "+1.77", stress: true },
+  { rule: "Top-loaded", text: "tilted strongly to high earners (upper bound)", cost: "27.7", sd: "2.7", bhc: "+3.00", ahc: "+3.38", gini: "+1.77", stress: true },
 ];
 
 export const incidenceChips: Chip[] = [
-  { icon: IconReceiptTax, text: "Cost: £1.9bn (uniform) to £11.3bn (expertise compression); £27.7bn in the stress test" },
+  { icon: IconReceiptTax, text: "Cost: £1.9bn (uniform) to £11.3bn (expertise compression); £27.7bn top-loaded" },
   { icon: IconHome, text: "Poverty rises 2.4–3.0 points under every rule (right: 50 draws, bars ±1 s.d.)" },
 ];
 
@@ -338,7 +339,7 @@ export const takeaways: { icon: Icon; title: string }[] = [
 ];
 
 export const nextSteps: Point[] = [
-  { icon: IconWorld, lead: "Extend it to Germany and France", text: "Have: the method, open code, a UK benchmark. Need: household data with incomes and occupations (EU-SILC, SOEP) and their tax-benefit rules" },
+  { icon: IconWorld, lead: "A possible extension: Germany and France", text: "The method and open code carry over; it would need household data with incomes and occupations, and each tax-benefit system" },
   { icon: IconTarget, lead: "Refine the UK study", text: "Detailed occupations, realistic spells and re-employment, the full benefit response" },
   { icon: IconSchool, lead: "Hiring and retraining", text: "Fewer jobs for young entrants; what retraining support would cost" },
 ];
@@ -368,7 +369,7 @@ export const conclusions: { icon: Icon; title: string; text: string }[] = [
 ];
 
 export const limits: Point[] = [
-  { icon: IconCalendar, lead: "A decade of adoption in one year", text: "Full-year job loss: an impact-year stress test" },
+  { icon: IconCalendar, lead: "A decade of adoption in one year", text: "Full-year job loss in the impact year" },
   { icon: IconUsersGroup, lead: "Nine occupation groups only" },
   { icon: IconHourglass, lead: "One-year stock", text: "No re-employment" },
   { icon: IconSchool, lead: "Reduced youth hiring outside the frame" },
@@ -462,7 +463,6 @@ export const directionPoints: Point[] = [
   { icon: IconChartBar, lead: "The whole economy, over time", text: "A macro model (OG-UK) with full employment: AI lowers pay growth; there is no job loss in that model" },
   { icon: IconNetwork, lead: "Firms and production networks", text: "Firm microsimulation, linked to households" },
   { icon: IconPlayerPause, lead: "If the US slows AI development", text: "What a slower pace would mean for UK revenue, jobs and firms" },
-  { icon: IconCpu, lead: "A tax on AI tokens", text: "Who would pay a UK tax on AI usage (in progress)" },
 ];
 
 // Appendix: OBR benchmark (Section 4.1 and Appendix), 20 draws.
@@ -501,7 +501,7 @@ export const indexPoints: Point[] = [
 export const exposureBuild: { icon: Icon; title: string; text: string }[] = [
   { icon: IconChartBar, title: "AI Occupational Exposure (AIOE)", text: "How closely ten AI applications match the abilities a job needs (Felten et al. 2021, US O*NET job database)" },
   { icon: IconArrowsSplit, title: "θ: does AI help or replace?", text: "From 0 to 1; high θ means AI more likely complements the worker (Pizzinelli et al. 2023)" },
-  { icon: IconDatabase, title: "Adjusted score (C-AIOE), nine UK groups", text: "Exposure scaled down where θ is high, mapped to UK occupations" },
+  { icon: IconDatabase, title: "Adjusted score (C-AIOE), nine UK groups", text: "Higher θ moves the score towards zero; mapped to UK occupations" },
 ];
 
 export const exposureNotes: Point[] = [

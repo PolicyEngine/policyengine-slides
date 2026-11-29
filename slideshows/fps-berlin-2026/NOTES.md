@@ -8,11 +8,21 @@ The ministry runs the deck from its own machine, so it is sent as a PDF
 by 27 November. No slide has build steps. Slide 27 embeds the live
 dashboard in the browser deck; the PDF shows a screenshot (no QR code: the dashboard is not yet published).
 
-Every number is the merged paper's (PolicyEngine/uk-ai-study main at
+Every number on the slides is the merged paper's (PolicyEngine/uk-ai-study main at
 c42be9f, tax year 2027–28). The unmerged revision on PR #26 (calibrated
 spells, and a closed capital account built into every run) is not in the
 deck; slide 24 is the merged paper's own static closed account. If asked about spell
-length, say it is the main revision under way and point to slide 21.
+length, say it is the main revision under way. Slide 21's 9.5-month
+break-even varies spell length alone, so it does not preview the revision.
+The two sections at the end ("If pressed for revised figures" and "If asked
+what forecasters now expect") are not from the paper.
+
+Keep "stress test" out of the talk: a ministry may hear it as severe but
+plausible. Say "a scenario, not a forecast" instead.
+
+If the ministry shows the PDF sent on 27 November rather than a
+replacement, correct three slides aloud as you reach them (the lines are
+in the notes for slides 10, 15 and 16).
 
 ## Timing
 
@@ -56,14 +66,15 @@ Give the three results quickly so the audience knows where it is
 going: who loses the job moves the Exchequer cost (£1.9bn to £11.3bn a year
 across four rules for the same 7 per cent); how the loss arrives sets who
 bears it (as wage cuts, poverty +0.3 points instead of +2.4, at £12bn more
-cost); and the sign rests on assumed offsets. A decade of adoption applied
-in one year: an impact-year stress test.
+cost); and the sign rests on assumed offsets. One speculative scenario,
+applied all at once: a scenario, not a forecast.
 
 **3. PolicyEngine.** Who we are, before the paper. A nonprofit; the rules,
 data pipeline and analysis code are open source; UK and US models in one
 Python package (JOSS 2026). In the UK, No 10's data science team built a
 microsimulation tool on it, the Treasury ran a pilot evaluation, the OBR
-engaged with it in 2025–26, and it has been cited in a Lords debate. In the
+engaged with it in 2025–26, and a Lords debate cited House of Commons
+Library research that used it. In the
 US, the Bureau of Economic Analysis runs it for its distribution of personal
 income (2021 onwards), Joint Economic Committee Republicans built an
 immigration fiscal impact calculator on it, and the Atlanta Fed works with
@@ -111,8 +122,23 @@ minimum and mean, so the rebuilt series' level offset does not matter.
 Exposure varies between nine groups only. If asked: for the four groups
 with a negative AIOE, a higher θ raises the score; the unadjusted AIOE
 gives £8.0bn against £8.2bn after the displaced-count adjustment (slide 23).
+If the PDF from 27 November is on screen, correct it aloud: it says a
+higher θ lowers exposure, but for the four groups with a negative AIOE
+(caring, skilled trades, process, elementary) a higher θ moves the score
+towards zero, so it raises exposure. Say: "a higher θ moves the score
+towards zero".
 
-**11. The shock (scenario inputs).** The 2.6 per cent averages over all
+**11. The shock (scenario inputs).** Say: "We take the shock from an
+Irish Department of Finance and ESRI study. Its job loss comes from a 2023
+Goldman Sachs note: AI could replace 7% of US jobs if it took every job
+with at least half its tasks exposed to automation. We treat it as one
+speculative scenario, not a prediction. Like the Irish authors, we apply
+it all at once, with nobody back in work within the year, to see how the
+UK tax-benefit system responds. In the OBR's displacement scenario, about
+a quarter as many people end up out of work." If asked whether 7 per cent
+in one year is plausible, or whether it is an upper bound: we claim
+neither. The rise in the return on capital comes from Doorley et al., who
+motivate it with Cazzaniga et al., not from the Goldman note. The 2.6 per cent averages over all
 baseline employees; paid to survivors only, their mean uplift runs 2.56–2.74
 per cent by decile. Doorley et al.'s Irish inputs: 7 per cent displaced, 2.6
 per cent survivor wage rise, interest and dividends up 39.8 per cent (the
@@ -138,7 +164,12 @@ about £18bn from each offsetting channel, so the sign depends on the offset
 assumptions. Read the qualifier line: the cost and the poverty rise both assume a
 full year out of work, and shorter spells lower both (the cost breaks
 even at 9.5 months or less, slide 21); +0.82
-on the relative line; +1.99 with full take-up and JSA.
+on the relative line; +1.99 with full take-up and JSA. Then say: "In a
+provisional rerun with shorter spells out of work, a different treatment
+of capital income and other changes, we estimate a much lower cost and a
+much smaller rise in poverty." Tell the room that slide 21's 9.5 months
+comes from varying spell length alone, so it does not preview the rerun.
+If pressed for figures, see "If pressed for revised figures" below.
 
 **14. By decile.** 0.78 per cent of the bottom decile against 5.57 per
 cent of the top move into unemployment, mostly because that is where
@@ -148,15 +179,23 @@ draw decile 8 loses 3.7 per cent of disposable income, 2.9 per cent over
 under another household ranking.
 
 **15. Where the income loss falls.** One draw. Decile 8 loses most:
-earnings −5.0 per cent of baseline disposable income, benefits +0.3 and
-lower taxes +0.7, so −3.7 per cent (−2.9 per cent over 20 draws).
-Benefits and lower taxes offset about a fifth of the earnings loss there.
+market income −5.0 per cent of baseline disposable income, benefits +0.3,
+lower taxes +0.7 and other items +0.3 (council tax and pension
+deductions), so −3.7 per cent (−2.9 per cent over 20 draws). Benefits and
+lower taxes offset about a fifth of the market-income loss there. Market
+income includes the capital gain. If the 27 November PDF is on screen,
+say "market income" where it says "earnings".
 At the top, the capital gain offsets lost earnings. Decile 1 depends on how
 households are ranked; don't read much into it.
 
 **16. Absorption.** Job loss alone, OBR-sized. Tax and benefits absorb 29
-per cent, nearly all through lower income tax and NI; cash benefits add
-3.0p per pound lost (8.7p with full take-up and JSA). The displaced are
+per cent: 1.8p per pound lost from higher benefits in total (3.0p in
+cash benefits alone; 8.7p with full take-up and JSA), and the rest from
+lower income tax and NI. The model pays new-style JSA only where the
+survey reports an award, so the newly displaced get none. If the 27
+November PDF is on screen, correct it aloud: its "3p … lower taxes do the
+rest" mixes bases (3p is cash benefits only; on the 29 per cent basis it is
+1.8p), and it says the model has no JSA, which is wrong as above. The displaced are
 better off than the existing unemployed: capital, partners' earnings, owned
 homes. This audience will know Dolls et al.: 47 per cent in the EU and 34
 in the US, but they assume full take-up and add people like the existing
@@ -167,8 +206,8 @@ the lines offset: more lost receipts, less welfare.
 
 **17. Section: Who loses the job, and how.** Divider; name the part and move on.
 
-**18. Five rules.** Cost runs from £1.9bn to £11.3bn (£27.7bn in the
-stress test) and tracks the earnings of those displaced. Poverty varies
+**18. Five rules.** Cost runs from £1.9bn to £11.3bn (£27.7bn under the
+top-loaded rule) and tracks the earnings of those displaced. Poverty varies
 much less; the uniform-versus-exposure gap fails a 2,000-draw check. Every rule displaces more in the upper half. Ten seconds.
 
 **19. Margin.** Same gross loss: job loss £7.18bn and +2.38
@@ -222,7 +261,8 @@ loses the job drives the budget cost (£1.9bn to £11.3bn across four rules)
 while poverty moves far less; job loss raises poverty far more than wage
 cuts of the same size (+2.4 against +0.3 points); and whether the state
 loses at all depends on where the lost wages go (a £0.9bn gain to a
-£14.4bn cost). Then where next. For Germany and France: the method and
+£14.4bn cost). Say it is a scenario, not a forecast. Then where next.
+Present Germany and France as a possible extension, not an offer: the method and
 code carry over and the UK run is a benchmark; what is missing is
 household data with incomes and occupations (EU-SILC through Eurostat,
 SOEP by contract) and their tax-benefit rules; both countries' earnings-
@@ -236,13 +276,13 @@ for young workers (Brynjolfsson et al. 2026) and the cost of retraining
 **27. Beyond this paper (with the live dashboard).** Not results: directions for the same tools. The
 macro model next to this study; firms and production networks linked to
 households; what a slower US pace of AI development would mean for
-government, people and firms; and the token tax project (household
-incidence of a UK tax on AI tokens, in progress). Name them quickly. PolicyEngine's dashboard "AI and the
+government, people and firms. Name them quickly. PolicyEngine's dashboard "AI and the
 UK economy: Beyond the forecast" (OG-UK with this household study). Leave
 it for the discussion; scroll it only if asked. The PDF shows its first
 screen only. Frame the dashboard first: a different model (OG-UK, no
-unemployment) asking a different question, so its pay-rate fall (−1.27%)
-and this paper's 7 per cent job loss are not two answers to one question. Say the dashboard results are preliminary and not yet published.
+unemployment) asking a different question, so its slower pay growth
+(−1.27 per cent by 2030 against the OBR's forecast path: slower growth,
+not a cut) and this paper's 7 per cent job loss are not two answers to one question. Say the dashboard results are preliminary and not yet published.
 
 **28. Thank you.** Leave this up for the discussion. Two QR codes: the
 paper on SSRN (abstract 7174479) and my LinkedIn.
@@ -290,6 +330,24 @@ paper on SSRN (abstract 7174479) and my LinkedIn.
    edition by contract. Qualitatively: both countries pay earnings-related
    unemployment insurance, so more of a job loss would be absorbed than in
    the UK; the paper does not model their systems.
+
+## If pressed for revised figures (not from the paper)
+
+From a provisional run with no standard errors yet: about £3bn a year, and
+about half a point of absolute poverty rather than 2.4. Say it is
+provisional and give only those two numbers.
+
+## If asked what forecasters now expect (not from the paper)
+
+All of these cover the US except the last. Goldman, the source of the 7
+per cent, now puts displacement at 6–9 per cent of US workers over about a
+decade, and in March estimated that a decade-long transition would add 0.6
+points to US unemployment. Metaculus forecasters, as of mid-November,
+expect US employment about flat to 2030 and 1.3 per cent below 2025 by
+2035. In a Forecasting Research Institute survey (a Chicago Fed working
+paper), economists put US unemployment at 5 per cent in 2030, or 6 per
+cent under rapid AI progress. For the UK, the Bank of England finds close
+to zero effect of AI on employment so far.
 
 ## For the discussion
 

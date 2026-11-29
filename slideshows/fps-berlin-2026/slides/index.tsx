@@ -547,7 +547,7 @@ export function ExposureMethodSlide() {
   return (
     <Frame
       section="method"
-      title="Exposure: what AI can do, scaled down where it helps the worker"
+      title="Exposure: what AI can do, adjusted for whether it helps the worker"
       subtitle="Step 2: an exposure score for each of nine occupation groups"
       scale={1.0}
     >
@@ -556,7 +556,7 @@ export function ExposureMethodSlide() {
         <div>
           <p className={fps.eqTag}>Adjusted exposure of each group</p>
           <Tex tex="\text{C-AIOE}_l = \text{AIOE}_l \times \bigl(1 - (\theta_l - \theta_{\min})\bigr)" />
-          <p className={fps.pointText}>Higher θ, smaller factor: AI that helps the worker counts less as exposure</p>
+          <p className={fps.pointText}>Higher θ moves the score towards zero: AI that helps the worker counts less, positive or negative</p>
           <p className={fps.eqTag} style={{ marginTop: "calc(var(--u) * 1.2)" }}>Shift so the least exposed group is zero</p>
           <Tex tex="\widetilde{C}_l = \text{C-AIOE}_l - \min_k \text{C-AIOE}_k \;\ge 0" />
         </div>
@@ -692,7 +692,7 @@ export function CentralSlide() {
   const pct = (value: number) => `${(Math.abs(value) / top) * 100}%`;
   const afterWage = top + channels[1].value;
   return (
-    <Frame section="central" title="£7.3bn a year, the net of flows several times larger" subtitle="Central case: job losses follow exposure; 2027–28, average of 50 draws" scale={0.86}>
+    <Frame section="central" title="£7.3bn a year, the net of flows several times larger" subtitle="A scenario, not a forecast. Central case: job losses follow exposure; 2027–28, average of 50 draws" scale={0.86}>
       <Stats items={central} small />
       <Chips items={centralChips} />
       <div>
@@ -773,7 +773,7 @@ export function DecompositionSlide() {
     <Frame
       section="central"
       title="The income loss falls in the upper-middle deciles"
-      subtitle="Change by decile in earnings, benefits and taxes, as a share of baseline disposable income (one draw)"
+      subtitle="Change by decile in market income, benefits and taxes, as a share of baseline disposable income (one draw)"
       scale={1.0}
       fill
     >
@@ -813,7 +813,7 @@ export function IncidenceSlide() {
     <Frame
       section="comparisons"
       title="Who loses the job changes the cost a lot, and poverty very little"
-      subtitle="Same 2.04m job losses, five rules: uniform (equal chance), junior-concentrated (under-25s), exposure-proportional (central), expertise compression (exposed high earners), top-loaded stress test"
+      subtitle="Same 2.04m job losses, five rules: uniform (equal chance), junior-concentrated (under-25s), exposure-proportional (central), expertise compression (exposed high earners), top-loaded (high earners)"
       scale={0.88}
       fill
     >
@@ -1015,7 +1015,7 @@ export function PolicySlide() {
 
 export function ConclusionsSlide() {
   return (
-    <Frame title="Conclusions and next steps" subtitle="The size of the shock is held fixed throughout" scale={1.05}>
+    <Frame title="Conclusions and next steps" subtitle="A scenario, not a forecast: the size of the shock is held fixed throughout" scale={1.05}>
       <div className={`${fps.split} ${fps.splitEven}`}>
         <div>
           <p className={fps.sideHead}>Findings</p>
