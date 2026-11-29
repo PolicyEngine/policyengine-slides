@@ -1,18 +1,23 @@
 # Presenter notes: PolicyEngine UK and the Resolution Foundation's modelling
 
-25 slides, about 12 minutes of talk, then discussion. The deck only steps
-forward, so every slide is shown. Eleven are spoken: 1, 2, 4, 12, 13, 14,
-16, 19 (one sentence), 22, 23 and 24. The other fourteen (3, 5, 6, 7, 8, 9,
-10, 11, 15, 17, 18, 20, 21 and 25) are reference, for questions and to leave
-behind: click through them without stopping, and say one bridging sentence
-on 11. Use the keyboard, not the mouse, so a click cannot land inside the
-live page on slide 5. Slide 9's point (one calibrated year; take-up drawn at
-build) is made from the "Known gap" line on slide 14. Say on slide 2 that
-Microcosm is PolicyEngine's household file, built from the FRS. Checkpoints,
-on arriving: slide 12 at 2:15, slide 14 at 5:25, slide 16 at 7:50, slide 22
-at 9:10, slide 24 at 11:15; discussion open by 11:45. If RF starts
-correcting slide 12, let it run and drop 19 and 22; keep 13, 14, 16, 23 and
-24.
+23 slides, about 12 minutes of talk, then discussion. The deck only steps
+forward, so every slide is shown. Thirteen are spoken: 1, 2, 3, 4, 8, 11,
+13, 14, 16, 17, 20, 21 and 22. The other ten (5, 6, 7, 9, 10, 12, 15, 18,
+19 and 23) are reference: click through them without stopping.
+
+Spoken time is 10:50; passing the reference slides adds about 40 seconds,
+so discussion opens by 11:30. Checkpoints, on arriving: slide 8 at 1:50,
+slide 11 at 2:55, slide 13 at 3:50, slide 14 at 5:30, slide 16 at 7:25,
+slide 20 at 9:05, slide 22 at 11:00. The live look at slide 9 is optional
+and not in these times: 30 seconds keeps the talk to 12 minutes; add what
+you take to every later checkpoint.
+
+Use the arrow key, not the mouse: a click anywhere on a slide moves on one
+step. Slides 9 and 12 hold live pages, where a click inside the frame goes
+to the page instead, and so do the arrow keys until you click outside the
+frame. Three slides build: 11 (one press for grant 2), 20 (two presses, for
+B and C) and 21 (two presses). If discussion starts on slide 13 or 14, let
+it run and pass 16, 17 and 20 without speaking; keep 21 and 22.
 
 Years: the weights are fitted to calendar 2025 (fiscal-year sources are
 converted to 2025, 3/12 of 2024–25 plus 9/12 of 2025–26; DWP caseloads
@@ -33,145 +38,95 @@ build of 23 November (7081d968). Against the 15 November build in the BIST
 deck: 1,536 targets (two more), 78,450 records, an effective sample of
 about 7,500, and 57 source stages (a new-claimant UC draw; the build manifest names microcosm 41053d9, on main, clean); 98.8% within
 10% is unchanged. Results run on other builds carry a run label: the
-Autumn Budget 2026 dashboard (slides 5 and 19) and the Billing me softly
+Autumn Budget 2026 dashboard (slides 12 and 16) and the Billing me softly
 dashboard (slide 15) on the slide; the scorecard rows and the £46k example
-in the notes to slide 20.
+in the notes to slide 18.
 
 Behaviour, in one wording everywhere: no labour-supply response by
 default; two responses are on (capital gains realisations, employer NI
 passed through to pay).
 
-Terms used on the slides: BRMA, Broad Rental Market Area (the areas LHA
-rates are set for); ETB, the ONS's Effects of Taxes and Benefits on
-household income; NTS, the National Travel Survey; PIPR, the ONS Price
-Index of Private Rents; a run receipt, the record a run writes of the
-package versions, data build and forecast it used.
+Terms: ETB, the ONS's Effects of Taxes and Benefits on household income;
+NTS, the National Travel Survey; BRMA, Broad Rental Market Area (the areas
+LHA rates are set for); PIPR, the ONS Price Index of Private Rents; a run
+receipt, the record a run writes of the package versions, data build and
+forecast it used.
 
 ## Part 1. Introduction
 
 ### 1. Title (spoken, 15 seconds)
 
-Thank the Resolution Foundation for the time. The deck has 25 slides; the
-talk follows about ten, and the rest is reference. Our reading of RF's method comes from published sources; please correct
-us.
+Thank the Resolution Foundation for the time. The deck has 23 slides; the
+talk follows about half, and the rest is reference. What we say about RF's
+method comes from published sources; please correct us.
 
-### 2. Outline (spoken, 25 seconds)
+### 2. Outline (spoken, 20 seconds)
 
-One sentence on the six parts; part 4 is the core. One sentence on the word
-on screen: Microcosm is PolicyEngine's household file, built from the FRS.
-The summary of what we found comes at the end, on slide 24, after RF has
-seen the mapping.
+One sentence on the six parts: the model first, then how it meets RF's
+uses. One sentence on the word on screen: Microcosm is PolicyEngine's
+household file, built from the FRS. Our summary comes at the end, on slide
+22.
 
-### 3. Who we are (reference)
+### 3. Who we are (spoken, 25 seconds)
 
-- 10ds-microsim's results are described as supplementary, experimental
-  analysis.
-- HM Treasury's transparency record (17 December 2024) describes a pilot
-  alongside its own model and says HMT does not currently use
-  PolicyEngine. The record gives no start date. PolicyEngine's event report
-  of 10 November 2025 gives March 2025, which is later than the record
-  itself, so do not quote a start date. Slide 20 gives the record's
-  findings.
-- Shown as text, not logos: a use (No 10), a pilot that was not deployed
-  (HMT) and a citation (the Lords). The OBR's annual report lists
-  PolicyEngine among organisations it engaged with; that is too weak a link
-  to show, so it is left off.
-- The Lords citation is of House of Commons Library research that used
-  PolicyEngine.
-- NIESR: Mosley and Cornforth (2023), an LSE Centre for Macroeconomics
-  discussion paper, combined PolicyEngine UK with NIESR's NiGEM model.
-- Only organisations with a public source are shown. The Mosley and
-  Cornforth paper is shown as text, not with NIESR's logo, because it is an
-  LSE paper that used NiGEM, not NIESR's own work.
+"We are a non-profit. The models are open source. They have been used in
+government and Parliament, and in published research." Do not read the
+cards. The bottom row is other organisations on policyengine.org's users
+page; the site states no specific use for them, so we claim none.
 
-## Part 2. The Nuffield Foundation grants
+If asked:
 
-### 4. The Nuffield Foundation grants: what they named and what exists today (spoken, 70 seconds)
+- 10 Downing Street: 10ds-microsim's results are described as
+  supplementary, experimental analysis.
+- HM Treasury: its transparency record (17 December 2024) describes a pilot
+  alongside its own model and says HMT does not currently use PolicyEngine.
+  The record gives no start date, so do not quote one. Slide 18 gives the
+  record's findings.
+- House of Lords: the debate cited House of Commons Library research that
+  used PolicyEngine.
+- Mosley and Cornforth (2023) is an LSE Centre for Macroeconomics paper
+  that combined PolicyEngine UK with NIESR's NiGEM model. It is not NIESR's
+  own work; NIESR's card is its UK Living Standards Review 2025.
+- The OBR's annual report lists PolicyEngine among organisations it engaged
+  with. That is too weak a link to show, so it is left off.
 
-Grant 1's aims were comprehensiveness, accuracy and accessibility: making
-the model local (constituencies and local authorities), wider (childcare,
-public services) and easier to use. The table shows, for each area
-Nuffield lists, what exists in the model and data today. It does not claim
-each item was completed inside the grant period, and the foot says so.
+## Part 2. The model and the data
 
-- Childcare: England's entitlements and Tax-Free Childcare are complete in
-  the registry; the Childcare Offer for Wales is partial. Nuffield names
-  all childcare subsidies, so the row is Partly.
-- Public services: variables for NHS, education and transport subsidy.
-  Nuffield also names adult social care, which the model does not have.
-- The comparison dashboard: Nuffield describes a dashboard validating
-  against other microsimulation models at household level. What exists is
-  a public scorecard (policyengine-scorecard.vercel.app/scorecard) that
-  sets published results beside PolicyEngine's. Two counts, measured
-  differently: its lanes file lists 2,649 claims harvested for the Autumn
-  Budget 2025 from UKMOD, IPPR (the think tank's publications, not runs of
-  the IPPR model), RF and the IFS, 628 of them with a PolicyEngine
-  counterpart; its populations file shows 755 of those rows with a
-  scorecard result from RF, UKMOD, the IFS, IPPR and four others: 633 with
-  a PolicyEngine value (628 on policyengine-uk 2.89.2, 5 on 2.132.6) and
-  122 marked as a gap in PolicyEngine. There are also 758 UKMOD
-  statistics. The household-level comparison with UKMOD is not done yet,
-  and there is no TAXBEN comparison.
-- The symposium: a London event on 3 November 2025, which PolicyEngine's
-  event report says was supported by the Nuffield Foundation. It falls
-  after grant 1's stated end; the slide does not call it a deliverable.
-  Nuffield also lists training and beta testing; the slide does not show
-  them, and their public record is an open check.
-- Council Tax Reduction (slide 4) and Council Tax Support (slides 12 and
-  14) are the same scheme; RF's annex uses the second name.
+### 4. PolicyEngine UK computes household incomes after taxes and benefits (spoken, 40 seconds)
 
-Grant 2 runs from July 2026 to June 2029 and funds constituency-level
-Budget analysis, local Council Tax Reduction variation and outreach to
-local journalists. Council Tax Reduction variation bears directly on the
-gap on slide 14.
+"The architecture is the familiar one: rules applied to a household file,
+under current law and under a reform, and the difference." What differs is
+the household file: it is reweighted to official statistics (slide 8).
 
-### 5. The Autumn Budget 2026 dashboard, by constituency (reference, live page)
+Behaviour, as the foot says: no labour-supply response by default; two
+responses are on. Capital gains realisations use an elasticity of 1.0 from
+Advani, Lonsdale and Summers (2024); employer NI is passed through to pay.
+Either can be set to zero. The optional hours response follows the OBR's
+labour-supply note. There is no general equilibrium.
 
-This slide is passed on the way from slide 4 to slide 12: press the arrow
-key and do not wait for the page to load. Do not click inside the page.
-Stop here only if asked what local output looks like. The dashboard models the
-Budget's household measures, including the energy payment, zero VAT on
-electricity, fuel duty, the Pension Tax Allowance, property income tax, the trading allowance and the Carer's Allowance taper; sources
-differ on the count, so the slide gives none. The run that produced all the
-measures took 8.1 minutes with one machine per measure in parallel; it is
-not a single-run speed. The web app's own estimate for a UK national run is
-three minutes. Needs an internet connection; if presenting remotely, share the
-browser tab if the embed lags. In a PDF the slide shows a summary card of
-the page's tabs and its run label.
-
-## Part 3. The model and the data
-
-### 6. PolicyEngine UK computes household incomes after taxes and benefits (reference)
-
-The architecture is the familiar one: rules applied to a household file,
-baseline and reform, and the difference. What differs is that the household
-file is reweighted to official statistics (slide 9).
-
-No labour-supply response by default; two responses are on (capital gains
-realisations, with an elasticity of 1.0 from Advani, Lonsdale and Summers
-(2024), and employer NI passed through to pay). Either can be set to zero.
-The optional hours response follows the OBR's labour-supply note. There is
-no general equilibrium.
-
-### 7. How the rules are encoded (reference)
+### 5. How the rules are encoded (reference)
 
 Each parameter is a dated YAML file with a reference; each variable a short
 Python formula; each test a YAML case. The counts are for policyengine-uk
 2.179.0 and the registry line for 2.180.0; both are labelled. A structural
 change is a pull request to a public repository, reviewed before it merges.
 
-### 8. What the UK model covers (reference)
+### 6. What the UK model covers (reference)
 
-Two rows are likely to matter. Council Tax Reduction: Scotland, Wales,
-England's pensioner scheme and five English working-age schemes (Merton,
-Kingston, Newham, Westminster, Oxford) are simulated; other English
-working-age claimants keep reported amounts. Local Housing Allowance is in
-the code, by BRMA, though not yet a registry entry. The registry lists
-alcohol, tobacco and gambling duties as partial; the code models them on
-imputed spending, and slide 14 follows the registry. Wealth tax, land value
-tax and carbon tax exist only as hypothetical reforms.
+- Council Tax Reduction: Scotland, Wales, England's pensioner scheme and
+  five English working-age schemes (Merton, Kingston, Newham, Westminster,
+  Oxford) are simulated. Other English working-age claimants keep reported
+  amounts.
+- Local Housing Allowance is in the code, by BRMA, though not yet a
+  registry entry.
+- The registry lists alcohol, tobacco and gambling duties as partial; the
+  code models them on imputed spending. Slide 14 follows the registry.
+- Firms and corporation tax are tagged "In progress": not in the model
+  today.
+- Wealth tax, land value tax and carbon tax exist only as hypothetical
+  reforms.
 
-### 9. Microcosm UK 2024–25: how the household file is built (reference)
+### 7. Microcosm UK 2024–25: how the household file is built (reference)
 
 The reason for the main gaps on slide 14, whose "Known gap" line makes the
 point when spoken: one calibrated year and take-up drawn at build. Three
@@ -199,8 +154,71 @@ The costs: an effective sample size of about 7,500 from 78,450 records; the
 SPI copies' industry is imputed; the targets are for 2025. The build has
 57 source stages, each survey file pinned by SHA-256. The records are not
 public: access is by token, and how RF could hold them is to be agreed
-(question 5 on slide 24). Slide 16 sets this beside the IPPR model and
+(question 5 on slide 22). Slide 17 sets this beside the IPPR model and
 UKMOD.
+
+### 8. Calibration: weights fitted to official statistics (spoken, 55 seconds)
+
+Say first what this is not. It is how well the weights reproduce the totals
+they were fitted to. So 98.8% is not accuracy on anything else.
+
+Its value is two things. Every target and its fit is on a public page. And
+benefit caseloads the raw FRS under-records are matched: for Universal
+Credit, 18% of targets within 10% before, 97% after, in-sample.
+
+Then the foot, plainly. This is the one place to give the figures. On the
+fitted file, 3.40m children are below the after-housing-costs line. HBAI
+has 3.97m, for 2024–25. At the starting weights the file gives 4.02m.
+Calibration opens the gap, and we are working on it.
+
+If asked: the 19 targets outside 10% are 15 HMRC SPI rows, 3 UC
+household-type rows and 1 student-support row. One held-out check is
+public: NEET 16–24, left out of the solve, came out 3.0% below ONS. Each
+weight is bounded at 10 times its starting value. The 78,450 records
+include the SPI copies of FRS households; the raw FRS 2024–25 household
+count is not on the slide until it is sourced.
+
+Untargeted checks against HBAI, which is not a calibration target. Q1
+under "Likely questions" has the all-person figures and which targets move
+the weights. Also:
+
+- 19 October build (microcosm#1334): absolute poverty before housing costs
+  12.2% against HBAI's 15.9%; median income about 6% high. At the FRS
+  grossing weights the same rows reproduce HBAI (absolute BHC 16.0%, AHC
+  19.5%), so the gap comes from calibration (pensioner absolute BHC poverty
+  falls from 15.9% to 10.7%).
+- microcosm#1344 changed UC take-up draws and the income targets. On an
+  uncertified run it moved relative BHC poverty from 13.7% to 14.3% (HBAI
+  15.9%) and relative AHC child poverty from 24.5% to 25.3% (27.4%).
+- 22 November build (microcosm#1710, children only): 3.40m (23.7%) below
+  the AHC line against 3.97m (27%); 2.42m below the BHC line against 3.09m.
+  Calibration removes about 0.6m. Within groups it moves weight from poor
+  to non-poor families: workless families are 61% below the AHC line at the
+  starting weights and 46% after, against HBAI's 58%. The benefit cap rows
+  explain only a small part so far.
+- HBAI's 15.9% is both absolute and relative BHC poverty: its absolute line
+  is referenced to FYE 2025 that year, so the two coincide.
+
+Do not argue that RF's anchoring to outturn makes the level gap harmless:
+the two-child limit check in the notes to slide 13 shows policy effects are
+affected too.
+
+### 9. The calibration dashboard, live (reference; optional 30 to 60 seconds)
+
+The public dashboard, pinned to the 22 November build. It needs a network
+connection; load it once before the meeting. To pass it, press the arrow
+key and do not click inside the page.
+
+If showing it, 30 seconds: one target that fits, such as a Universal Credit
+caseload, with its official figure beside the fitted one; then one that
+misses (19 of the 1,536 are outside 10%, 15 of them HMRC SPI rows). With a
+full minute, name the other pages: pipeline (57 source stages), datasets
+(each survey file, pinned) and variables. "Expand" fills the screen; "Back
+to the slide" returns.
+
+To leave, click once on the slide outside the frame, such as its title.
+That click moves on to slide 10, so do not also press the arrow key. In a
+PDF the slide shows a card of the four pages.
 
 ### 10. How far results break down (reference)
 
@@ -219,475 +237,423 @@ terms; "child" in the standard output is age 17 or under, and HBAI's
 dependent children (`is_hbai_dependent_child`) can be used in Python
 through the poverty output's `filter_variable`.
 
+## Part 3. What the Nuffield Foundation funds
+
+### 11. What the Nuffield Foundation funds (spoken, 50 seconds)
+
+"The Nuffield Foundation funds our UK work, through two grants." This is
+what the funding built, in a few words a tile. Do not go through status.
+
+Grant 1 is on screen first, September 2024 to September 2025:
+
+- Local-area data: 650 constituencies and 361 local authorities.
+- Childcare and public services, counted in household incomes.
+- Model comparison: a public scorecard of Budget results.
+- AI tools: a Claude Code plugin, and a connector in preview.
+
+Press once for grant 2, July 2026 to June 2029 (a second press moves on): Budget analysis by
+constituency (the next slide is its dashboard), local Council Tax Reduction
+schemes, and results for local journalists. Local Council Tax Reduction
+bears on a gap on slide 14.
+
+If asked, not on the slide:
+
+- The slide shows what exists today. It does not claim each item was
+  completed inside the grant period.
+- Childcare: England's entitlements and Tax-Free Childcare are complete in
+  the registry; the Childcare Offer for Wales is partial.
+- Public services: variables for NHS, education and transport subsidy.
+  Nuffield also names adult social care, which the model does not have.
+- The scorecard (policyengine-scorecard.vercel.app/scorecard) sets
+  published results beside PolicyEngine's; the counts are in the notes to
+  slide 18. Its IPPR rows are the think tank's publications, not runs of
+  the IPPR model. The household-level comparison with UKMOD is not done
+  yet, and there is no TAXBEN comparison.
+- Events: a London event on 3 November 2025, which PolicyEngine's event
+  report says was supported by the Nuffield Foundation. It falls after
+  grant 1's stated end. Nuffield also lists a symposium, training and beta
+  testing; the slide shows none of them.
+
+### 12. The Autumn Budget 2026 dashboard, by constituency (reference, live page)
+
+Passed on the way from slide 11 to slide 13: press the arrow key and do not
+wait for the page to load. Do not click inside the page. Stop only if asked
+what local output looks like.
+
+The dashboard models the Budget's household measures, including the energy
+payment, zero VAT on electricity, fuel duty, the Pension Tax Allowance,
+property income tax, the trading allowance and the Carer's Allowance taper.
+Sources differ on the count, so the slide gives none. The run that produced
+all the measures took 8.1 minutes with one machine per measure in parallel;
+it is not a single-run speed. The web app's own estimate for a UK national
+run is three minutes. It needs a network connection; if presenting
+remotely, share the browser tab if the embed lags. In a PDF the slide shows
+a summary card of the page's tabs and its run label.
+
 ## Part 4. The Resolution Foundation's research
 
-### 11. The Resolution Foundation's 2026 research we have read (reference; one bridging sentence on the way to slide 12)
+### 13. RF's published analyses, in PolicyEngine today (spoken, 1 minute 40)
 
-"We read the year's reports and their figure notes to list how the model is
-used; the next slide is the method as we understand it." The slide has no
-child poverty figure: RF's child poverty figures in different reports are
-on different bases. If asked, quote Spread thin only: 27.7% to 25.1% over
-the Parliament (29 October 2026). What a ratchet's figure is its
-recommendation's net saving: a smoothed earnings link in place of the
-triple lock, about £650m in 2029–30 (the report's £6.5bn is what a smoothed
-triple lock since 2012 would have saved by now). Home economics: RF's page
-does not state the model used.
+This slide and the next are the core. "Each tile is something RF has
+published this year, placed by what PolicyEngine does for it today." Then
+the key. "Done": a standard output or the code does it today. "Partly": the
+pieces exist, but something RF's method needs is missing or works only in
+Python. "Not yet": it would need building, or is untested.
 
-### 12. How the Resolution Foundation projects incomes, as we read it (spoken, 1 minute)
+One sentence a tile, on five of the ten:
 
-Say first: "This is how we read RF's projection method, from Annex 1 of the
-Living Standards Outlook 2026. It is here to be corrected." Click through
-the five steps, a few words each. Open circles are RF's own processing;
-filled circles are the tax-benefit model. Annex 1 says market incomes are
-projected "largely through the IPPR Tax Benefit Model", so step 3 is marked
-as largely the model's, with the WAS savings imputation RF's own. The split
-decides what PolicyEngine would need to do and what could stay as it is.
-End with one question, then pause: "Is that split right, and is it still how
-you do it?" Keep two follow-ups for the answer: has the method changed since
-February, and is "the IPPR model" still the right name for what RF runs?
-The slide says "the model RF uses"; slide 16 names the IPPR model.
+- Budget measures by income (Done). Deciles are in the web app. Vigintiles
+  are in Python only.
+- Projections (Partly). Incomes are uprated with the OBR forecast. The
+  weights are not refitted for future years. The next slide takes this step
+  by step.
+- Child poverty (Partly). A with-and-without comparison runs. Poor larger
+  families are under-weighted, so effects are likely understated. Give no
+  figures here; they were on slide 8.
+- Non-take-up (Partly). A full-entitlement run works in Python for five
+  benefits, not in the web app.
+- Cumulative impact (Not yet). There is no ready-made "earlier policy,
+  uprated" baseline. It has to be written by hand.
 
-Fuller wording of the steps (LSO 2026, Annex 1):
+Ask nothing here. Say that question 1 on slide 22 is about this slide:
+which use matters most, and is any missing.
 
-1. Base data: FRS and HBAI 2023–24 (2024–25 in the October 2026 work).
-   That HBAI incomes carry DWP's SPI adjustment for top incomes is our
-   inference from HBAI's method; Annex 1 does not mention the SPI.
-2. Reweight: to ONS population projections, OBR participation and
-   unemployment, and PIP caseload projections (Stata reweight2).
-3. Uprate and impute, largely through the IPPR model: earnings to OBR
-   average earnings with a minimum-wage floor and spillovers; private
-   pensions by RPI capped at 5%; dividends and property income follow the
-   OBR. RF's own: savings income modelled in the Wealth and Assets Survey
-   and imputed into HBAI. Annex 1 lists prices and housing costs under a
-   separate heading and does not say whose code does them. Prices: rents on
-   the ONS Price Index of Private
-   Rents, then average earnings with a 12-month lag; an after-housing-costs
-   deflator.
-4. Taxes and benefits (the IPPR model): each year's rules, with benefit
-   deductions (sanctions are not modelled); Universal Credit take-up 80%,
-   Pension Credit 65% rising to 70%.
-5. Anchor: modelled growth rates, and absolute changes in poverty, applied
-   to outturn data.
+If asked:
 
-### 13. RF's published analyses, mapped to PolicyEngine (spoken, 2 minutes 10)
+- Breakdowns by family type, tenure or number of children are custom
+  analysis in Python (slide 10), not a standard output.
+- The standard poverty output counts everyone aged 17 or under. HBAI's
+  dependent children are a filter in Python (`is_hbai_dependent_child`), as
+  the scorecard's poverty rows in the notes to slide 18 use.
+- For anyone reading the code: `in_poverty_bhc` is absolute poverty;
+  relative poverty is `in_relative_poverty_bhc`.
+- RF's child poverty figures in different reports are on different bases.
+  Quote Spread thin only: 27.7% to 25.1% over the Parliament (29 October
+  2026).
 
-This slide and the next are the core. Say first: "Each row is something RF
-has published this year, and what PolicyEngine does for it today." Then the
-key: "Done" means a standard output or the code does it today; "Partly"
-that the pieces exist but something RF's method needs is missing or works
-only in Python; "Not yet" that it would need building or is untested.
+Full wording behind each tile (checked against policyengine-uk 5987eb3,
+microcosm cac12ab, policyengine.py 81bac43 and policyengine-app-v2 d27867f,
+25 November 2026).
 
-Speak to the first five rows and to non-take-up, a sentence or two each;
-leave the rest to read.
+Done:
 
-1. Budget measures by income group. Deciles are in the web app. Vigintiles
-   are in Python only.
-2. Ranking income. The default ranking is unequivalised. RF's equivalised
-   ranking would be passed in as a grouping.
-3. Cumulative impact. There is no ready-made "earlier policy, uprated"
-   baseline. It has to be written by hand.
-4. Projections. Incomes are uprated with the OBR forecast. The weights are
-   not refitted for future years. The next slide takes this step by step.
-5. Child poverty. A with-and-without comparison runs. Poor larger families
-   are under-weighted, so effects are likely understated. The size of the
-   gap is on the next slide; give no figures here. The standard output
-   counts everyone aged 17 or under; HBAI's dependent children are
-   available in Python.
-
-Non-take-up: a full-entitlement run works in Python for five benefits, not
-in the web app.
-
-Ask nothing here. Say that question 1 on the last slide is about this
-table: which use matters most, and is any missing.
-
-If asked: breakdowns by family type, tenure or number of children are
-custom analysis in Python (slide 10), not a standard output. The
-dependent-child filter is `is_hbai_dependent_child`, as the scorecard's
-poverty rows in the notes to slide 20 use. For anyone reading the code:
-`in_poverty_bhc` is absolute poverty; relative poverty is
-`in_relative_poverty_bhc`.
-
-Full rows (checked against policyengine-uk 5987eb3, microcosm cac12ab,
-policyengine.py 81bac43 and policyengine-app-v2 d27867f, 25 November 2026):
-
-- **A1. Distribution of a Budget's measures by income group** (Spread thin,
-  Fig 8, by vigintile). Deciles in the web app and Python. Vigintiles in
-  Python only (`calculate_decile_impacts(..., quantiles=20)`). Done for
-  deciles; Partly for vigintiles. (`outputs/decile_impact.py`,
+- **A1. Budget measures by income** (Spread thin, Fig 8, by vigintile).
+  Deciles in the web app and Python. Vigintiles in Python only
+  (`calculate_decile_impacts(..., quantiles=20)`). (`outputs/decile_impact.py`,
   `decile_grouping.py`; app `ReportOutputSocietyWideUK.ts`.)
-- **A1b. Ranking income for distributional charts** (every RF
-  distributional chart). The default ranking is unequivalised household
-  net income; any pre-computed grouping, such as RF's equivalised income,
-  can be passed in Python (`decile_variable=`). For deciles, the built-in
-  `household_income_decile` and `household_income_decile_ahc` rank by
-  equivalised HBAI income; vigintiles need a grouping passed in. The web
-  app ranks by its default only. Partly.
-- **A2. Cumulative impact of a Parliament's measures** (Spread thin,
-  Fig 20). No built-in "earlier policy, uprated" baseline; it has to be
-  written by hand as a reform. Dated and bounded changes are supported. Not
-  yet. (`utils/dated_reforms.py`.)
-- **A3. Income and poverty projections to 2029–30** (LSO 2026; Spread thin,
-  Figs 21–23). One dataset (FRS 2024–25, calibrated to 2025 targets),
-  uprated with the OBR October 2026 forecast to 2031–32; weights grow uniformly
-  with ONS population. No reweighting to projected populations, employment
-  or caseloads. Partly. (`data/bundle/manifest.json`; Microcosm
-  `uk/spec/bundle.yaml`; `data/uprating_indices.yaml`.)
-- **A4. Child poverty with and without a policy** (LSO 2026, Fig 15).
-  Relative and absolute poverty, before and after housing costs, on the HBAI
-  modified OECD scale; baseline against reform. Partly: the difference
-  runs, but on the 22 November build children below the AHC line are 3.40m
-  against HBAI's 3.97m and larger families are under-represented
-  (microcosm#1710), so poverty effects are likely understated. On that
-  build, removing a fully rolled-out two-child limit takes about a fifth
-  fewer children out of absolute poverty than the IFS's published estimate
-  (630,000, 2025–26; about a quarter fewer if the IFS figure is adjusted
-  for UC take-up). On the 15 November build, cost and the count of affected
-  families were within about 5% of official figures (UC households by number of children run 9–13% short of DWP's). The
-  standard output counts age 17 or under; HBAI's dependent children (`is_hbai_dependent_child`,
-  `variables/household/demographic/hbai/`) can be passed as a filter in
-  Python; projected levels are as A3. The two-child limit
-  is abolished from 6 April 2026 in the baseline.
-- **A5. The LHA freeze** (Spread thin, Fig 9). Published LHA rates by BRMA
+- **A5. LHA freeze** (Spread thin, Fig 9). Published LHA rates by BRMA
   and category, 2014 to 2026; a freeze parameter, on from April 2025 and
   kept on from 2027 as announced policy; BRMAs assigned in Microcosm;
   private rents follow ONS PIPR by region to 2025–26, then the OBR's UK
-  forecast. Done.
-- **A6. Non-take-up: entitlement at full take-up minus reported receipt**
-  (Billing me softly). In Python, a flag override gives full entitlement for
-  Universal Credit, Pension Credit, Child Benefit, pension-age Housing
-  Benefit and Council Tax Reduction (the last only where the scheme is
-  simulated: Scotland, Wales, England's pensioners and five English
-  working-age schemes). Working-age Housing Benefit and legacy benefits are
-  continuing awards only and cannot rise. No switch in the web app. Partly.
-  (`would_claim_*` flags; Microcosm `uk/take_up_contract.json`.)
-- **A7. Pensions costings** (What a ratchet). The State Pension is modelled;
-  its rate follows a triple-lock index that a reform can change. RF's
-  reform is a smoothed earnings link (prices when they exceed earnings,
-  then prices until the pension is back to its share of earnings), which
-  in PolicyEngine is an index path written by hand, not a built-in option.
-  Partly.
-  PolicyEngine's post "The adjusted Triple Lock" (28 October 2026) is
-  related work.
+  forecast.
+
+Partly:
+
+- **A1b. Ranking income** (every RF distributional chart). The default
+  ranking is unequivalised household net income; any pre-computed grouping,
+  such as RF's equivalised income, can be passed in Python
+  (`decile_variable=`). For deciles, the built-in `household_income_decile`
+  and `household_income_decile_ahc` rank by equivalised HBAI income;
+  vigintiles need a grouping passed in. The web app ranks by its default
+  only.
+- **A3. Projections** (LSO 2026; Spread thin, Figs 21–23). One dataset
+  (FRS 2024–25, calibrated to 2025 targets), uprated with the OBR October
+  2026 forecast to 2031–32; weights grow uniformly with ONS population. No
+  reweighting to projected populations, employment or caseloads.
+  (`data/bundle/manifest.json`; Microcosm `uk/spec/bundle.yaml`;
+  `data/uprating_indices.yaml`.)
+- **A4. Child poverty** (LSO 2026, Fig 15). Relative and absolute poverty,
+  before and after housing costs, on the HBAI modified OECD scale; baseline
+  against reform. The difference runs, but on the 22 November build
+  children below the AHC line are 3.40m against HBAI's 3.97m and larger
+  families are under-represented (microcosm#1710), so poverty effects are
+  likely understated. On that build, removing a fully rolled-out two-child
+  limit takes about a fifth fewer children out of absolute poverty than the
+  IFS's published estimate (630,000, 2025–26; about a quarter fewer if the
+  IFS figure is adjusted for UC take-up). On the 15 November build, cost
+  and the count of affected families were within about 5% of official
+  figures (UC households by number of children run 9–13% short of DWP's).
+  Projected levels are as A3. The two-child limit is abolished from 6 April
+  2026 in the baseline.
+- **A6. Non-take-up** (Billing me softly). In Python, a flag override gives
+  full entitlement for Universal Credit, Pension Credit, Child Benefit,
+  pension-age Housing Benefit and Council Tax Reduction (the last only
+  where the scheme is simulated). Working-age Housing Benefit and legacy
+  benefits are continuing awards only and cannot rise. No switch in the web
+  app. (`would_claim_*` flags; Microcosm `uk/take_up_contract.json`.)
+- **A7. Pensions costings** (What a ratchet; RF's figure is about £650m net
+  saving in 2029–30). The State Pension is modelled; its rate follows a
+  triple-lock index that a reform can change. RF's reform is a smoothed
+  earnings link, which in PolicyEngine is an index path written by hand,
+  not a built-in option. PolicyEngine's post "The adjusted Triple Lock" (28
+  October 2026) is related work.
+
+Not yet:
+
+- **A2. Cumulative impact** (Spread thin, Fig 20). No built-in "earlier
+  policy, uprated" baseline; it has to be written by hand as a reform.
+  Dated and bounded changes are supported. (`utils/dated_reforms.py`.)
 - **A8. Counterfactual histories** (Counting the cost). Growth rates are
   parameters, and changing one re-projects the data. The file projects
   forward from 2024–25 only, so running earlier years on a counterfactual
-  price and earnings path is untested. Not yet.
+  price and earnings path is untested.
 - **A9. Council tax reform** (Home economics; RF's page does not state the
   model used). Council tax from the FRS, uprated by the OBR; Band D amounts
   held for every local authority (2025–26, 2026–27); property wealth
   imputed from WAS round 8. A proportional property tax would be a new
-  reform, not yet written. Not yet.
+  reform, not yet written.
 
-### 14. Each step of the projection method, mapped to PolicyEngine (spoken, 2 minutes 25)
+### 14. Projecting incomes: each step in PolicyEngine today (spoken, 1 minute 50)
 
-Say first: "The same exercise for the method: the five steps from two
-slides back, who does each one, and what PolicyEngine does today." Then
-three gaps, in this order.
+"The same exercise for a projection: each step, placed by what PolicyEngine
+does today." Then three gaps, in this order.
 
-First, poverty levels (row 1). This is the one place to give the figures.
-On the calibrated file, 3.40m children are below the after-housing-costs
-line. HBAI has 3.97m, for 2024–25. At the starting weights the file gives
-4.02m, in line with HBAI's total, though families of three or more are
-already under-weighted there. Calibration then opens the gap in the total.
-We are working on it.
+First, poverty levels ("Latest FRS and HBAI"). Poverty on the fitted file
+runs below HBAI's. The figures were on slide 8; do not repeat them.
 
-Second, future years (row 2). PolicyEngine fits its weights to one year,
-2025. It uprates incomes with OBR growth rates. It does not reweight to
-projected populations, employment or caseloads, which is central to RF's
-method. After 2025, caseloads move only through population growth in the
-weights, the rules and the stored take-up flags.
+Second, future years ("Future-year weights"). PolicyEngine fits its weights
+to one year, 2025. It uprates incomes with OBR growth rates. It does not
+reweight to projected populations, employment or caseloads, which is
+central to RF's method. After 2025, caseloads move only through population
+growth in the weights, the rules and the stored take-up flags.
 
-Third, take-up (the "Partial take-up" row). Take-up is drawn when the data
-are built. So an assumption such as "UC take-up of 80%" cannot be set for a
-run today. People a reform newly entitles claim at a rate fixed at build
-(slide 9).
+Third, take-up. It is drawn when the data are built. So an assumption such
+as "UC take-up of 80%" cannot be set for a run today. People a reform newly
+entitles claim at a rate fixed at build (slide 7).
 
-Then, briefly: where PolicyEngine does something different rather than less
-(savings interest from the FRS and SPI rather than WAS; private pensions on
-an OBR index), say it is different, not better. The rows marked "RF" could
-stay in RF's own code whichever model sits in the middle, or move into
-PolicyEngine: question 3 on slide 24.
+Then one tile: "Rules on RF's own file". RF keeps its own prepared file and
+runs PolicyEngine's rules on it. That is the natural form of option C on
+slide 20. Finish on the "Known gap" line.
 
-Click for the second group. Point only at its last row: RF keeps its own
-prepared file and runs PolicyEngine's rules on it. That is the natural form
-of option C on slide 22. Finish on the "Known gap" line: it is slide 9's
-point, so there is no need to go back.
+Which steps would stay in RF's own code is question 3 on slide 22.
 
-The main group follows slide 12's five steps; the second group, "Also in
-RF's analysis", holds rows that are not among them (indirect taxes are not
-in Annex 1).
+Full wording behind each tile.
 
-Full rows:
+Done:
 
-- **B1. Base data: latest FRS and HBAI** (RF). Microcosm UK on FRS
-  2024–25; HBAI-definition income and equivalisation computed in the model.
-  HBAI is not a calibration target, and checks against it are made case by
-  case: they find poverty below HBAI's (see slide 18). Partly.
-- **B2. Reweight to ONS population projections and OBR participation and
-  unemployment for future years** (RF). One calibrated dataset, fitted to
-  2025 targets. Later years uprate money values only; household weights
-  grow uniformly with ONS population. Microcosm's static-ageing reweighter
-  has no UK projection reader. Not yet.
-- **B3. Adjust for projected PIP caseloads** (RF). PIP cases calibrated for
-  2025 only (England, six age bands); later years move only with population
-  weights. Partly.
-- **B4. Uprate earnings and other incomes with the OBR forecast** (largely
-  the IPPR model, per Annex 1). OBR October 2026 forecast for 2026–27
-  to 2031–32; earnings follow OBR average earnings; benefit rates
-  follow September CPI. Done.
-- **B5. A minimum-wage floor with spillovers; private pensions by RPI capped
-  at 5%** (largely the IPPR model). Private pensions follow an OBR
-  private-pension index, not RPI capped at 5%. A minimum-wage floor with
-  spillovers was not found. Partly.
-- **B6. Savings income modelled in WAS and imputed** (RF). Wealth
-  (property, financial, pension, ISA, debts) imputed from WAS round 8.
-  Savings interest comes from the FRS, with SPI donors at high incomes,
-  grown by OBR savings income per head. A different method.
-- **B7. Rents on the ONS Price Index of Private Rents; an AHC deflator**
-  (whose step, not stated in Annex 1). Private rents follow ONS PIPR by
-  region to 2025–26, then the OBR's UK private-rents forecast for every
-  region; social rents follow Regulator of Social Housing outturn, then
-  England's rent cap (September CPI plus 1 point). An after-housing-costs
-  deflator (CPI less rents, repairs and water, as in HBAI) is in the model
-  (`consumer_price_index_ahc`). RF moves rents with earnings at a 12-month
-  lag, which PolicyEngine does not. Partly.
-- **B8. Partial take-up calibrated to DWP and HMRC** (IPPR model). Take-up
-  flags are drawn when the data are built: reporters claim, others are drawn
-  to fit DWP 2025 UC caseloads, Pension Credit rates for 2023–24 and HMRC
-  Child Benefit rates. Units not entitled today also carry a flag, used
-  when a reform entitles them. The take-up parameters do not move a run.
-  Partly.
-- **B10. Apply modelled growth rates, and changes in poverty, to outturn**
-  (RF). Not in the model; runs give levels by year, so it would stay in
-  RF's own code or be added. Not yet.
-
-Also in RF's analysis:
-
-- **B9. Indirect taxes on the LCF** (IPPR model, per the 2018 description).
-  Spending imputed from LCF 2024–25; VAT (split from the ETB) and fuel
-  duty are complete; alcohol, tobacco and gambling duties are partial in
-  the registry (slide 8). Done and Partly. On the 15 November build,
+- **B4. OBR uprating** (largely the IPPR model, per Annex 1). OBR October 2026 forecast for 2026–27 to 2031–32;
+  earnings follow OBR average earnings; benefit rates follow September CPI.
+- **B9. VAT and fuel duty** (in the IPPR model, per the 2018 description;
+  indirect taxes are not in Annex 1). Spending imputed from LCF 2024–25; VAT (split
+  from the ETB) and fuel duty are complete; alcohol, tobacco and gambling
+  duties are partial in the registry (slide 6). On the 15 November build,
   imputed spending in the bottom income decile ran about a quarter above
   the LCF's (microcosm#1717). Which way that moves a result depends on the
-  measure: shares of spending come out too low (#1717) and, on our reading, cash effects of duties too
-  high. Not yet re-measured on the 22 November build.
-- **B11. Council Tax Support: local variation** (not modelled in RF's
-  projections). Simulated for English pensioners, Scotland, Wales and five
-  English working-age schemes; other English working-age claimants keep
-  reported amounts. Partly.
-- **B12. PolicyEngine's rules on RF's own prepared file** (in place of step
-  4). Possible in Python: `UKSingleYearDataset` takes person, benefit-unit
-  and household tables, and `UKMultiYearDataset` loads year-by-year tables
-  as they are, so RF's reweighted and uprated file for each year could be
-  run without PolicyEngine's uprating. The file must be mapped to
-  PolicyEngine's variable names, and take-up flags must be supplied:
-  without them the main claim flags, such as Universal Credit's and Child
-  Benefit's, default to claiming. Not tried on an RF file. Not yet.
-  (policyengine-uk `data/dataset_schema.py`; docs `usage/simulations.md`.)
+  measure: shares of spending come out too low (#1717) and, on our reading,
+  cash effects of duties too high. Not yet re-measured on the 22 November
+  build.
 
-Not on the slide, if asked: PolicyEngine has no labour-supply response by
-default; two responses are on (capital gains realisations, employer NI
-passed through to pay); RF's method describes none. Managed migration to
-Universal Credit is modelled year by year. Sanctions are modelled in
-neither (a search of policyengine-uk found none). "Growth rates applied to
-outturn" would stay in RF's code or be added to PolicyEngine.
+Partly:
+
+- **B1. Latest FRS and HBAI.** Microcosm UK on FRS 2024–25;
+  HBAI-definition income and equivalisation computed in the model. HBAI is
+  not a calibration target, and checks against it are made case by case:
+  they find poverty below HBAI's (see slide 8).
+- **B3. PIP caseloads.** Calibrated for 2025 only (England, six age bands);
+  later years move only with population weights.
+- **B5. Earnings and pensions.** Private pensions follow an OBR
+  private-pension index, not RPI capped at 5%. A minimum-wage floor with
+  spillovers was not found.
+- **B7. Rents.** Private rents follow ONS PIPR by region to 2025–26, then
+  the OBR's UK private-rents forecast for every region; social rents follow
+  Regulator of Social Housing outturn, then England's rent cap (September
+  CPI plus 1 point). An after-housing-costs deflator (CPI less rents,
+  repairs and water, as in HBAI) is in the model
+  (`consumer_price_index_ahc`). RF moves rents with earnings at a 12-month
+  lag, which PolicyEngine does not.
+- **B8. Take-up** (the IPPR model). Flags are drawn when the data are built: reporters
+  claim, others are drawn to fit DWP 2025 UC caseloads, Pension Credit
+  rates for 2023–24 and HMRC Child Benefit rates. Units not entitled today
+  also carry a flag, used when a reform entitles them. The take-up
+  parameters do not move a run.
+- **B11. Council Tax Support** (local variation is not modelled in RF's
+  projections). Simulated for English pensioners, Scotland,
+  Wales and five English working-age schemes; other English working-age
+  claimants keep reported amounts. Council Tax Reduction (slides 6 and 11)
+  is the same scheme; RF's annex uses "Support".
+
+Not yet:
+
+- **B2. Future-year weights** (RF's own step). One calibrated dataset, fitted to 2025
+  targets. Later years uprate money values only; household weights grow
+  uniformly with ONS population. Microcosm's static-ageing reweighter has
+  no UK projection reader.
+- **B10. Anchoring to outturn** (RF's own step). Not in the model; runs give levels by
+  year, so it would stay in RF's own code or be added.
+- **B12. Rules on RF's own file.** Possible in Python:
+  `UKSingleYearDataset` takes person, benefit-unit and household tables,
+  and `UKMultiYearDataset` loads year-by-year tables as they are, so RF's
+  reweighted and uprated file for each year could be run without
+  PolicyEngine's uprating. The file must be mapped to PolicyEngine's
+  variable names, and take-up flags must be supplied: without them the main
+  claim flags, such as Universal Credit's and Child Benefit's, default to
+  claiming. Not tried on an RF file. (policyengine-uk
+  `data/dataset_schema.py`; docs `usage/simulations.md`.)
+
+Not on the slide, if asked:
+
+- **B6. Savings income.** A different method, not a better one. Wealth
+  (property, financial, pension, ISA, debts) is imputed from WAS round 8.
+  Savings interest comes from the FRS, with SPI donors at high incomes,
+  grown by OBR savings income per head. RF models savings income in WAS.
+- Behaviour: no labour-supply response by default; two responses are on
+  (capital gains realisations, employer NI passed through to pay). RF's
+  method describes none.
+- Managed migration to Universal Credit is modelled year by year.
+  Sanctions are modelled in neither (a search of policyengine-uk found
+  none).
+
+RF's method as we read it (Living Standards Outlook 2026, Annex 1), if
+asked. It is our reading; ask to be corrected:
+
+1. Base data: FRS and HBAI 2023–24 (2024–25 in the October 2026 work).
+   That HBAI incomes carry DWP's SPI adjustment is our inference; Annex 1
+   does not mention the SPI.
+2. Reweight (RF): to ONS population projections, OBR participation and
+   unemployment, and PIP caseload projections.
+3. Uprate and impute: market incomes are projected "largely through the
+   IPPR Tax Benefit Model". Earnings follow OBR average earnings with a
+   minimum-wage floor and spillovers; private pensions RPI capped at 5%.
+   The WAS savings imputation is RF's own. Annex 1 does not say whose code
+   does rents.
+4. Taxes and benefits (the IPPR model): each year's rules, with benefit
+   deductions; Universal Credit take-up 80%, Pension Credit 65% rising to
+   70%.
+5. Anchor (RF): modelled growth rates, and absolute changes in poverty,
+   applied to outturn.
+
+Two questions worth asking if it comes up: has the method changed since
+February, and is "the IPPR model" still the right name for what RF runs?
 
 ### 15. An RF proposal already modelled: the targeted energy bill discount (reference)
 
-Mentioned on slide 23 as candidate 2; this slide is passed without comment. The proposal, for Great
-Britain, passports households on a means-tested benefit or applies a test
+Mentioned on slide 21 as candidate 2; this slide is passed without comment.
+The proposal, for Great Britain, passports households on a means-tested benefit or applies a test
 on the highest individual income in a household. RF's "about 40%" is the
 income test alone; PolicyEngine's 42% counts households passported or
 passing the test, and its income test alone gives 35% in 2026–27 (38% on
 2024–25 incomes). It is not validation: the two figures share the FRS and
 say nothing about which model is closer to the truth. It is the smaller of
-the two pilot candidates on slide 23. The analysis code is at
+the two pilot candidates on slide 21. The analysis code is at
 uk-energy-reforms 14bf3b0, `analyses/rf-billing-me-softly`; its README
 gives 28.6m Great Britain households in the run for 2026–27, the base of
 the 42%.
 
 ## Part 5. Checks
 
-### 16. The data: PolicyEngine, the IPPR model and UKMOD (spoken, 55 seconds)
+### 16. Autumn Budget 2026: PolicyEngine's costings beside the OBR's (spoken, 40 seconds)
 
-The data comparison, in under a minute. Say first: three ways of preparing
-the same survey. Then go to one row, "Weights and effective sample".
-Fitting weights to official totals means the benefit caseloads the raw FRS
-under-records are matched, in-sample. The cost is an effective sample of
-about 7,500 from 78,450 records, and the poverty gap already covered (the
-figures are on slide 18; do not repeat them). Leave the other rows to read.
+"These are our costings of the seven Budget measures beside the OBR's. The
+right-hand column is ours as a share of theirs. It runs from 52% to 134%.
+We know the main reason for five of the gaps; two are not yet explained."
+It is the nearest thing we have to an external test, so show the misses as
+plainly as the hits. The reasons are not on the slide:
 
-Frame these as design differences, not a ranking. UKMOD keeps the FRS
-grossing weights and makes no other updating adjustments, so results stay
-traceable to the survey; PolicyEngine fits weights to official totals and
-pays for it in effective sample size (about 7,500 from 78,450 records); RF
-reweights for projection years with its own code. All three inherit the
-FRS's under-recording of top incomes and of benefit receipt and handle it
-differently.
+| Measure, year | PE as % of OBR | Main reason for the gap |
+| --- | --- | --- |
+| Household Energy Payment, 2026–27 | 75% | The devolved share and £100m for English councils are not modelled |
+| Zero VAT on electricity, 2026–27 | 114% | A different spending base (ONS series 10–12% lower) |
+| Fuel duty\*, 2026–27 | 52% | Household fuel only: about £13bn of a £24bn base |
+| Pension Tax Allowance†, 2029–30 | 134% | Not yet explained; 670,000 gainers against HMT's 500,000 (2027–28) |
+| Property income tax, 2029–30 | 109% | The OBR includes small behavioural responses (about £0.1bn) |
+| Trading allowance, 2029–30 | 72% | Expense switching; no gross receipts in the data |
+| Carer's Allowance taper‡, 2031–32 | 114% | Not yet explained |
+| All seven, run together, 2026–27 | 79% | Only the first three are non-zero that year, so the total is their sum |
 
-Fuller cells:
+The marks on the labels, which the slide does not spell out:
 
-- Base survey, UKMOD: input data on the 2024 wave of the FRS (2024–25)
-  since release B2026.03 of 22 June 2026, single-year and three-year
-  pooled. The April 2026 country report (UKMOD Country Report 2023–2030,
-  CeMPA working paper 8/26) documents FRS 2023–24: 36,248 individuals and
-  16,754 households.
-- Top incomes, UKMOD: the HBAI extension swaps in HBAI incomes and weights,
-  with "adjustments that account for high income tax payers" (p.85). CeMPA
-  recommends it for cross-sectional analysis with data from 2018 (p.101),
-  while still recommending FRS data for historical consistency; the
-  validation uses it (p.83); it is off by default (p.31). The report does
-  not name the SPI; that HBAI's adjustment uses it is our reading of DWP's
-  method.
-- Wealth, PolicyEngine: WAS round 8 imputed onto FRS records; savings
-  interest from the FRS and SPI, not WAS. UKMOD: financial capital is in
-  the input data and used in the means tests (WP 8/26); it records no data on capital gains,
-  inheritances, property transactions or property value, so capital gains
-  tax, inheritance tax and stamp duty are excluded.
-- Take-up, IPPR model: a partial take-up algorithm since 2017, a probit on
-  reported receipt used to rank entitled non-recipients, calibrated so
-  that modelled take-up matches DWP and HMRC statistics (Scottish
-  Government, 2018); UC 80% and Pension Credit 65% rising to 70% in LSO
-  2026. UKMOD: imperfect take-up on by default (p.79), rates by claimant
-  type (Table 3.4), allocated first to units reported as receiving the
-  benefit (p.31), editable by the user; only tax credits vary by area
-  (London, Scotland, Wales). CeMPA calls its rates "now somewhat dated".
-- Geography, IPPR model: IPPR published average gains for all 12 regions
-  and nations from its model (2p NI cut, 10 June 2024). UKMOD: the FRS end
-  user licence reports region of residence only; LHA uses the 12 regions
-  (p.47); the model has extensions for England, London, Northern Ireland,
-  Scotland and Wales, off by default (p.31); UKMOD Explore covers the UK,
-  the four nations and London.
-- Weights, PolicyEngine: 1,536 targets (HMRC 776, ONS 366, DWP 234, MHCLG
-  82, others 78); 98.8% within 10%, in-sample. UKMOD: FRS grossing weights;
-  a three-year pooled dataset (UK_2023_b2: 58,163 households, p.82) eases
-  thin cells. IPPR model: starting weights
-  not found in published sources; for projections RF reweights to ONS
-  population projections, OBR participation and unemployment, and PIP
-  caseloads.
-- Years ahead, UKMOD: policy years 2023–2030; a release after each Budget
-  (B2026.05, 30 October 2026).
+- \* Fuel duty: the official figure is the government's estimate, which the
+  OBR used but could not certify.
+- † Pension Tax Allowance: income tax only (£42m, £112m and £193m against
+  the OBR's £44m, £83m and £144m for 2027–28 to 2029–30), from the
+  briefing's text. The briefing's Table 6 shows a smaller net cost after
+  Pension Credit, Housing Benefit and Council Tax Reduction (−30, −83,
+  −144), which the package uses. That net figure equals the OBR's income
+  tax line in two years, not yet confirmed as more than a coincidence, so
+  the slide gives no net figure.
+- ‡ Carer's Allowance taper: before income tax (£79m, like the OBR's £69m
+  spending line); net of income tax, £48m.
 
-### 17. The rules engine and access (reference; one sentence if stopped on)
+Years: 2026–27 for the three measures with a figure that year; 2029–30 for
+the three income tax measures (after the Self Assessment timing gap, and
+the last year of the Pension Tax Allowance, whose 2027–28 figures are
+close: £42m against £44m); 2031–32, the first full year, for the Carer's
+Allowance taper. The trading allowance is 53% in 2028–29, the OBR's
+catch-up year.
 
-"The rules comparison is here for reference. UKMOD publishes an annual
-country report validating against administrative data and HBAI. In
-PolicyEngine the rules, tests and data pipeline are all open source under
-AGPL/MIT, and changes go through public pull requests." The IPPR coverage
-cells come from the Scottish Government's 2018 description and may be out
-of date. The licence cell is from CeMPA working paper 7/21 (2021), written by
-UKMOD's developers: it says the IPPR model is "licensed to users for a
-hefty fee", that structural reforms are commissioned from PERU, and also
-that, with UKMOD, it completes the list of "publicly available" UK
-tax-benefit models. It does not call the IPPR model closed, so neither do
-we. PERU at Manchester Metropolitan University maintains it. Users: WP 7/21
-names IPPR, RF, JRF, NEF and Legatum; the Fraser of Allander Institute used
-it (v2.7.8) for its Scottish child poverty modelling (March 2025). UKMOD
-users named in WP 7/21 also include the Scottish Fiscal Commission, NHS
-Scotland, the Tony Blair Institute, Save the Children UK, Citizens Advice
-and the Citizen's Basic Income Trust. The Scottish Government's 2018 text
-describes the "IPPR/Resolution Foundation/Landman Economics" model, jointly
-maintained by the three before PERU took it on, so its cells may be out of
-date. Indirect taxes are not a row here (they are on slides 14 and
-16); interfaces are folded into the platform row. "Mosley and Cornforth
-(with NiGEM)" is the NIESR-related paper on slide 3.
-
-TAXBEN is not a column because we hold too little published detail for a
-fair one.
-
-### 18. Calibration: weights fitted to official statistics (reference)
-
-If asked: the 19 targets outside 10% after calibration are 15 HMRC SPI
-rows, 3 UC household-type rows and 1 student-support row. One held-out
-check is public: NEET 16–24, left out of the solve, came out 3.0% below
-ONS. Each weight is bounded at 10 times its starting value.
-
-Say first what this is not: it is how well the weights reproduce the totals
-they were fitted to, so 98.8% is not a measure of accuracy on anything
-else, and the fit says nothing about statistics that were not targeted.
-Its value is transparency (every target and its fit is on a public page)
-and that benefit caseloads the raw FRS under-records are matched (UC: 18%
-of targets within 10% before calibration, 97% after, in-sample). The
-78,450 records include the SPI copies of FRS households; the raw FRS
-2024–25 household count is not on the slide until it is sourced.
-
-Untargeted checks against HBAI, which is not a calibration target. RF's
-work centres on poverty levels, so have these ready:
-
-- microcosm#1334, on the 19 October build, against HBAI 2024–25: absolute
-  poverty before housing costs 12.2% against 15.9%; median income about 6%
-  high; Gini 0.302 against 0.327. On the same file,
-  uk-living-standards-outlook#1 gives relative poverty after housing costs
-  of 18.1% against 19.6%. At the FRS grossing weights the same rows reproduce
-  HBAI (absolute BHC 16.0%, AHC 19.5%), so the gap comes from calibration
-  (for example, pensioner absolute BHC poverty falls from 15.9% to 10.7%).
-- microcosm#1344 changed UC take-up draws and the income targets. On an
-  uncertified run it moved relative BHC poverty from 13.7% to 14.3% (HBAI
-  15.9%) and relative AHC child poverty from 24.5% to 25.3% (27.4%).
-- On the 22 November build (microcosm#1710, children only): 3.40m children
-  (23.7%) below the AHC line against HBAI's 3.97m (27%); 2.42m below the
-  BHC line against 3.09m; larger families are under-represented. At the
-  starting weights the AHC figure was 4.02m, so calibration removes about
-  0.6m. No all-person comparison on this build is public yet.
-
-Why calibration moves it (microcosm#1710): within groups it moves weight
-from poor to non-poor families. Workless families are 61% below the AHC
-line at the starting weights and 46% after, against HBAI's 58%; the
-benefit cap rows explain only a small part so far. On HBAI's 15.9% for both
-absolute and relative BHC poverty: HBAI's absolute line is referenced to
-FYE 2025 that year, so the two measures coincide.
-
-Say it plainly: poverty levels on the calibrated file run below HBAI's, and
-we are working on it. Do not argue that RF's anchoring to outturn makes the
-level gap harmless: the two-child limit check above shows policy effects
-are affected too.
-
-### 19. Autumn Budget 2026: PolicyEngine's costings beside the OBR's (one sentence on the spoken path)
-
-On the spoken path, one sentence: "These are our costings of the seven
-Budget measures beside the OBR's, from 52% to 134% of the official figure,
-with the main reason for each gap where we know it; two are not yet
-explained." The detail below is for questions.
-
-The briefing calls the run static. The two default responses (capital
-gains realisations, employer NI pass-through) apply only where a measure
-changes capital gains tax or employer NI, and none of the seven does, so
-they should not move these figures (not yet confirmed in the run's code).
-
-The nearest thing we have to an external test, so show the misses as
-plainly as the hits. The table has all seven measures the briefing models,
-each with the year compared and the main reason for its gap where known
-(two are not yet explained). Years:
-2026–27 for the three measures with a figure that year; 2029–30 for the
-three income tax measures (after the Self Assessment timing gap, and the
-last year of the Pension Tax Allowance, whose 2027–28 figures are close:
-£42m against £44m); 2031–32, the first full year, for the Carer's
-Allowance taper.
-
-- Under: fuel duty about half (households hold about £13bn of the £24bn
-  base; the official figure is the government's estimate, which the OBR
-  used but could not certify); the energy payment three-quarters (the
-  devolved share and £100m for English councils are not modelled); the
-  trading allowance 72% in 2029–30 (53% in 2028–29, the OBR's catch-up
-  year).
-- Over: VAT on electricity 114% (a different spending base); property
-  income tax 109%; the Pension Tax Allowance 134% and the Carer's Allowance
-  taper 114%, both not yet explained.
-- Like for like: the Pension Tax Allowance row is income tax only (£42m,
-  £112m and £193m against the OBR's £44m, £83m and £144m for 2027–28 to
-  2029–30), from the briefing's text. The briefing's Table 6 shows a
-  smaller net cost after Pension Credit, Housing Benefit and Council Tax
-  Reduction (−30, −83, −144), which the package uses; that net figure
-  equals the OBR's income tax line in two years, which is not yet
-  confirmed as more than a coincidence, so the slide gives no net figure. The Carer's Allowance row is before income tax (£79m, like
-  the OBR's £69m spending line); net of income tax, £48m.
-- The package: all seven run together; in 2026–27 only the first three are
-  non-zero, so the total is their sum.
+Behaviour: the briefing calls the run static. The two default responses
+apply only where a measure changes capital gains tax or employer NI, and
+none of the seven does, so they should not move these figures (not yet
+confirmed in the run's code).
 
 We make no claim about accuracy relative to the IPPR model, UKMOD or
 TAXBEN.
 
-### 20. What we do not claim, and known limits (reference)
+### 17. PolicyEngine, the IPPR model and UKMOD (spoken, 50 seconds)
+
+"Three models on the same survey. These are design differences, not a
+ranking." Then one row, "Weights and effective sample". PolicyEngine fits
+weights to official totals, so benefit caseloads the raw FRS under-records
+are matched, in-sample. The cost is an effective sample of about 7,500 from
+78,450 records, and the poverty gap from slide 8. UKMOD keeps the FRS
+grossing weights, so results stay traceable to the survey. RF reweights
+projection years in its own code. Leave the other six rows to read.
+
+All three inherit the FRS's under-recording of top incomes and of benefit
+receipt and handle it differently. The IPPR column is what we found
+published; "Not found in published sources" means only that.
+
+Fuller cells, row by row:
+
+- Base survey, UKMOD: input data on the 2024 wave of the FRS (2024–25)
+  since release B2026.03 of 22 June 2026, single-year and three-year
+  pooled. The April 2026 country report (CeMPA working paper 8/26)
+  documents FRS 2023–24: 36,248 individuals and 16,754 households.
+- Top incomes, UKMOD: the HBAI extension swaps in HBAI incomes and weights,
+  with "adjustments that account for high income tax payers" (p.85). It is
+  off by default (p.31); CeMPA recommends it for cross-sections (p.101).
+  The report does not name the SPI.
+- Benefit take-up, IPPR model: a partial take-up algorithm since 2017,
+  calibrated so that modelled take-up matches DWP and HMRC statistics
+  (Scottish Government, 2018); UC 80% and Pension Credit 65% rising to 70%
+  in LSO 2026. UKMOD: on by default (p.79), rates by claimant type,
+  reported recipients first (p.31), editable. CeMPA calls its rates "now
+  somewhat dated".
+- Weights, PolicyEngine: 1,536 targets (HMRC 776, ONS 366, DWP 234, MHCLG
+  82, others 78); 98.8% within 10%, in-sample. UKMOD: FRS grossing weights;
+  a three-year pooled dataset (UK_2023_b2: 58,163 households, p.82) eases
+  thin cells. IPPR model: starting weights not found in published sources.
+- Licence and maintainer, IPPR model: from CeMPA working paper 7/21 (2021),
+  written by UKMOD's developers. It says the model is "licensed to users
+  for a hefty fee" and that structural reforms are commissioned from PERU
+  at Manchester Metropolitan University, which maintains it. It also says
+  that, with UKMOD, it completes the list of "publicly available" UK
+  tax-benefit models. It does not call the IPPR model closed, so neither do
+  we. PolicyEngine: rules, tests and data pipeline open source under AGPL
+  and MIT; changes go through public pull requests.
+- Published work using it: WP 7/21 names IPPR, RF, JRF, NEF and Legatum for
+  the IPPR model; the Fraser of Allander Institute used it (v2.7.8) for
+  Scottish child poverty modelling (March 2025). "Mosley and Cornforth
+  (with NiGEM)" is the paper on slide 3.
+
+Not on the slide, if asked:
+
+- Wealth and spending: PolicyEngine imputes WAS round 8 and LCF 2024–25
+  onto FRS records. UKMOD holds financial capital for the means tests and
+  no data on capital gains, inheritances or property sales, so it excludes
+  capital gains tax, inheritance tax and stamp duty.
+- Geography: IPPR published results for all 12 regions and nations from its
+  model (10 June 2024). UKMOD has region of residence and extensions for
+  the nations and London, off by default (p.31).
+- Validation: UKMOD publishes an annual country report validating against
+  administrative data and HBAI.
+- The Scottish Government's 2018 text describes the "IPPR/Resolution
+  Foundation/Landman Economics" model, before PERU took it on, so cells
+  drawn from it may be out of date.
+- TAXBEN is not a column because we hold too little published detail for a
+  fair one.
+
+### 18. What we do not claim, and known limits (reference)
 
 Show it if asked "how do you know it is right" or about HM Treasury. On HMT,
 say what the record says and no more.
@@ -695,7 +661,7 @@ say what the record says and no more.
 The scorecard rows are not on the slide, because they are not like-for-like
 with RF: RF's figures predate the two-child limit's abolition and use an
 earlier forecast, data year and baseline, and reconciling them needs a
-rebuilt baseline (slide 23). If asked, give the figures but do not quote
+rebuilt baseline (slide 21). If asked, give the figures but do not quote
 the gaps as agreement. These are the only model runs on the scorecard
 labelled "comparable" against RF (policyengine-scorecard 771c028, `app/public/data/
 populations.json`, built 30 October 2026; harvest
@@ -711,9 +677,12 @@ policyengine-uk 2.132.6 on the Microcosm UK 2024–25 build of 19 October
 - A three-child limit instead, fewer children in relative poverty after
   housing costs, 2029–30: RF 350,000; PolicyEngine 318,000 (−9%).
 
-The scorecard has 755 Autumn Budget 2025 rows with a result against RF,
-UKMOD, the IFS, IPPR or four others; 633 of them carry a PolicyEngine
-value. These three are the only reform runs the scorecard labels
+Two counts, measured differently. The scorecard's lanes file lists 2,649
+claims harvested for the Autumn Budget 2025 from UKMOD, IPPR, RF and the
+IFS, 628 of them with a PolicyEngine counterpart, and 758 UKMOD statistics.
+Its populations file has 755 Autumn Budget 2025 rows with a result against
+RF, UKMOD, the IFS, IPPR or four others: 633 carry a PolicyEngine value
+(628 on policyengine-uk 2.89.2, 5 on 2.132.6) and 122 are marked as a gap. These three are the only reform runs the scorecard labels
 "comparable" against RF: `populations.json` has 14 "comparable" RF rows,
 and the other 11 are benefit uprating rates in the baseline (from Catching
 up? and the Living Standards Outlook 2026), not reform runs. Most others
@@ -725,56 +694,63 @@ it.
 
 The calibration bullet: untargeted checks against HBAI are made case by
 case (microcosm#1334 on the 19 October build; microcosm#1710 on the 22
-November build, children only; figures in the notes to slide 18), and the
-OBR costings on slide 19 are untargeted too. What is missing is a standing,
+November build, children only; figures in the notes to slide 8), and the
+OBR costings on slide 16 are untargeted too. What is missing is a standing,
 published method, not checks.
 
 ## Part 6. Routes in and a possible pilot
 
-### 21. Four routes in: web app, connector, plugin, Python (reference)
+### 19. Four routes in: web app, connector, plugin, Python (reference)
 
 A reform is a parameter path and a value; the code around it can be
 written by hand or by an assistant, and it stays in a repository where it
-can be reviewed and rerun. Each run's code and outputs can be reviewed
-like any analysis script, and PolicyEngine can review a pilot's code. Be
+can be reviewed and rerun. PolicyEngine can review a pilot's code. Be
 straight on maturity. The Claude connector is a preview and not yet
 launched. The web app covers parametric reforms and standard outputs
 (deciles, not vigintiles; no entitlement switch; no structural reforms).
 Example-household calculations are done in both the web app and Python. An
 API exists; its UK endpoints are not on the slide.
 
-### 22. Three ways the Resolution Foundation could use PolicyEngine (spoken, 55 seconds)
+### 20. Three ways the Resolution Foundation could use PolicyEngine (spoken, 50 seconds)
 
 These are options, not a proposal with a price or a timetable. One sentence
-each as the cards appear. A uses only what is already public: the web app
-and dashboards as a second source. B: RF specifies one analysis;
-PolicyEngine runs it and returns the tables and code. C is the only one
-that would touch RF's own workflow: RF's analysts run it. C needs the three
-things on the card: a token, a route for RF to hold Microcosm under its own
-UK Data Service terms, and the missing steps. The strip along the bottom
-lists those steps. They are the gaps from slide 14, so do not go through
-them again. The alternative is RF's own file run through PolicyEngine's
-rules, the last row of slide 14. Say once, for slide 21: most of these uses
-need Python, written by an analyst or an assistant; the web app covers
-parametric reforms and deciles, not vigintiles or entitlement runs.
+each as the cards appear: A is on screen, then a key press each for B and
+C.
+
+- A uses only what is already public: the web app and dashboards as a
+  second source.
+- B: RF specifies one analysis; PolicyEngine runs it and returns the tables
+  and code.
+- C is the only one that would touch RF's own workflow: RF's analysts run
+  it. It needs a token, a route for RF to hold Microcosm under its own UK
+  Data Service terms, and the missing steps.
+
+The strip along the bottom lists those steps. They are the gaps from slide
+14, so do not go through them again. The alternative is RF's own file run
+through PolicyEngine's rules, the last "Not yet" tile on slide 14. Say
+once, for slide 19: most of these uses need Python, written by an analyst
+or an assistant.
 
 Option C's "What it costs" row is there to be even-handed: a change of
 model breaks the continuity of RF's published series, and past figures
-would need reconciling to the new model.
+would need reconciling.
 
-### 23. A possible pilot: one published analysis, side by side (spoken, 70 seconds)
+### 21. A possible pilot: one published analysis, side by side (spoken, 65 seconds)
 
-Say first: "The smallest useful step is to
-reproduce one RF chart in PolicyEngine and explain the difference." The
-output that matters is the reconciliation, not agreement: a table that
+"The smallest useful step is to reproduce one RF chart in PolicyEngine and
+explain the difference." The four steps are on screen; one key press brings who
+brings what, a second the two candidates.
+
+The output that matters is the reconciliation, not agreement: a table that
 splits each difference into data, rules, take-up and uprating. PolicyEngine
 runs it and writes the note. RF specifies, reviews and supplies
-intermediate results where needed. Then the two candidates, one sentence
-each. Candidate 1 is the Budget distribution chart, Spread thin Fig 8; the
-first job is agreeing the list of measures, because the two headlines
-differ in scope. Candidate 2 is smaller: Billing me softly, already
-encoded, adding the non-take-up method. End: no commitment on timing; the
-scope is RF's to choose.
+intermediate results where needed.
+
+Then the candidates, one sentence each. Candidate 1 is the Budget
+distribution chart, Spread thin Fig 8; the first job is agreeing the list
+of measures, because the two headlines differ in scope. Candidate 2 is
+smaller: Billing me softly, already encoded, adding the non-take-up method.
+End: no commitment on timing; the scope is RF's to choose.
 
 If asked: we know of no published reconciled comparison between
 PolicyEngine and the IPPR model; the scorecard sets published figures side
@@ -804,18 +780,27 @@ Detail on the candidates, for questions:
   rows (RF's figures predate the April 2026 abolition now in PolicyEngine's
   baseline, so it needs a rebuilt baseline).
 
-### 24. Questions for discussion (discussion)
+### 22. Questions for discussion (spoken, 30 seconds, then discussion)
 
-Stop presenting and leave this slide up. Read the three short cells at
-the top as our reading, for RF to correct, in about 30 seconds, one
-sentence each: Nuffield, the local-area data exists
-today, the childcare and public-service variables in part, and the
-cross-model scorecard and the AI interface are in progress; RF's uses, a few
-are done today (decile charts, the LHA freeze, OBR uprating) and most
-others are part-built and need Python; the main gaps are poverty levels
-below HBAI's, future-year reweighting, take-up fixed at build and an
-earlier-policy baseline. Then
-start with question 1, because the other answers depend on it.
+Stop presenting and leave this slide up. Read the three cells at the top as
+our reading, for RF to correct, one sentence each:
+
+- Nuffield: the local-area data exists today, the childcare and
+  public-service variables in part; the scorecard and the AI interface are
+  in progress.
+- RF's uses: a few are done today (decile charts, the LHA freeze, OBR
+  uprating); most others are part-built and need Python.
+- Main gaps: poverty levels below HBAI's, future-year weights, take-up
+  fixed at build and an earlier-policy baseline.
+
+Then start with question 1, because the other answers depend on it.
+
+### 23. Thank you (reference)
+
+Offer to send the deck as a PDF, with the notes behind slides 13 and 14
+updated once the remaining checks finish. If asked who maintains the model
+after grant 2 ends, say PolicyEngine maintains it in the open and changes
+go through public pull requests; make no commitment beyond that.
 
 ## Likely questions, with what we can say
 
@@ -844,7 +829,7 @@ If asked for the take-up rate: there is no single rate to quote. Reporters claim
 
 If asked what has changed since the pilot: the record is dated 17 December 2024 and predates the Microcosm UK builds used here. Whether its income tax finding still holds has not been re-tested with HMT; say so. Do not claim it is fixed. Whether the pilot used the earlier Enhanced FRS file: say we will follow up.
 
-External checks we can point to, none of them a calibration target: the seven OBR costings on slide 19 (52% to 134% of the OBR's figure, two gaps not yet explained); one held-out statistic, NEET 16–24, 3.0% below ONS; the HBAI checks on slide 18, which the file fails on poverty levels. There is no out-of-sample page for the UK and no reconciled comparison with another model. That is what the pilot on slide 23 is for.
+External checks we can point to, none of them a calibration target: the seven OBR costings on slide 16 (52% to 134% of the OBR's figure, two gaps not yet explained); one held-out statistic, NEET 16–24, 3.0% below ONS; the HBAI checks on slide 8, which the file fails on poverty levels. There is no out-of-sample page for the UK and no reconciled comparison with another model. That is what the pilot on slide 21 is for.
 
 If asked how the constituency figures are made: a separate file of 150,000 records fitted to 28,725 local targets (98.6% within 10%, in-sample; effective sample about 97,000), published only where 10 or more survey households lie behind a number, with 90% intervals. How the intervals are computed, whether copies count towards the 10, and any out-of-sample check of local results: say we will follow up.
 
@@ -854,11 +839,4 @@ If asked about reproducing a result: each run records the package versions, the 
 
 Be straight on movement: builds change often (15 and 22 November), and results move with them. In microcosm#1710 a three-child-limit result moved from 336,000 to 300,000 between two builds, not yet traced. A user who needs a stable series pins one version and one build.
 
-If asked on what terms we hold and share the records: they are FRS-derived under the UK Data Service licence, kept in a private repository, reached by token; we publish tables, not records. The terms on which another organisation could hold them are not settled: that is question 5 on slide 24. Say we will follow up in writing, and do not describe the licence from memory.
-
-### 25. Thank you (reference)
-
-Offer to send the deck as a PDF, with the mapping tables updated once the
-remaining checks finish. If asked who maintains the model after grant 2
-ends, say PolicyEngine maintains it in the open and changes go through
-public pull requests; make no commitment beyond that.
+If asked on what terms we hold and share the records: they are FRS-derived under the UK Data Service licence, kept in a private repository, reached by token; we publish tables, not records. The terms on which another organisation could hold them are not settled: that is question 5 on slide 22. Say we will follow up in writing, and do not describe the licence from memory.

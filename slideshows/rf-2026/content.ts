@@ -464,7 +464,7 @@ export const inBrief = [
   {
     label: "Nuffield",
     icon: IconHeartHandshake,
-    text: "Local-area data done; childcare and public services in part; scorecard and AI interface in progress",
+    text: "Local data, open tools, AI and Budget analysis by place",
   },
   {
     label: "RF’s uses",

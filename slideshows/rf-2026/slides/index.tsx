@@ -388,7 +388,7 @@ export function TitleSlide() {
 
 export function InBriefSlide() {
   return (
-    <Frame section="intro" title="Outline" scale={1.15} subtitle="Six parts; the talk follows about ten slides, then discussion">
+    <Frame section="intro" title="Outline" scale={1.15} subtitle="Six parts, then discussion">
       <ol className={styles.agenda}>
         {parts.map((part, index) => (
           <li key={part.key} className={styles.enter} style={enter(index)}>
@@ -621,7 +621,7 @@ export function RulesSlide() {
 
 export function CoverageSlide() {
   return (
-    <Frame section="model" title="What the UK model covers" scale={1.08} subtitle="Complete, partial and outside the model">
+    <Frame section="model" title="What the UK model covers" scale={1.08} subtitle="Complete, partial and in progress">
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={{ gridTemplateColumns: "1fr 1.25fr 1.15fr 0.75fr" }}>
         {coverage.map((group, index) => (
           <Reveal key={group.title} step={index + 1} className={`${styles.card} ${styles.cardCompact}`}>
