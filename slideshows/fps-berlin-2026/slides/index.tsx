@@ -424,7 +424,7 @@ export function ScenarioSlide() {
     <Frame
       section="method"
       title="The shock has three channels: job loss, pay, capital income"
-      subtitle="Step 3: a scenario, not a forecast. Ten years of adoption applied in one year (Briggs and Kodnani 2023, via Doorley et al. 2026)"
+      subtitle="Step 3: a scenario, not a forecast. The job loss Goldman Sachs expects over about ten years of AI adoption, applied all at once in one year (Briggs and Kodnani 2023, as used by Doorley et al. 2026)"
       scale={0.94}
     >
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={columns(3)}>
