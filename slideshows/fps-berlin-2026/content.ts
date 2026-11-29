@@ -73,7 +73,7 @@ export const parts: { key: PartKey; short: string; title: string; icon: Icon; ag
   { key: "method", short: "Method", title: "Data and method", icon: IconDatabase, agenda: "The data, the exposure score, the shock" },
   { key: "central", short: "Central case", title: "The central case", icon: IconReceiptTax, agenda: "Cost, poverty and inequality; who absorbs the loss" },
   { key: "comparisons", short: "Who and how", title: "Who loses the job, and how", icon: IconArrowsSplit, agenda: "Five displacement rules; job loss vs wage cuts" },
-  { key: "sensitivity", short: "What moves it", title: "What moves the cost, and policy", icon: IconScale, agenda: "What turns the cost to zero, other exposure scores, three policy responses" },
+  { key: "sensitivity", short: "What moves it", title: "What moves the cost, and policy", icon: IconScale, agenda: "Pay rises against job loss, where the lost wages go, three policy responses" },
 ];
 
 export const sources = {
@@ -222,7 +222,7 @@ export const decompositionPoints: Point[] = [
 
 // Section 4.5, Figure 4.5 (seed 0) and the paragraph on it.
 export const gridPoints: Point[] = [
-  { icon: IconUserMinus, lead: "At 7% job loss, income falls unless pay rises by 5%", text: "−0.3% with a 4% pay rise, +0.1% with 5%" },
+  { icon: IconUserMinus, lead: "At 7% job loss: −0.3% with a 4% pay rise", text: "and +0.1% with a 5% pay rise" },
   { icon: IconTrendingDown, lead: "With no pay rise, income falls once job loss reaches 4%" },
 ];
 

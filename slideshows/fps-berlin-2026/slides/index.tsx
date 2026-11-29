@@ -926,7 +926,7 @@ export function GridSlide() {
   return (
     <Frame
       section="sensitivity"
-      title="Average income falls unless pay rises keep pace with job loss"
+      title="At 7% job loss, average income falls unless pay rises by 5%"
       subtitle="Change in average household disposable income (%), by job-loss rate and pay rise (one run)"
       scale={1.0}
       fill
