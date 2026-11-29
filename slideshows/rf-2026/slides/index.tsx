@@ -28,10 +28,7 @@ import {
   optionsFootItems,
   rfMethodFootItems,
   routesFootItems,
-  budgetBehaviour,
-  budgetYears,
   budgetLabel,
-  budgetNotes,
   budgetPackage,
   budgetRows,
   budgetRunLabel,
@@ -41,12 +38,7 @@ import {
   closingLinks,
   compareHeads,
   coverage,
-  dataCompare,
   energy,
-  grant1Foot,
-  grant2Foot,
-  grantRows,
-  grants,
   inBrief,
   knownLimits,
   microcosmFlow,
@@ -59,7 +51,6 @@ import {
   pilotBrings,
   pilotCandidates,
   pilotFlow,
-  pilotScope,
   questions,
   rfMethod,
   rfReports,
@@ -71,19 +62,14 @@ import {
   rulesFacts,
   rulesRegistry,
   sources,
-  stepsAlsoLabel,
   stepsCaution,
-  stepsTable,
   tags,
   usesFoot,
-  usesTable,
   whoWeAre,
   type CompareRow,
-  type Logo,
   type TileItem,
   type StatusGroup,
   type WhoUser,
-  type MapRow,
   type PartKey,
   type Tag,
 } from "../content";
@@ -337,16 +323,6 @@ function Table({
   );
 }
 
-function Tags({ list }: { list: Tag[] }) {
-  return (
-    <div className={styles.tagRow}>
-      {list.map((item) => (
-        <StatusTag key={item.label} tag={item} />
-      ))}
-    </div>
-  );
-}
-
 // ---------- 1. Cover ----------
 
 const coverSpeakers = [
@@ -409,56 +385,6 @@ export function InBriefSlide() {
 
 // ---------- 3. Who we are ----------
 
-function LogoCell({ org }: { org: Logo }) {
-  const mark = org.logo ? (
-    <BasePathImage
-      src={org.logo}
-      alt={`${org.name} logo`}
-      width={org.width ?? 1}
-      height={org.pixelHeight ?? 1}
-      className={org.darken ? styles.logoDarken : undefined}
-      style={{ height: `calc(var(--u) * ${org.height})`, width: "auto" }}
-    />
-  ) : (
-    <span className={styles.wordmark}>{org.name}</span>
-  );
-  const box = org.source ? (
-    <a
-      href={org.source.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={org.name}
-      onClick={(event) => event.stopPropagation()}
-      className={`${styles.logoMark} pointer-events-auto`}
-    >
-      {mark}
-    </a>
-  ) : (
-    <span className={styles.logoMark} title={org.name}>
-      {mark}
-    </span>
-  );
-  return (
-    <div className={styles.logoCell}>
-      {box}
-      {org.caption && <p className={styles.logoCaption}>{org.caption}</p>}
-    </div>
-  );
-}
-
-function LogoSection({ title, logos, cells }: { title: string; logos: Logo[]; cells: number }) {
-  return (
-    <section className={styles.logoSection}>
-      <h2 className={styles.rowLabel}>{title}</h2>
-      <div className={styles.logoGrid} style={columns(cells)}>
-        {logos.map((org) => (
-          <LogoCell key={org.name} org={org} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function WhoCards({ users, count }: { users: WhoUser[]; count: number }) {
   return (
     <div className={styles.whoCards} style={columns(count)}>
@@ -486,7 +412,7 @@ export function WhoSlide() {
     <Frame
       section="intro"
       title="Who we are"
-      scale={1.05}
+      scale={1.0}
       subtitle="A non-partisan non-profit building open-source tax-benefit models"
     >
       <Reveal step={1} className={styles.facts}>
@@ -527,7 +453,7 @@ export function WhoSlide() {
           <WhoCards users={research} count={5} />
         </section>
         <section className={styles.whoOthers}>
-          <p className={styles.rowLabel}>Also among policyengine.org’s users</p>
+          <p className={styles.rowLabel}>Also listed on policyengine.org</p>
           <div className={styles.whoChips}>
             {others.map((name) => (
               <span key={name} className={styles.whoChip}>
@@ -741,7 +667,7 @@ export function NuffieldSlide() {
       section="nuffield"
       title="What the Nuffield Foundation funds"
       scale={1.1}
-      subtitle="Two grants: local data and open tools, then Budget analysis by place"
+      subtitle="Two grants; each tile shows what exists today"
     >
       <div className={styles.grantCols}>
         {grantTiles.map((grant, index) => (
@@ -900,47 +826,6 @@ export function MethodSlide() {
 
 // ---------- 13 and 14. The mapping tables ----------
 
-function MapTable({
-  rows,
-  whereHead,
-  firstHead,
-  alsoLabel,
-  template = "2.3fr 1.55fr 2.75fr 1.25fr",
-}: {
-  rows: MapRow[];
-  whereHead: string;
-  firstHead: string;
-  /** Heads the rows marked "also", a second group under the main rows. */
-  alsoLabel?: string;
-  template?: string;
-}) {
-  const firstAlso = rows.findIndex((row) => row.also);
-  const tableRows = rows.map((row) => ({
-    key: row.label,
-    step: row.step,
-    cells: [
-      <RowLabel key="l" icon={row.icon}>{row.label}</RowLabel>,
-      <span key="w" className={styles.targetSource}>{row.where}</span>,
-      row.today,
-      <Tags key="t" list={row.tags} />,
-    ] as ReactNode[],
-    span: false,
-    className: undefined as string | undefined,
-  }));
-  if (alsoLabel && firstAlso >= 0) {
-    tableRows.splice(firstAlso, 0, {
-      key: "also",
-      step: rows[firstAlso].step,
-      cells: [<span key="g" className={styles.rowLabel}>{alsoLabel}</span>],
-      span: true,
-      className: styles.mapGroup,
-    });
-  }
-  return (
-    <Table dense template={template} heads={[firstHead, whereHead, "PolicyEngine today", "Status"]} rows={tableRows} />
-  );
-}
-
 /** Three columns by status, each a list of icon tiles. */
 function StatusColumns({ groups }: { groups: readonly StatusGroup[] }) {
   return (
@@ -966,8 +851,6 @@ export function UsesSlide() {
       <StatusColumns groups={usesGroups} />
       <Foot step={3}>
         {usesFoot[0]}
-        <br />
-        <span className={styles.footMuted}>{usesFoot[1]}</span>
       </Foot>
     </Frame>
   );
@@ -979,7 +862,7 @@ export function StepsSlide() {
       section="uses"
       title="Projecting incomes: each step in PolicyEngine today"
       scale={1.08}
-      subtitle="Base data, weights, uprating, rules and take-up"
+      subtitle="RF’s steps as we read LSO 2026, Annex 1"
     >
       <StatusColumns groups={stepsGroups} />
       <Foot step={2} tone="caution">
@@ -1072,7 +955,7 @@ export function DataCompareSlide() {
       section="compare"
       title="PolicyEngine, the IPPR model and UKMOD"
       scale={0.95}
-      subtitle="Seven points of difference. IPPR column: as RF uses it, from published notes"
+      subtitle="Six points of comparison, from published sources"
     >
       <CompareTable rows={compareRows} />
     </Frame>
@@ -1174,13 +1057,6 @@ export function CalibrationSlide() {
 const money = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toLocaleString("en-GB")}`;
 const ratio = (pe: number, obr: number) => `${Math.round((100 * pe) / obr)}%`;
 
-// Labels for the two build groups: the 2026-27 measures, then those scored
-// in a later year (each row gives its year), with the package total.
-const budgetGroups = [
-  { before: 0, label: "Measures with a figure in 2026–27" },
-  { before: 3, label: "Later years (the year is in each row); then the package" },
-];
-
 export function BudgetObrSlide() {
   const all = [...budgetRows, budgetPackage];
   const max = Math.max(...all.flatMap((row) => [Math.abs(row.pe), Math.abs(row.obr)]));
@@ -1201,7 +1077,7 @@ export function BudgetObrSlide() {
         {all.map((row) => (
           <div key={row.measure} className={`${styles.obrRow} ${row === budgetPackage ? styles.obrTotal : ""}`}>
             <RowLabel icon={row.icon}>
-              {row.measure.replace(/[*†‡]+$/, "")}
+              {row.measure}
               <span className={styles.obrYear}>{row.year}</span>
             </RowLabel>
             <div className={styles.obrBars}>
@@ -1220,7 +1096,7 @@ export function BudgetObrSlide() {
       </div>
       <Foot step={1}>
         <span className={styles.footMuted}>
-          Income tax measures shown for 2029–30. Main reason for each gap in the notes. {budgetBehaviour} {budgetLabel}
+          * Government estimate; the OBR could not certify it. † Income tax only. ‡ Before income tax. PolicyEngine’s run is static; reasons for each gap in the notes. {budgetLabel}
         </span>
       </Foot>
     </Frame>
@@ -1350,7 +1226,6 @@ export function PilotSlide() {
           <Mini key={item.title} icon={item.icon} title={item.title} text={item.text} />
         ))}
       </Reveal>
-      <Foot step={3}>{pilotScope}</Foot>
     </Frame>
   );
 }
@@ -1362,7 +1237,7 @@ export function QuestionsSlide() {
     <Frame section="next" title="Questions for discussion" scale={0.92} subtitle="Our reading so far, and where we need RF’s view">
       <div className={`${styles.answers} ${styles.answersTop}`}>
         <p className={styles.rowLabel}>Our reading so far, for you to correct</p>
-        <div className={styles.briefRow}>
+        <div className={styles.briefRow} style={columns(inBrief.length)}>
           {inBrief.map((answer) => (
             <Mini key={answer.label} icon={answer.icon} title={answer.label} text={answer.text} />
           ))}

@@ -462,11 +462,6 @@ export type PartKey = (typeof parts)[number]["key"];
 // asks whether it is right.
 export const inBrief = [
   {
-    label: "Nuffield",
-    icon: IconHeartHandshake,
-    text: "Local data, open tools, AI and Budget analysis by place",
-  },
-  {
     label: "RF’s uses",
     icon: IconFileSearch,
     text: "Decile charts, the LHA freeze and OBR uprating done; most others part-built, in Python",
@@ -531,7 +526,7 @@ export const whoWeAre = {
       icon: IconBuildingEstate,
       name: "10 Downing Street",
       source: sources.no10,
-      caption: "Its data science team built 10ds-microsim on it (experimental)",
+      caption: "Its data science team and our co-founder built 10ds-microsim on it (experimental)",
     },
     { icon: IconBuildingBank, name: "HM Treasury", source: sources.hmt, caption: "Piloted it; not deployed (record of Dec 2024)" },
     {
@@ -562,6 +557,7 @@ export const whoWeAre = {
     "UK in a Changing Europe",
     "UBI Center",
     "UBILabs",
+    "Digital Public Goods Alliance",
     "Citizens’ Economic Council",
     "Green Party",
     "Liberal Party",
@@ -849,7 +845,7 @@ export const grantTiles: { grant: string; name: string; meta: string; tiles: Til
     meta: "£251,296 · Sep 2024 to Sep 2025",
     tiles: [
       { icon: IconMap2, title: "Local-area data", text: "650 constituencies, 361 local authorities" },
-      { icon: IconSchool, title: "Childcare and public services", text: "Counted in household incomes" },
+      { icon: IconSchool, title: "Childcare and public services", text: "Childcare; NHS and education" },
       { icon: IconGitCompare, title: "Model comparison", text: "Public scorecard of Budget results" },
       { icon: IconMessageChatbot, title: "AI tools", text: "Claude Code plugin; connector in preview" },
     ],
@@ -1192,18 +1188,18 @@ export const usesGroups: StatusGroup[] = [
   {
     tag: tags.done,
     items: [
-      { icon: IconChartHistogram, title: "Budget measures by income", text: "Deciles; vigintiles in Python" },
+      { icon: IconChartHistogram, title: "Budget measures by decile", text: "Vigintiles in Python only" },
       { icon: IconHome, title: "LHA freeze", text: "A parameter" },
     ],
   },
   {
     tag: tags.partly,
     items: [
-      { icon: IconScale, title: "Ranking income", text: "HBAI deciles; other groups in Python" },
+      { icon: IconScale, title: "Ranking income", text: "Default unequivalised; HBAI built in" },
       { icon: IconTrendingUp, title: "Projections", text: "OBR uprating; no future reweighting" },
       { icon: IconUsers, title: "Child poverty", text: "Larger families under-weighted" },
-      { icon: IconHeartHandshake, title: "Non-take-up", text: "Full entitlement in Python" },
-      { icon: IconPigMoney, title: "Pensions costings", text: "Smoothed link written by hand" },
+      { icon: IconHeartHandshake, title: "Non-take-up", text: "Five benefits, in Python" },
+      { icon: IconPigMoney, title: "Pensions costings", text: "Smoothed link not yet written" },
     ],
   },
   {
@@ -1358,7 +1354,6 @@ export const stepsCaution =
 // 2.102.3, analyses/rf-billing-me-softly README.md and rf_comparison.md).
 export const energy = {
   proposal: [
-    { icon: IconBolt, title: "A targeted energy discount", text: "Resolution Foundation proposal" },
     {
       icon: IconScale,
       title: "£24,000 test, or a means-tested benefit",
@@ -1584,7 +1579,7 @@ export const rulesCompare: CompareRow[] = [
 const pick = (rows: CompareRow[], labels: string[]) => labels.map((label) => rows.find((row) => row.label === label)!);
 export const compareRows: CompareRow[] = [
   ...pick(dataCompare, ["Base survey", "Top incomes", "Benefit take-up", "Weights and effective sample"]),
-  ...pick(rulesCompare, ["Licence and maintainer", "Behaviour", "Published work using it"]),
+  ...pick(rulesCompare, ["Licence and maintainer", "Behaviour"]),
 ].map((row) => ({ ...row, step: 1 }));
 
 
@@ -1713,7 +1708,7 @@ export const budgetRows = [
 ];
 
 export const budgetPackage = {
-  measure: "All seven, run together",
+  measure: "Package (first three in 2026–27)",
   icon: IconCalculator,
   year: "2026–27",
   pe: -3110,

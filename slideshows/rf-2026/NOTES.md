@@ -782,12 +782,9 @@ Detail on the candidates, for questions:
 
 ### 22. Questions for discussion (spoken, 30 seconds, then discussion)
 
-Stop presenting and leave this slide up. Read the three cells at the top as
+Stop presenting and leave this slide up. Read the two cells at the top as
 our reading, for RF to correct, one sentence each:
 
-- Nuffield: the local-area data exists today, the childcare and
-  public-service variables in part; the scorecard and the AI interface are
-  in progress.
 - RF's uses: a few are done today (decile charts, the LHA freeze, OBR
   uprating); most others are part-built and need Python.
 - Main gaps: poverty levels below HBAI's, future-year weights, take-up
