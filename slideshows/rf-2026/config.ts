@@ -35,7 +35,7 @@ export const rf2026Config: SlideshowConfig = {
   id: "rf-2026",
   title: "PolicyEngine UK and the Resolution Foundation's modelling",
   description:
-    "PolicyEngine UK and its Microcosm data, how RF's projections map onto it, a comparison with the IPPR model and UKMOD, and next steps.",
+    "PolicyEngine UK and its Microcosm data, and ways for the Resolution Foundation and PolicyEngine to work together.",
   date: "2026-11-30",
   location: "Resolution Foundation",
   footerText: "Resolution Foundation · 30 November 2026",

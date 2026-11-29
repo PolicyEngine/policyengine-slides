@@ -357,7 +357,7 @@ export function TitleSlide() {
 
 export function InBriefSlide() {
   return (
-    <Frame section="intro" title="Outline" scale={1.15} subtitle="Four parts, then discussion; backup slides at the end">
+    <Frame section="intro" title="Outline" scale={1.15} subtitle="Four parts, ending in discussion; backup slides after">
       <ol className={styles.agenda}>
         {parts.map((part, index) => (
           <li key={part.key} className={styles.enter} style={enter(index)}>
@@ -1127,7 +1127,7 @@ export function OptionsSlide() {
 
 export function OffersSlide() {
   return (
-    <Frame section="uses" title="What PolicyEngine offers" scale={1.4} subtitle="Whichever way RF chooses">
+    <Frame section="uses" title="What PolicyEngine can bring" scale={1.4} subtitle="Whichever way RF chooses">
       <div className={styles.offerGrid}>
         <Tiles items={offers} count={4} />
       </div>
@@ -1141,7 +1141,7 @@ export function AdaptSlide() {
       section="uses"
       title="Adapting PolicyEngine to RF’s projections"
       scale={1.1}
-      subtitle="What is ready, what we would build together, and what stays with RF"
+      subtitle="What is ready, what we would build together, and what could stay with RF"
     >
       <StatusColumns groups={adaptGroups} />
     </Frame>

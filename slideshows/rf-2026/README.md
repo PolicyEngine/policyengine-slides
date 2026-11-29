@@ -33,9 +33,9 @@ notes, with the full wording and source behind every tile, are in
 3 · Working together
 
 12. Three ways to work together (public tools; analyses together; in-house)
-13. What PolicyEngine offers (eight tiles)
+13. What PolicyEngine can bring (eight tiles)
 14. Adapting PolicyEngine to RF's projections (ready now; build together;
-    stays with RF)
+    could stay with RF)
 15. An RF proposal already modelled: the targeted energy bill discount
 16. A first project: one RF chart, side by side
 
@@ -136,7 +136,7 @@ slides are shown only if asked. NOTES.md has the timings and checkpoints.
   labour-supply response by default; two responses are on (capital gains
   realisations, employer NI passed through to pay).
 - Slide 14 groups by who would do the work: ready now, build together,
-  stays with RF. The notes keep the step-by-step wording, grouped by what
+  could stay with RF. The notes keep the step-by-step wording, grouped by what
   the code does today (done, partly, not yet), with whose code does each
   step in RF's method. Savings income (a different method), behaviour,
   managed migration and sanctions are in NOTES.md.

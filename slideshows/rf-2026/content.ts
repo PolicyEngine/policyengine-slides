@@ -429,7 +429,7 @@ export const parts = [
     icon: IconHeartHandshake,
     title: "Working together",
     short: "Working together",
-    text: "Three ways to work together, what we offer, a first project",
+    text: "Three ways to work together, what we can bring, a first project",
   },
   {
     key: "next",
@@ -1814,13 +1814,13 @@ export const routesFoot =
 // commitments. Training follows grant 1's listed areas (Nuffield page).
 export const offers: TileItem[] = [
   { icon: IconLockOpen, title: "Open model and code", text: "Rules, data pipeline and tests, all public" },
-  { icon: IconDatabase, title: "Microcosm UK data", text: "National and local-area files, by token" },
+  { icon: IconDatabase, title: "Microcosm UK data", text: "Access by token, on terms to agree" },
   { icon: IconBrandPython, title: "Python and AI tools", text: "policyengine.py; a Claude Code plugin" },
-  { icon: IconPuzzle, title: "Features RF needs", text: "Built in the open, for everyone to use" },
-  { icon: IconSchool, title: "Training", text: "Sessions for analysts new to the model" },
+  { icon: IconPuzzle, title: "New features", text: "Scoped with RF, built in the open" },
+  { icon: IconSchool, title: "Getting started", text: "Walk-throughs for RF’s analysts" },
   { icon: IconGitCompare, title: "Joint checks", text: "One RF result reproduced and reconciled" },
   { icon: IconChartBar, title: "Dashboards", text: "Budgets by constituency, age and income" },
-  { icon: IconMessageChatbot, title: "Direct support", text: "A named contact in the team" },
+  { icon: IconMessageChatbot, title: "Direct support", text: "Questions answered by the team" },
 ];
 
 // Adapting PolicyEngine to RF's projections: the steps of slide 12's earlier
@@ -1845,10 +1845,10 @@ export const adaptGroups: StatusGroup[] = [
     ],
   },
   {
-    tag: tag("Stays with RF", "muted"),
+    tag: tag("Could stay with RF", "muted"),
     items: [
       { icon: IconChartLine, title: "Anchoring to outturn", text: "Or added as an option" },
-      { icon: IconFileDescription, title: "RF’s own assumptions", text: "Set as parameters in a run" },
+      { icon: IconFileDescription, title: "RF’s own assumptions", text: "RF chooses them; some need building" },
     ],
   },
 ];
@@ -1875,7 +1875,7 @@ export const options = [
     title: "C. Run it in-house",
     rows: [
       { label: "What it is", text: "RF’s analysts run PolicyEngine, in Python or with an AI assistant" },
-      { label: "What it needs", text: "Data access, onboarding, and the steps on the next slides" },
+      { label: "What it needs", text: "Data access, onboarding, and the steps on slide 14" },
     ],
   },
 ];

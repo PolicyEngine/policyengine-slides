@@ -290,7 +290,7 @@ If asked which routes exist today: the web app covers parametric reforms
 and deciles; most other uses need Python, written by an analyst or an
 assistant (backup slide 21).
 
-### 13. What PolicyEngine offers (spoken, 1 minute 30)
+### 13. What PolicyEngine can bring (spoken, 1 minute 30)
 
 "Whichever way RF chooses, this is what we bring." Do not read all eight
 tiles. Pick four:
@@ -299,22 +299,24 @@ tiles. Pick four:
   go through public pull requests.
 - Microcosm UK data, by token. The records are FRS-derived and not public.
   How RF could hold them is to be agreed: question 5 on slide 17.
-- Features RF needs, built in the open. The next slide lists them.
+- New features, scoped with RF and built in the open. The next slide lists
+  the candidates.
 - Joint checks. One RF result reproduced and reconciled: slide 16.
 
 The others, a word each: Python and AI tools (policyengine.py; a Claude
-Code plugin), training for analysts new to the model, the dashboards (slide
-11) and a named contact in the team.
+Code plugin), walk-throughs for analysts new to the model, the dashboards
+(slide 11) and direct support from the team.
 
-Each tile is something that exists today or is open work in our
-repositories. Give no price, date or commitment. Do not name the contact
-here; agree that afterwards.
+Four tiles exist today (code, tools, dashboards, the data). The rest is
+what we would do with RF, in a form to agree. Give no price, date or
+commitment.
 
 ### 14. Adapting PolicyEngine to RF's projections (spoken, 2 minutes 15)
 
 "For RF's projections: what is ready, what we would build together, and
-what stays with RF. This is our reading of your method, from Annex 1 of the
-Living Standards Outlook 2026. Please correct us."
+what could stay with RF. This is our reading of your method, mainly from
+Annex 1 of the Living Standards Outlook 2026, with Spread thin for the
+Budget charts. Please correct us."
 
 Ready now, one breath: OBR uprating to 2031–32, VAT and fuel duty, the four
 HBAI poverty measures and deciles, and the benefit rules, including the LHA
@@ -336,7 +338,7 @@ Build together, the four that matter. Take them in this order:
 Say what "build together" means and no more: open work in our repositories,
 shaped by what RF needs. No dates.
 
-Stays with RF: anchoring modelled growth to outturn, which could also be
+Could stay with RF: anchoring modelled growth to outturn, which could also be
 added as an option, and RF's own assumptions, which are set as parameters
 in a run. Which steps would stay in RF's code is question 3 on slide 17.
 
@@ -481,6 +483,10 @@ policyengine-app-v2 d27867f, 25 November 2026):
   2026).
 - Breakdowns by family type, tenure or number of children are custom
   analysis in Python (slide 10).
+
+Smaller steps are part-built and not on the slide: the minimum-wage floor,
+rents after 2025–26 and PIP caseloads beyond 2025. They would join the
+build-together list.
 
 ### 15. An RF proposal already modelled: the targeted energy bill discount (reference)
 
