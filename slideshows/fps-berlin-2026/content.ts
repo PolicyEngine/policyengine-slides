@@ -241,7 +241,7 @@ export const absorptionVariants: Point[] = [
 ];
 
 export const absorptionChips: Chip[] = [
-  { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 25" },
+  { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 24" },
 ];
 
 // Table 4 (tab:incidence), 50 paired draws, means ± s.d.

@@ -1,7 +1,6 @@
 import type { SlideshowConfig } from "@/lib/types";
 import {
   AbsorptionSlide,
-  BreakEvenSlide,
   CentralSlide,
   ClosingSlide,
   ClosureSlide,
@@ -32,7 +31,7 @@ import {
 
 // A 25-minute paper presentation followed by 20 minutes of discussion. The
 // ministry runs the deck from its own machine, so it goes to them as a PDF
-// export: no slide has build steps; slide 27 embeds a live dashboard (a screenshot in the PDF).
+// export: no slide has build steps; slide 26 embeds a live dashboard (a screenshot in the PDF).
 export const fpsBerlin2026Config: SlideshowConfig = {
   id: "berlin-2026",
   title: "Who bears the AI shock?",
@@ -71,7 +70,6 @@ export const fpsBerlin2026Config: SlideshowConfig = {
     MarginSlide,
     // 5. What moves the cost, and policy
     SectionSensitivitySlide,
-    BreakEvenSlide,
     GridSlide,
     IndexBackupSlide,
     ClosureSlide,
