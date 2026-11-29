@@ -1,23 +1,24 @@
 # Presenter notes: PolicyEngine UK and the Resolution Foundation's modelling
 
-20 slides, about 10 minutes of talk, then discussion. The deck only steps
-forward, so every slide is shown. Eleven are spoken: 1, 2, 3, 4, 8, 12, 14,
-15, 17, 18 and 19. The other nine (5, 6, 7, 9, 10, 11, 13, 16 and 20) are
-reference: click through them without stopping.
+21 slides: 18 in the talk, then three backup slides after "Thank you".
+About 10 minutes of talk, then discussion on slide 17. Ten slides are
+spoken: 1, 2, 3, 4, 8, 12, 13, 14, 16 and 17. Seven are passed without
+stopping: 5, 6, 7, 9, 10, 11 and 15. Slide 18 closes; 19, 20 and 21 are
+shown only if asked.
 
-Spoken time is 9:40; passing the reference slides adds about 35 seconds, so
-discussion opens by 10:15. Checkpoints, on arriving: slide 4 at 1:10, slide
-8 at 2:05, slide 12 at 3:20, slide 14 at 6:10, slide 17 at 7:50, slide 19
-at 9:45. The live look at slide 9 is optional and not in these times: up to
-a minute keeps the talk inside 12 minutes; add what you take to every later
-checkpoint.
+Working together (slides 12 to 16) is the heart of the talk and takes 6:30
+of it. Spoken time is 9:30; passing the reference slides adds about 30
+seconds, so discussion opens by 10:00. Checkpoints, on arriving: slide 4 at
+1:05, slide 8 at 1:55, slide 12 at 3:05, slide 13 at 4:35, slide 14 at
+6:05, slide 16 at 8:25, slide 17 at 9:40. The live look at slide 9 is
+optional and not in these times: up to a minute keeps the talk inside 12
+minutes; add what you take to every later checkpoint.
 
 Use the arrow key, not the mouse: a click anywhere on a slide moves on one
 step. Slides 9 and 11 hold live pages, where a click inside the frame goes
 to the page instead, and so do the arrow keys until you click outside the
-frame. Two slides build: 17 (two presses, for B and C) and 18 (two
-presses). If discussion starts on slide 12, let it run and pass 14, 15 and
-17 without speaking; keep 18 and 19.
+frame. One slide builds: 16 (two presses). If time is short, cut slides 3,
+4 and 8 to a sentence each and keep 12 to 16 whole.
 
 Years: the weights are fitted to calendar 2025 (fiscal-year sources are
 converted to 2025, 3/12 of 2024–25 plus 9/12 of 2025–26; DWP caseloads
@@ -39,8 +40,8 @@ deck: 1,536 targets (two more), 78,450 records, an effective sample of
 about 7,500, and 57 source stages (a new-claimant UC draw; the build manifest names microcosm 41053d9, on main, clean); 98.8% within
 10% is unchanged. Results run on other builds carry a run label: the
 Autumn Budget 2026 dashboard (slide 11) and the Billing me softly
-dashboard (slide 13) on the slide; the OBR costings, the scorecard rows
-and the £46k example in the notes to slide 15.
+dashboard (slide 15) on the slide; the OBR costings, the scorecard rows
+and the £46k example in the notes to slide 20.
 
 Behaviour, in one wording everywhere: no labour-supply response by
 default; two responses are on (capital gains realisations, employer NI
@@ -56,18 +57,17 @@ forecast it used.
 
 ### 1. Title (spoken, 15 seconds)
 
-Thank the Resolution Foundation for the time. The deck has 20 slides; the
-talk follows about half, and the rest is reference. What we say about RF's
-method comes from published sources; please correct us.
+Thank the Resolution Foundation for the time. The deck has 21 slides: the
+talk follows about half, and the last three are backup. What we say about
+RF's method comes from published sources; please correct us.
 
 ### 2. Outline (spoken, 20 seconds)
 
-One sentence on the five parts: the model and its data first, then how it
-meets RF's uses. One sentence on the word on screen: Microcosm is
-PolicyEngine's household file, built from the FRS. Our summary comes at the
-end, on slide 19.
+One sentence on the four parts: the model and its data, then how we could
+work together, then questions. One sentence on the word on screen:
+Microcosm is PolicyEngine's household file, built from the FRS.
 
-### 3. Who we are (spoken, 35 seconds)
+### 3. Who we are (spoken, 30 seconds)
 
 "We are a non-profit, funded in the UK by the Nuffield Foundation. The
 models are open source. They have been used in government and Parliament,
@@ -81,7 +81,7 @@ If asked:
   supplementary, experimental analysis.
 - HM Treasury: its transparency record (17 December 2024) describes a pilot
   alongside its own model and says HMT does not currently use PolicyEngine.
-  The record gives no start date, so do not quote one. Slide 15 gives the
+  The record gives no start date, so do not quote one. Slide 20 gives the
   record's findings.
 - House of Lords: the debate cited House of Commons Library research that
   used PolicyEngine.
@@ -101,7 +101,7 @@ If asked:
 
 ## Part 2. The model and the data
 
-### 4. PolicyEngine UK computes household incomes after taxes and benefits (spoken, 45 seconds)
+### 4. PolicyEngine UK computes household incomes after taxes and benefits (spoken, 40 seconds)
 
 "The architecture is the familiar one: rules applied to a household file,
 under current law and under a reform, and the difference." What differs is
@@ -129,7 +129,7 @@ change is a pull request to a public repository, reviewed before it merges.
 - Local Housing Allowance is in the code, by BRMA, though not yet a
   registry entry.
 - The registry lists alcohol, tobacco and gambling duties as partial; the
-  code models them on imputed spending. Slide 12 follows the registry.
+  code models them on imputed spending. Slide 14 follows the registry.
 - Firms and corporation tax are tagged "In progress": not in the model
   today.
 - Wealth tax, land value tax and carbon tax exist only as hypothetical
@@ -137,9 +137,8 @@ change is a pull request to a public repository, reviewed before it merges.
 
 ### 7. Microcosm UK 2024–25: how the household file is built (reference)
 
-The reason for the main gaps on slide 12, whose "Known gap" line makes the
-point when spoken: one calibrated year and take-up drawn at build. Three
-choices:
+The reason for two "Build together" tiles on slide 14: one calibrated year
+and take-up drawn at build. Three choices:
 
 1. Top incomes come from the SPI 2022–23 public-use file at record level:
    10,000 copies of FRS households whose adults take SPI incomes, plus more
@@ -163,10 +162,10 @@ The costs: an effective sample size of about 7,500 from 78,450 records; the
 SPI copies' industry is imputed; the targets are for 2025. The build has
 57 source stages, each survey file pinned by SHA-256. The records are not
 public: access is by token, and how RF could hold them is to be agreed
-(question 5 on slide 19). Slide 14 sets this beside the IPPR model and
+(question 5 on slide 17). Slide 19 sets this beside the IPPR model and
 UKMOD.
 
-### 8. Calibration: weights fitted to official statistics (spoken, 1 minute)
+### 8. Calibration: weights fitted to official statistics (spoken, 55 seconds)
 
 Say first what this is not. It is how well the weights reproduce the totals
 they were fitted to. So 98.8% is not accuracy on anything else.
@@ -209,7 +208,7 @@ the weights. Also:
   is referenced to FYE 2025 that year, so the two coincide.
 
 Do not argue that RF's anchoring to outturn makes the level gap harmless:
-the two-child limit check in the notes to slide 12 shows policy effects are
+the two-child limit check in the notes to slide 14 shows policy effects are
 affected too.
 
 ### 9. The calibration dashboard, live (reference; optional 30 to 60 seconds)
@@ -248,9 +247,9 @@ through the poverty output's `filter_variable`.
 
 ### 11. The Autumn Budget 2026 dashboard, by constituency (reference, live page)
 
-Passed on the way to slide 12: press the arrow key and do not
-wait for the page to load. Do not click inside the page. Stop only if asked
-what local output looks like.
+Passed on the way to slide 12: press the arrow key and do not wait for the
+page to load. Do not click inside the page. Stop only if asked what local
+output looks like.
 
 The dashboard models the Budget's household measures, including the energy
 payment, zero VAT on electricity, fuel duty, the Pension Tax Allowance,
@@ -265,43 +264,86 @@ a summary card of the page's tabs and its run label.
 The Nuffield Foundation's second grant funds this constituency-level
 analysis.
 
-## Part 3. The Resolution Foundation's research
+## Part 3. Working together
 
-### 12. Projecting incomes: each step in PolicyEngine today (spoken, 2 minutes 45)
+### 12. Three ways to work together (spoken, 1 minute 30)
 
-"Each tile is a step of an RF projection, as we read Annex 1 of the Living
-Standards Outlook 2026, placed by what PolicyEngine does today. Three are
-our additions: VAT and fuel duty, Council Tax Support, and RF's own file.
-Please correct us." Then the key. "Done": a standard output or the code does it
-today. "Partly": the pieces exist, but something RF's method needs is
-missing or works only in Python. "Not yet": it would need building, or is
-untested. Then three gaps, in this order.
+The heart of the talk starts here. "Three ways to work together. They can
+be combined, and none comes with a price or a timetable today." One
+sentence a card:
 
-First, poverty levels ("Latest FRS and HBAI"). Poverty on the fitted file
-runs below HBAI's. The figures were on slide 8; do not repeat them.
+- A, use our public tools: the web app, the Budget dashboards and published
+  analyses, as a second source. It needs nothing: no data access, no code.
+- B, analyses together: RF specifies an analysis; PolicyEngine runs it and
+  returns the tables and the code. It needs a specification and time to
+  review.
+- C, run it in-house: RF's analysts run PolicyEngine, in Python or with an
+  AI assistant. It needs data access, onboarding, and the steps on the next
+  two slides.
 
-Second, future years ("Future-year weights"). PolicyEngine fits its weights
-to one year, 2025. It uprates incomes with OBR growth rates. It does not
-reweight to projected populations, employment or caseloads, which is
-central to RF's method. After 2025, caseloads move only through population
-growth in the weights, the rules and the stored take-up flags.
+Be even-handed on C: a change of model breaks the continuity of RF's
+published series, and past figures would need reconciling. The lighter form
+of C is RF's own prepared file run through PolicyEngine's rules (notes to
+slide 14, B12).
 
-Third, take-up. It is drawn when the data are built. So an assumption such
-as "UC take-up of 80%" cannot be set for a run today. People a reform newly
-entitles claim at a rate fixed at build (slide 7).
+If asked which routes exist today: the web app covers parametric reforms
+and deciles; most other uses need Python, written by an analyst or an
+assistant (backup slide 21).
 
-Then one tile: "Rules on RF's own file". RF keeps its own prepared file and
-runs PolicyEngine's rules on it. That is the natural form of option C on
-slide 17. Finish on the "Known gap" line.
+### 13. What PolicyEngine offers (spoken, 1 minute 30)
 
-Last, one sentence on RF's published analyses, which have no slide: decile
-charts and the LHA freeze run today; projections, child poverty and
-non-take-up partly; a Parliament's cumulative impact not yet, because there
-is no earlier-policy baseline. Question 1 on
-slide 19 asks which would matter most. Which steps would stay in RF's own
-code is question 3.
+"Whichever way RF chooses, this is what we bring." Do not read all eight
+tiles. Pick four:
 
-Full wording behind each tile.
+- Open model and code. Rules, data pipeline and tests are public; changes
+  go through public pull requests.
+- Microcosm UK data, by token. The records are FRS-derived and not public.
+  How RF could hold them is to be agreed: question 5 on slide 17.
+- Features RF needs, built in the open. The next slide lists them.
+- Joint checks. One RF result reproduced and reconciled: slide 16.
+
+The others, a word each: Python and AI tools (policyengine.py; a Claude
+Code plugin), training for analysts new to the model, the dashboards (slide
+11) and a named contact in the team.
+
+Each tile is something that exists today or is open work in our
+repositories. Give no price, date or commitment. Do not name the contact
+here; agree that afterwards.
+
+### 14. Adapting PolicyEngine to RF's projections (spoken, 2 minutes 15)
+
+"For RF's projections: what is ready, what we would build together, and
+what stays with RF. This is our reading of your method, from Annex 1 of the
+Living Standards Outlook 2026. Please correct us."
+
+Ready now, one breath: OBR uprating to 2031–32, VAT and fuel duty, the four
+HBAI poverty measures and deciles, and the benefit rules, including the LHA
+freeze.
+
+Build together, the four that matter. Take them in this order:
+
+1. Future-year weights. PolicyEngine fits its weights to one year, 2025. It
+   uprates incomes with OBR growth rates. It does not reweight to projected
+   populations, employment or caseloads, which is central to RF's method.
+2. Take-up per run. Take-up is drawn when the data are built. So an
+   assumption such as "UC take-up of 80%" cannot be set for a run today
+   (slide 7).
+3. An earlier-policy baseline, for a Parliament's cumulative impact. Today
+   it has to be written by hand.
+4. Poverty closer to HBAI. Poverty on the fitted file runs below HBAI's.
+   The figures were on slide 8; do not repeat them.
+
+Say what "build together" means and no more: open work in our repositories,
+shaped by what RF needs. No dates.
+
+Stays with RF: anchoring modelled growth to outturn, which could also be
+added as an option, and RF's own assumptions, which are set as parameters
+in a run. Which steps would stay in RF's code is question 3 on slide 17.
+
+Full wording, if asked. These are the steps of an RF projection as we read
+Annex 1 of the Living Standards Outlook 2026, grouped by what PolicyEngine
+does today: done, partly, not yet. The slide regroups them by who would do
+the work.
 
 Done:
 
@@ -440,23 +482,92 @@ policyengine-app-v2 d27867f, 25 November 2026):
 - Breakdowns by family type, tenure or number of children are custom
   analysis in Python (slide 10).
 
-### 13. An RF proposal already modelled: the targeted energy bill discount (reference)
+### 15. An RF proposal already modelled: the targeted energy bill discount (reference)
 
-Mentioned on slide 18 as candidate 2; this slide is passed without comment.
+Passed without comment; slide 16 names it as candidate 2.
 The proposal, for Great Britain, passports households on a means-tested benefit or applies a test
 on the highest individual income in a household. RF's "about 40%" is the
 income test alone; PolicyEngine's 42% counts households passported or
 passing the test, and its income test alone gives 35% in 2026–27 (38% on
 2024–25 incomes). It is not validation: the two figures share the FRS and
 say nothing about which model is closer to the truth. It is the smaller of
-the two pilot candidates on slide 18. The analysis code is at
+the two candidates on slide 16. The analysis code is at
 uk-energy-reforms 14bf3b0, `analyses/rf-billing-me-softly`; its README
 gives 28.6m Great Britain households in the run for 2026–27, the base of
 the 42%.
 
-## Part 4. Checks
+### 16. A first project: one RF chart, side by side (spoken, 1 minute 15)
 
-### 14. PolicyEngine, the IPPR model and UKMOD (spoken, 55 seconds)
+"The smallest useful step is to reproduce one RF chart in PolicyEngine and
+explain the difference." The four steps are on screen; one key press brings who
+brings what, a second the two candidates.
+
+The output that matters is the reconciliation, not agreement: a table that
+splits each difference into data, rules, take-up and uprating. PolicyEngine
+runs it and writes the note. RF specifies, reviews and supplies
+intermediate results where needed.
+
+Then the candidates, one sentence each. Candidate 1 is the Budget
+distribution chart, Spread thin Fig 8; the first job is agreeing the list
+of measures, because the two headlines differ in scope. Candidate 2 is
+smaller: Billing me softly, already encoded, adding the non-take-up method.
+End: no commitment on timing; the scope is RF's to choose. Which analysis
+to try first is question 2 on slide 17.
+
+If asked: we know of no published reconciled comparison between
+PolicyEngine and the IPPR model; the scorecard sets published figures side
+by side and reconciles nothing.
+
+Detail on the candidates, for questions:
+
+- Candidate 1, the Autumn Budget 2026 distribution chart (Spread thin,
+  Fig 8). Both sides have published on the same Budget, but the headlines
+  differ in scope: RF's £4.4bn cost-of-living package against PolicyEngine's
+  seven measures (£3.11bn in 2026–27). The project would start by agreeing the
+  list of measures. What it needs exists in Python: vigintiles, with RF's
+  equivalised ranking passed in as a grouping, and indirect taxes on LCF
+  2024–25 spending. Thin cells: vigintiles on an effective sample of about
+  7,500 give about 375 effective households per group, so deciles would be
+  shown alongside. Two things to check first: the bottom-decile spending
+  level (microcosm#1717) and where UC receipt sits in the income
+  distribution on the current build.
+- Candidate 2, Billing me softly. The proposal is already encoded (slide
+  15); the project would add the report's non-take-up method. PolicyEngine can
+  run full entitlement for Universal Credit, Pension Credit, Child Benefit,
+  pension-age Housing Benefit and Council Tax Reduction, not for working-age
+  Housing Benefit or legacy benefits.
+- Not suggested first: the Living Standards Outlook projection (it rests on
+  future-year reweighting), the cumulative-Parliament chart (it needs a
+  hand-written earlier-policy baseline) and reconciling the two-child limit
+  rows (RF's figures predate the April 2026 abolition now in PolicyEngine's
+  baseline, so it needs a rebuilt baseline).
+
+## Part 4. Questions
+
+### 17. Questions for discussion (spoken, 20 seconds, then discussion)
+
+Stop presenting and leave this slide up. Read question 1 aloud: "Which way
+of working suits RF: public tools, joint analyses or in-house?" The other
+five follow from the answer: which analysis to try first, which projection
+steps stay in RF's code, what RF would need to see to trust the results,
+how RF could hold the data, and who would use it.
+
+The backup slides are past "Thank you": the model comparison (19), limits
+(20) and routes in (21). Press on to reach them; the left arrow steps back.
+
+### 18. Thank you (closing)
+
+Offer to send the deck as a PDF, with the notes behind slide 14 updated
+once the remaining checks finish. If asked who maintains the model
+after grant 2 ends, say PolicyEngine maintains it in the open and changes
+go through public pull requests; make no commitment beyond that.
+
+## Backup
+
+### 19. PolicyEngine, the IPPR model and UKMOD (backup)
+
+Backup. Show it if asked how PolicyEngine differs from the IPPR model or
+UKMOD.
 
 "Three models on the same survey. These are design differences, not a
 ranking." Then one row, "Weights and effective sample". PolicyEngine fits
@@ -520,18 +631,18 @@ Not on the slide, if asked:
 - TAXBEN is not a column because we hold too little published detail for a
   fair one.
 
-### 15. What we do not claim, and known limits (spoken, 40 seconds)
+### 20. What we do not claim, and known limits (backup)
 
-One sentence a column. Not claimed: no reconciled comparison with another
-model yet; the calibration fit is in-sample; HM Treasury piloted the model
-and did not deploy it. Known limits: poverty below HBAI's, one set of
-weights, a small effective sample. On HMT, say what the record says and no
-more.
+Backup. Show it if asked "how do you know it is right" or about HM
+Treasury. Not claimed: no reconciled comparison with another model yet; the
+calibration fit is in-sample; HM Treasury piloted the model and did not
+deploy it. Known limits: poverty below HBAI's, one set of weights, a small
+effective sample. On HMT, say what the record says and no more.
 
 The scorecard rows are not on the slide, because they are not like-for-like
 with RF: RF's figures predate the two-child limit's abolition and use an
 earlier forecast, data year and baseline, and reconciling them needs a
-rebuilt baseline (slide 18). If asked, give the figures but do not quote
+rebuilt baseline (slide 16). If asked, give the figures but do not quote
 the gaps as agreement. These are the only model runs on the scorecard
 labelled "comparable" against RF (policyengine-scorecard 771c028, `app/public/data/
 populations.json`, built 30 October 2026; harvest
@@ -603,108 +714,18 @@ build of 25 October 2026). Two gaps are not yet explained.
 - We make no claim about accuracy relative to the IPPR model, UKMOD or
   TAXBEN.
 
-## Part 5. Routes in and a possible pilot
+### 21. Four routes in: web app, connector, plugin, Python (backup)
 
-### 16. Four routes in: web app, connector, plugin, Python (reference)
+Backup. Show it if asked how an analyst would start.
 
 A reform is a parameter path and a value; the code around it can be
 written by hand or by an assistant, and it stays in a repository where it
-can be reviewed and rerun. PolicyEngine can review a pilot's code. Be
+can be reviewed and rerun. PolicyEngine can review a first project's code. Be
 straight on maturity. The Claude connector is a preview and not yet
 launched. The web app covers parametric reforms and standard outputs
 (deciles, not vigintiles; no entitlement switch; no structural reforms).
 Example-household calculations are done in both the web app and Python. An
 API exists; its UK endpoints are not on the slide.
-
-### 17. Three ways the Resolution Foundation could use PolicyEngine (spoken, 50 seconds)
-
-These are options, not a proposal with a price or a timetable. One sentence
-each as the cards appear: A is on screen, then a key press each for B and
-C.
-
-- A uses only what is already public: the web app and dashboards as a
-  second source.
-- B: RF specifies one analysis; PolicyEngine runs it and returns the tables
-  and code.
-- C is the only one that would touch RF's own workflow: RF's analysts run
-  it. It needs a token, a route for RF to hold Microcosm under its own UK
-  Data Service terms, and the missing steps.
-
-The strip along the bottom lists those steps. Four are the gaps from slide
-12 and the fifth is the earlier-policy baseline mentioned there, so do not
-go through them again. The alternative is RF's own file run
-through PolicyEngine's rules, the last "Not yet" tile on slide 12. Say
-once, for slide 16: most of these uses need Python, written by an analyst
-or an assistant.
-
-Option C's "What it costs" row is there to be even-handed: a change of
-model breaks the continuity of RF's published series, and past figures
-would need reconciling.
-
-### 18. A possible pilot: one published analysis, side by side (spoken, 65 seconds)
-
-"The smallest useful step is to reproduce one RF chart in PolicyEngine and
-explain the difference." The four steps are on screen; one key press brings who
-brings what, a second the two candidates.
-
-The output that matters is the reconciliation, not agreement: a table that
-splits each difference into data, rules, take-up and uprating. PolicyEngine
-runs it and writes the note. RF specifies, reviews and supplies
-intermediate results where needed.
-
-Then the candidates, one sentence each. Candidate 1 is the Budget
-distribution chart, Spread thin Fig 8; the first job is agreeing the list
-of measures, because the two headlines differ in scope. Candidate 2 is
-smaller: Billing me softly, already encoded, adding the non-take-up method.
-End: no commitment on timing; the scope is RF's to choose.
-
-If asked: we know of no published reconciled comparison between
-PolicyEngine and the IPPR model; the scorecard sets published figures side
-by side and reconciles nothing.
-
-Detail on the candidates, for questions:
-
-- Candidate 1, the Autumn Budget 2026 distribution chart (Spread thin,
-  Fig 8). Both sides have published on the same Budget, but the headlines
-  differ in scope: RF's £4.4bn cost-of-living package against PolicyEngine's
-  seven measures (£3.11bn in 2026–27). The pilot would start by agreeing the
-  list of measures. What it needs exists in Python: vigintiles, with RF's
-  equivalised ranking passed in as a grouping, and indirect taxes on LCF
-  2024–25 spending. Thin cells: vigintiles on an effective sample of about
-  7,500 give about 375 effective households per group, so deciles would be
-  shown alongside. Two things to check first: the bottom-decile spending
-  level (microcosm#1717) and where UC receipt sits in the income
-  distribution on the current build.
-- Candidate 2, Billing me softly. The proposal is already encoded (slide
-  13); the pilot would add the report's non-take-up method. PolicyEngine can
-  run full entitlement for Universal Credit, Pension Credit, Child Benefit,
-  pension-age Housing Benefit and Council Tax Reduction, not for working-age
-  Housing Benefit or legacy benefits.
-- Not suggested first: the Living Standards Outlook projection (it rests on
-  future-year reweighting), the cumulative-Parliament chart (it needs a
-  hand-written earlier-policy baseline) and reconciling the two-child limit
-  rows (RF's figures predate the April 2026 abolition now in PolicyEngine's
-  baseline, so it needs a rebuilt baseline).
-
-### 19. Questions for discussion (spoken, 30 seconds, then discussion)
-
-Stop presenting and leave this slide up. Read the two cells at the top as
-our reading, for RF to correct, one sentence each:
-
-- RF's uses: OBR uprating and VAT are done today (slide 12); most other
-  projection steps are part-built.
-- Main gaps: poverty levels below HBAI's, future-year weights, take-up
-  fixed at build and an earlier-policy baseline.
-
-Then start with question 1, "Which of RF's analyses would matter most in
-PolicyEngine?", because the other answers depend on it.
-
-### 20. Thank you (reference)
-
-Offer to send the deck as a PDF, with the notes behind slide 12 updated
-once the remaining checks finish. If asked who maintains the model
-after grant 2 ends, say PolicyEngine maintains it in the open and changes
-go through public pull requests; make no commitment beyond that.
 
 ## Likely questions, with what we can say
 
@@ -733,7 +754,7 @@ If asked for the take-up rate: there is no single rate to quote. Reporters claim
 
 If asked what has changed since the pilot: the record is dated 17 December 2024 and predates the Microcosm UK builds used here. Whether its income tax finding still holds has not been re-tested with HMT; say so. Do not claim it is fixed. Whether the pilot used the earlier Enhanced FRS file: say we will follow up.
 
-External checks we can point to, none of them a calibration target: the seven OBR costings in the notes to slide 15 (52% to 134% of the OBR's figure, two gaps not yet explained); one held-out statistic, NEET 16–24, 3.0% below ONS; the HBAI checks on slide 8, which the file fails on poverty levels. There is no out-of-sample page for the UK and no reconciled comparison with another model. That is what the pilot on slide 18 is for.
+External checks we can point to, none of them a calibration target: the seven OBR costings in the notes to slide 20 (52% to 134% of the OBR's figure, two gaps not yet explained); one held-out statistic, NEET 16–24, 3.0% below ONS; the HBAI checks on slide 8, which the file fails on poverty levels. There is no out-of-sample page for the UK and no reconciled comparison with another model. That is what the first project on slide 16 is for.
 
 If asked how the constituency figures are made: a separate file of 150,000 records fitted to 28,725 local targets (98.6% within 10%, in-sample; effective sample about 97,000), published only where 10 or more survey households lie behind a number, with 90% intervals. How the intervals are computed, whether copies count towards the 10, and any out-of-sample check of local results: say we will follow up.
 
@@ -743,4 +764,4 @@ If asked about reproducing a result: each run records the package versions, the 
 
 Be straight on movement: builds change often (15 and 22 November), and results move with them. In microcosm#1710 a three-child-limit result moved from 336,000 to 300,000 between two builds, not yet traced. A user who needs a stable series pins one version and one build.
 
-If asked on what terms we hold and share the records: they are FRS-derived under the UK Data Service licence, kept in a private repository, reached by token; we publish tables, not records. The terms on which another organisation could hold them are not settled: that is question 5 on slide 19. Say we will follow up in writing, and do not describe the licence from memory.
+If asked on what terms we hold and share the records: they are FRS-derived under the UK Data Service licence, kept in a private repository, reached by token; we publish tables, not records. The terms on which another organisation could hold them are not settled: that is question 5 on slide 17. Say we will follow up in writing, and do not describe the licence from memory.

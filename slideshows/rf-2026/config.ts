@@ -26,7 +26,7 @@ import {
 
 // 21 slides: 18 in four parts, then three backup slides, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
-// meaning (slides 17 and 18); reference slides,
+// meaning (slide 16, the first project); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
 // "builds" reveal their content in steps when presented live;
 // "exportBuilds: 1" gives each one page in a PDF export, where every step is
