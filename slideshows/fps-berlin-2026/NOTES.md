@@ -277,7 +277,7 @@ unemployment) asking a different question, so its slower pay growth
 not a cut) and this paper's 7 per cent job loss are not two answers to one question. Say the dashboard results are preliminary and not yet published.
 
 **26. Thank you.** Leave this up for the discussion. Two QR codes: the
-paper on SSRN (abstract 7174479) and my LinkedIn.
+paper PDF in the uk-ai-study repository (github.com/PolicyEngine/uk-ai-study, paper/main.pdf) and my LinkedIn. SSRN still has the older version (£17.7bn, 1.87 points), so point people to the repo. If the 27 November PDF is on screen, its QR code opens SSRN: say the current paper is in the repo.
 
 **27. Backup: other exposure scores (after Thank you; show only if asked).** Explain "same number displaced": each
 measure's single run displaces a slightly different number of people by

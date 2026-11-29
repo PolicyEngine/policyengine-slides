@@ -85,6 +85,10 @@ export const sources = {
     label: "Paper on SSRN: abstract 7174479",
     href: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7174479",
   },
+  paperPdf: {
+    label: "The paper (PDF) in the uk-ai-study repository",
+    href: "https://github.com/PolicyEngine/uk-ai-study/blob/main/paper/main.pdf",
+  },
   paper: {
     label: "github.com/PolicyEngine/uk-ai-study",
     href: "https://github.com/PolicyEngine/uk-ai-study",
@@ -230,7 +234,7 @@ export const gridPoints: Point[] = [
 // paragraph of Section 4.1.
 export const absorption: Stat[] = [
   { icon: IconScale, value: "29%", label: "of lost earnings absorbed by lower income tax and NI, and higher benefits" },
-  { icon: IconCoins, value: "1.8p", label: "of each £1 lost comes back in benefits: +3.0p of Universal Credit, minus 1.2p of sick pay, maternity pay and childcare help that end with the job. The other 27p is tax and NI they no longer pay" },
+  { icon: IconCoins, value: "1.8p", label: "of each £1 lost comes back in benefits: +3.0p of cash benefits (mostly Universal Credit), minus 1.2p of sick pay, maternity pay and childcare help that end with the job. The other 27p is tax and NI they no longer pay" },
 ];
 
 export const absorptionVariants: Point[] = [

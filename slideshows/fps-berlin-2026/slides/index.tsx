@@ -425,7 +425,7 @@ export function ScenarioSlide() {
     <Frame
       section="method"
       title="The shock has three channels: job loss, pay, capital income"
-      subtitle="Step 3: a scenario, not a forecast. The job loss Goldman Sachs expects over about ten years of AI adoption, applied all at once in one year (Briggs and Kodnani 2023, as used by Doorley et al. 2026)"
+      subtitle="Step 3: a scenario, not a forecast. Goldman Sachs' 2023 estimate of the share of US jobs AI could replace, which we apply all at once in one year (Briggs and Kodnani 2023, as used by Doorley et al. 2026)"
       scale={0.88}
     >
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={columns(3)}>
@@ -1070,7 +1070,7 @@ const contacts: { label: string; url: string; Icon: Icon }[] = [
 ];
 
 const qrCodes: { src: string; url: string; caption: string; alt: string }[] = [
-  { src: "/images/fps-berlin-2026/ssrn-qr.svg", url: sources.ssrn.href, caption: "Read the paper on SSRN", alt: "QR code linking to the paper on SSRN" },
+  { src: "/images/fps-berlin-2026/paper-qr.svg", url: sources.paperPdf.href, caption: "Read the paper", alt: "QR code linking to the paper PDF in the uk-ai-study repository" },
   { src: "/images/fps-berlin-2026/linkedin-qr.svg", url: sources.linkedin.href, caption: "Connect with me on LinkedIn", alt: "QR code linking to Vahid Ahmadi's LinkedIn profile" },
 ];
 
