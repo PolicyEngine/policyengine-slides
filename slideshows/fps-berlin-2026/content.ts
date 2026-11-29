@@ -230,7 +230,7 @@ export const gridPoints: Point[] = [
 // paragraph of Section 4.1.
 export const absorption: Stat[] = [
   { icon: IconScale, value: "29%", label: "of lost earnings absorbed by lower income tax and NI, and higher benefits" },
-  { icon: IconCoins, value: "1.8p", label: "of each £1 lost comes back as higher benefits: Universal Credit adds 3.0p, but statutory pay and childcare support stop with the job. Lower tax and NI give back the other 27p" },
+  { icon: IconCoins, value: "1.8p", label: "of each £1 lost comes back in benefits: +3.0p of Universal Credit, minus 1.2p of sick pay, maternity pay and childcare help that end with the job. The other 27p is tax and NI they no longer pay" },
 ];
 
 export const absorptionVariants: Point[] = [

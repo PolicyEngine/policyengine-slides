@@ -799,8 +799,15 @@ export function AbsorptionSlide() {
       subtitle="To isolate job loss: a smaller shock with no pay rise or capital gain (1.67% of employees, the size of the OBR's scenario)"
       scale={0.9}
     >
-      <Stats items={absorption} small />
-      <Points items={absorptionVariants} cols={2} head="Why benefits respond so little" />
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: "calc(var(--u) * 3)", alignItems: "start" }}>
+        <div style={{ display: "grid", gap: "calc(var(--u) * 2.2)" }}>
+          <Stats items={[absorption[0]]} small />
+          <Stats items={[absorption[1]]} small />
+        </div>
+        <div style={{ background: "var(--color-gray-50)", borderRadius: "calc(var(--u) * 1)", padding: "calc(var(--u) * 1.8) calc(var(--u) * 2)" }}>
+          <Points items={absorptionVariants} head="Why benefits respond so little" />
+        </div>
+      </div>
       <Chips items={absorptionChips} />
     </Frame>
   );
