@@ -60,9 +60,11 @@ export const arnold2026ShortConfig: SlideshowConfig = {
     "Private funder check-in — the conversation cut: their threads, the stack, one ask",
   date: "2026-09-01",
   footerText: "Arnold Ventures check-in · September 2026",
+  centerNavBar: true,
   partnerLogo: {
     src: "/logos/axiom-wordmark-bare-white.svg",
     alt: "Axiom",
+    height: 24,
   },
   speakers: [speakers["max-ghenis"]],
   private: true,

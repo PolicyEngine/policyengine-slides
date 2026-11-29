@@ -1,4 +1,5 @@
 import { SlideshowConfig, SlideshowMetadata, flattenSlides } from "./types";
+import { jrcSevilleHarness2026Config } from "@/slideshows/jrc-seville-harness-2026/config";
 import { aiWebinarConfig } from "@/slideshows/ai-webinar/config";
 import { abundanceDmvConfig } from "@/slideshows/abundance-dmv/config";
 import { vanderbilt2025Config } from "@/slideshows/vanderbilt-2025/config";
@@ -20,10 +21,38 @@ import { policybenchWebinarConfig } from "@/slideshows/policybench-webinar/confi
 import { aspenBenefits2026Config } from "@/slideshows/aspen-benefits-2026/config";
 import { l0Ima2026Config } from "@/slideshows/l0-ima-2026/config";
 import { iariw2026Config } from "@/slideshows/iariw-2026/config";
+import { gettsim2026Config } from "@/slideshows/gettsim-2026/config";
 import { arnold2026Config } from "@/slideshows/arnold-2026/config";
 import { arnold2026ShortConfig } from "@/slideshows/arnold-2026-short/config";
+import { cpidWebinar2026Config } from "@/slideshows/cpid-webinar-2026/config";
+import { overhang2026Config } from "@/slideshows/overhang-2026/config";
+import { overhang2026BackupConfig } from "@/slideshows/overhang-2026-backup/config";
+import { overhang2026LightningConfig } from "@/slideshows/overhang-2026-lightning/config";
+import { blsTaxsim2026Config } from "@/slideshows/bls-taxsim-2026/config";
+import { scottishGovernment2026Config } from "@/slideshows/scottish-government-2026/config";
+import { goodGrowthFoundation2026Config } from "@/slideshows/good-growth-foundation-2026/config";
+import { bist2026Config } from "@/slideshows/bist-2026/config";
+import { fpsBerlin2026Config } from "@/slideshows/fps-berlin-2026/config";
+import { autumnBudget2026Config } from "@/slideshows/autumn-budget-2026/config";
+import { prop40Webinar2026Config } from "@/slideshows/prop40-webinar-2026/config";
+import { appam2026Config } from "@/slideshows/appam-2026/config";
+import { studentDebt2026Config } from "@/slideshows/student-debt-2026/config";
 
 export const slideshows: SlideshowConfig[] = [
+  fpsBerlin2026Config,
+  jrcSevilleHarness2026Config,
+  bist2026Config,
+  appam2026Config,
+  prop40Webinar2026Config,
+  autumnBudget2026Config,
+  goodGrowthFoundation2026Config,
+  scottishGovernment2026Config,
+  blsTaxsim2026Config,
+  overhang2026Config,
+  overhang2026LightningConfig,
+  overhang2026BackupConfig,
+  cpidWebinar2026Config,
+  gettsim2026Config,
   arnold2026Config,
   arnold2026ShortConfig,
   iariw2026Config,
@@ -47,6 +76,7 @@ export const slideshows: SlideshowConfig[] = [
   riCtcWebinarConfig,
   modelScopeConfig,
   georgetown2026Config,
+  studentDebt2026Config,
 ];
 
 export function getSlideshowById(id: string): SlideshowConfig | undefined {
@@ -62,6 +92,7 @@ export function getAllSlideshowMetadata(): SlideshowMetadata[] {
     location: s.location,
     speakers: s.speakers,
     private: s.private,
-    slideCount: flattenSlides(s.slides).length,
+    // The printed count: a step that only works live adds no page.
+    slideCount: flattenSlides(s.slides, { exportMode: true }).length,
   }));
 }

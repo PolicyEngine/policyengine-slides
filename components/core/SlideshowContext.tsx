@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, ReactNode } from 'react';
+import type { SlideshowConfig } from '@/lib/types';
 
 export interface SlideshowContextValue {
   id: string;
@@ -8,7 +9,7 @@ export interface SlideshowContextValue {
   date: string;
   location?: string;
   footerText: string;
-  partnerLogo?: { src: string; alt: string };
+  partnerLogo?: SlideshowConfig['partnerLogo'];
   currentSlide: number;
   buildStep: number;
   totalSteps: number;

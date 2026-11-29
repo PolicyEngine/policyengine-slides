@@ -24,6 +24,8 @@ export function formatDate(iso: string): string {
 export interface SlideEntry {
   component: ComponentType<{ buildStep?: number }>;
   builds?: number;
+  /** Steps in a PDF export, when a later step only works live, such as a video. Defaults to `builds`. */
+  exportBuilds?: number;
 }
 
 export type SlideConfig = ComponentType | SlideEntry;
@@ -36,9 +38,19 @@ export interface SlideshowConfig {
   location?: string;
   footerText?: string;
   /** Optional co-brand wordmark shown next to the PolicyEngine logo in the footer. */
-  partnerLogo?: { src: string; alt: string };
+  partnerLogo?: { src: string; alt: string; height?: number };
   speakers?: SpeakerInfo[];
   private?: boolean;
+  /** Move the deck on PageDown and PageUp, which presentation clickers send. Leave it off for a deck with a region that scrolls. */
+  clickerKeys?: boolean;
+  /** Number the counter by slide, so a slide's build steps share one number. */
+  countSlides?: boolean;
+  /** Hide the "Click or arrow keys" hint in the navigation bar, for a deck whose footer logo sits under it. */
+  hideNavHint?: boolean;
+  /** Center the navigation bar between the footer logos and text. */
+  centerNavBar?: boolean;
+  /** Hide the navigation bar (arrows and counter), for a deck that draws its own page number. Click and the keys still move the deck. */
+  hideNavBar?: boolean;
   slides: SlideConfig[];
 }
 
@@ -62,15 +74,22 @@ export function getSlideComponent(slide: SlideConfig): ComponentType<{ buildStep
   return slide as ComponentType<{ buildStep?: number }>;
 }
 
-export function getSlideBuilds(slide: SlideConfig): number {
-  if (isSlideEntry(slide)) return slide.builds ?? 1;
-  return 1;
+export function getSlideBuilds(
+  slide: SlideConfig,
+  { exportMode = false }: { exportMode?: boolean } = {},
+): number {
+  if (!isSlideEntry(slide)) return 1;
+  const builds = slide.builds ?? 1;
+  return exportMode ? (slide.exportBuilds ?? builds) : builds;
 }
 
-export function flattenSlides(slides: SlideConfig[]): { slideIndex: number; buildStep: number }[] {
+export function flattenSlides(
+  slides: SlideConfig[],
+  options: { exportMode?: boolean } = {},
+): { slideIndex: number; buildStep: number }[] {
   const steps: { slideIndex: number; buildStep: number }[] = [];
   slides.forEach((slide, i) => {
-    const builds = getSlideBuilds(slide);
+    const builds = getSlideBuilds(slide, options);
     for (let b = 1; b <= builds; b++) {
       steps.push({ slideIndex: i, buildStep: b });
     }
