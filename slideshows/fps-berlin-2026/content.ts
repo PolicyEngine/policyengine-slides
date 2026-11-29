@@ -509,15 +509,15 @@ export const indexPoints: Point[] = [
 
 // Section 3.1.
 export const exposureBuild: { icon: Icon; title: string; text: string }[] = [
-  { icon: IconChartBar, title: "AI Occupational Exposure (AIOE)", text: "How closely ten AI applications match the abilities a job needs (Felten et al. 2021, US O*NET job database)" },
-  { icon: IconArrowsSplit, title: "θ: does AI help or replace?", text: "From 0 to 1; high θ means AI more likely complements the worker (Pizzinelli et al. 2023)" },
-  { icon: IconDatabase, title: "Adjusted score (C-AIOE), nine UK groups", text: "Higher θ moves the score towards zero; mapped to UK occupations" },
+  { icon: IconChartBar, title: "How much of the job can AI do?", text: "Compare what AI can do with the abilities each job needs (Felten et al. 2021, US job data)" },
+  { icon: IconArrowsSplit, title: "Does AI help or replace the worker?", text: "Where AI mostly helps, for example in jobs that need judgement or dealing with people, the score is scaled back (Pizzinelli et al. 2023)" },
+  { icon: IconDatabase, title: "One score for each UK group", text: "Mapped to nine UK occupation groups and ranked from most to least exposed" },
 ];
 
 export const exposureNotes: Point[] = [
-  { icon: IconArrowsSplit, lead: "Where θ comes from", text: "O*NET job descriptions: work context and training needs" },
-  { icon: IconTarget, lead: "Least exposed group set to zero", text: "Elementary occupations: no job loss (my assumption)" },
-  { icon: IconUsersGroup, lead: "No variation within a group", text: "Everyone in a group gets the same score" },
+  { icon: IconChartBar, lead: "Higher score, more job loss", text: "Each group's job-loss rate follows its score (slide 5)" },
+  { icon: IconTarget, lead: "Least exposed group: no job loss", text: "Elementary occupations are set to zero (our assumption)" },
+  { icon: IconUsersGroup, lead: "Same score within a group", text: "Everyone in a group gets the same score: nine groups only" },
 ];
 
 // Section 3.4 (Microcosm) and 3.5 (draws).

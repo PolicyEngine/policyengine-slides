@@ -547,21 +547,12 @@ export function ExposureMethodSlide() {
   return (
     <Frame
       section="method"
-      title="Exposure: what AI can do, adjusted for whether it helps the worker"
-      subtitle="Step 2: an exposure score for each of nine occupation groups"
+      title="How exposed is each job to AI?"
+      subtitle="Step 2: three steps give one exposure score for each of nine UK occupation groups"
       scale={1.0}
     >
       <Flow steps={exposureBuild} />
-      <div className={`${fps.split} ${fps.splitEven}`} style={{ alignItems: "center" }}>
-        <div>
-          <p className={fps.eqTag}>Adjusted exposure of each group</p>
-          <Tex tex="\text{C-AIOE}_l = \text{AIOE}_l \times \bigl(1 - (\theta_l - \theta_{\min})\bigr)" />
-          <p className={fps.pointText}>Higher θ moves the score towards zero: AI that helps the worker counts less, positive or negative</p>
-          <p className={fps.eqTag} style={{ marginTop: "calc(var(--u) * 1.2)" }}>Shift so the least exposed group is zero</p>
-          <Tex tex="\widetilde{C}_l = \text{C-AIOE}_l - \min_k \text{C-AIOE}_k \;\ge 0" />
-        </div>
-        <Points items={exposureNotes} />
-      </div>
+      <Points items={exposureNotes} cols={3} head="What the score does in the model" />
     </Frame>
   );
 }

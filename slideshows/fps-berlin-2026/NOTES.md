@@ -117,7 +117,7 @@ imputations, and weights calibrated to 1,514 targets (98.7 per cent within
 10 per cent). 29 million employees in 2027–28; 99.7 per cent have an
 occupation group.
 
-**10. Exposure.** Felten et al.'s AIOE times a complementarity factor from
+**10. Exposure.** The slide has no formulas; if asked, the adjusted score is AIOE × (1 − (θ − θmin)), shifted so the least exposed group is zero. Felten et al.'s AIOE times a complementarity factor from
 Pizzinelli et al., rebuilt from O*NET and mapped to UK SOC2020 through the
 DfE crosswalk, weighted by ASHE employment. I shift the score so the least
 exposed group is zero, my normalisation. θ enters only relative to its
