@@ -123,9 +123,9 @@ export const openQuestions: { icon: Icon; title: string; views: Point[] }[] = [
     icon: IconUsers,
     title: "Who loses the job?",
     views: [
-      { icon: IconChartBar, lead: "Exposure", text: "Highly paid cognitive work (Felten et al. 2021)" },
-      { icon: IconTrendingDown, lead: "Expertise compression", text: "Experienced workers' pay premium shrinks (Autor 2024)" },
-      { icon: IconSchool, lead: "Junior workers", text: "In exposed jobs (Brynjolfsson et al. 2026)" },
+      { icon: IconChartBar, lead: "The most exposed jobs", text: "Well-paid office and professional work that AI can do (Felten et al. 2021)" },
+      { icon: IconTrendingDown, lead: "Experienced high earners", text: "AI lets less experienced staff do their work, so their premium shrinks (Autor 2024)" },
+      { icon: IconSchool, lead: "Young entrants", text: "Fewer junior hires in exposed jobs: early US evidence (Brynjolfsson et al. 2026)" },
     ],
   },
   {
