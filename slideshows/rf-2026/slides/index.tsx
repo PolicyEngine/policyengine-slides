@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
   IconAlertTriangle,
   IconArrowRight,
+  IconAward,
   IconBrandGithub,
   IconExternalLink,
   IconFileCode,
@@ -16,6 +17,7 @@ import { speakers } from "@/lib/speakers";
 import { SlideshowProvider, useSlideshowContextSafe } from "@/components/core/SlideshowContext";
 import {
   breakdowns,
+  grantTiles,
   compareShortHeads,
   pilotRoles,
   offersNow,
@@ -1055,6 +1057,30 @@ export function CalibrationSlide() {
 // ---------- 21. Routes in ----------
 
 // ---------- 22. Options ----------
+
+export function NuffieldSlide() {
+  return (
+    <Frame
+      section="intro"
+      title="Our Nuffield Foundation work"
+      scale={1.1}
+      subtitle="Two grants, and what each has funded so far"
+    >
+      <div className={styles.grantCols}>
+        {grantTiles.map((grant) => (
+          <div key={grant.grant} className={styles.grantCol}>
+            <p className={`${styles.rowLabel} ${styles.footItem}`}>
+              <IconAward stroke={1.75} aria-hidden="true" />
+              {grant.grant} · {grant.meta}
+            </p>
+            <h2 className={styles.grantName}>“{grant.name}”</h2>
+            <Tiles items={grant.tiles} count={1} />
+          </div>
+        ))}
+      </div>
+    </Frame>
+  );
+}
 
 export function OptionsSlide() {
   return (

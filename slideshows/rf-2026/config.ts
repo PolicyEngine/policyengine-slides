@@ -10,6 +10,7 @@ import {
   EnergySlide,
   InBriefSlide,
   MicrocosmBuildSlide,
+  NuffieldSlide,
   ModelSlide,
   OffersSlide,
   OptionsSlide,
@@ -22,7 +23,7 @@ import {
   whole,
 } from "./slides";
 
-// 19 slides: 18 in four parts, then one backup slide, shown by the part tracker along the top of each
+// 20 slides: 19 in four parts, then one backup slide, shown by the part tracker along the top of each
 // slide; there are no divider slides. Builds only where the order carries
 // meaning (none at present); reference slides,
 // which are jumped to in discussion, are shown whole ("whole"). Slides with
@@ -44,6 +45,7 @@ export const rf2026Config: SlideshowConfig = {
     TitleSlide,
     InBriefSlide,
     whole(WhoSlide),
+    whole(NuffieldSlide),
     // Part 2. The model and the data.
     whole(ModelSlide),
     whole(RulesSlide),

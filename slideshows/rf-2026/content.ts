@@ -13,8 +13,8 @@
 //   2026; the method reproduces every 15 November figure the BIST deck
 //   cites). Results run on other builds carry a run label where they are
 //   shown (on the slide, or in the notes for the scorecard rows).
-// - Statements about what the code can do (the mapping tables on slide 13
-//   and 14, the routes on slide 17) were read on 25 November 2026 at
+// - Statements about what the code can do (the mapping tables on slide 14
+//   and 14, the routes on slide 18) were read on 25 November 2026 at
 //   policyengine-uk 5987eb3 (v2.180.0), microcosm cac12ab, policyengine.py
 //   81bac43 (v6.20.3) and policyengine-app-v2 d27867f. These are
 //   capabilities of the code, not figures from a build.
@@ -450,7 +450,7 @@ export const parts = [
 export type PartKey = (typeof parts)[number]["key"];
 
 // ---------- Slide 20: our reading so far, before the questions ----------
-// Summaries of slides 11 and 13 to 14, with no tally of statuses. On slide 20,
+// Summaries of slides 12 and 14 to 15, with no tally of statuses. On slide 20,
 // not slide 2, so RF has seen the mapping before the summary, and question 1
 // asks whether it is right.
 export const inBrief = [
@@ -556,7 +556,7 @@ export const whoWeAre = {
   ] as WhoOther[],
 };
 
-// ---------- Slide 4: how a run works ----------
+// ---------- Slide 5: how a run works ----------
 // The rules: policyengine-uk ("model"). The households: Microcosm UK
 // 2024-25, uprated with the OBR's October 2026 EFO, outturn to 2025 and
 // forecasts to 2031 ("growth"). The reform example is the BIST deck's
@@ -565,7 +565,7 @@ export const whoWeAre = {
 // wording across the deck: labour supply elasticities are 0 unless switched
 // on; capital gains
 // realisations (elasticity 1.0, Advani, Lonsdale and Summers 2024) and
-// employer NI passed to pay run by default (BIST NOTES, slide 11; policyengine-
+// employer NI passed to pay run by default (BIST NOTES, slide 12; policyengine-
 // uk parameters/gov/simulation/capital_gains_responses/elasticity.yaml).
 export const modelFlow = [
   {
@@ -591,7 +591,7 @@ export const modelFlow = [
   },
 ];
 
-// The one wording for behaviour, used on slides 4 and 15, and the notes.
+// The one wording for behaviour, used on slides 5 and 16, and the notes.
 export const behaviourLine =
   "No labour-supply response by default; two responses are on (capital gains realisations, employer NI passed through to pay).";
 
@@ -602,7 +602,7 @@ export const modelFootItems = [
   { icon: IconCoins, text: "Also on: employer NI passed through to pay" },
 ];
 
-// ---------- Slide 5: how the rules are encoded ----------
+// ---------- Slide 6: how the rules are encoded ----------
 // The snippet is the BIST deck's (abridged from policyengine-uk 2.179.0,
 // variables/gov/hmrc/income_tax/allowances/personal_allowance.py). Counts at
 // 2.179.0 from the BIST deck: 1,086 parameter files under parameters/gov,
@@ -642,7 +642,7 @@ export const rulesRegistry = {
   label: "policyengine-uk 2.180.0, programs.yaml",
 };
 
-// ---------- Slide 6: coverage ----------
+// ---------- Slide 7: coverage ----------
 // policyengine-uk programs.yaml at 2.180.0 ("programs"), complete and
 // partial, with the BIST deck's "outside the model" (corporation tax; firms
 // as entities). The registry lists alcohol, tobacco and gambling duties as
@@ -701,7 +701,7 @@ export const coverageFootItems = [
 export const coverageFoot =
   "In the code, not yet in the registry: Welsh LTT, LHA, the two-child limit, the council tax surcharge.";
 
-// ---------- Slide 7: the household file ----------
+// ---------- Slide 8: the household file ----------
 // The Microcosm build (22 November build, microcosm 41053d9, whose
 // source_stages.json lists 57 stages; the BIST deck's 15 November build had
 // 56, without uc_new_claimant_draw): 57 source stages, each survey file pinned by SHA-256; FRS
@@ -756,7 +756,7 @@ export const microcosmFootItems = [
 export const microcosmFoot =
   "57 source stages, each pinned. Open code. Records are FRS-derived (UK Data Service licence): not public, access by token.";
 
-// ---------- Slide 10: breakdowns ----------
+// ---------- Slide 11: breakdowns ----------
 // The BIST deck's breakdowns (policyengine.py 810a59e outputs). Vigintiles:
 // calculate_decile_impacts(..., quantiles=20) and decile_variable= in
 // policyengine.py 81bac43 ("deciles", "decileGrouping"); the web app shows
@@ -799,7 +799,7 @@ export const breakdowns: { icon: Icon; title: string; items: Breakdown[] }[] = [
   },
 ];
 
-// ---------- Slide 11: the Nuffield Foundation grants ----------
+// ---------- Slide 12: the Nuffield Foundation grants ----------
 // Grants: "nuffieldGrant1" and "supporters". The table lists the areas
 // Nuffield names for grant 1 and what exists today in each; it does not
 // say each was completed within the grant period (the foot says so).
@@ -914,7 +914,7 @@ export const grant1Foot =
 export const grant2Foot =
   "Grant 2, under way: Budget analysis by constituency; local Council Tax Reduction; outreach to local journalists.";
 
-// ---------- Slide 11: the Autumn Budget 2026 dashboard ----------
+// ---------- Slide 12: the Autumn Budget 2026 dashboard ----------
 // Tabs and run: the Autumn Budget 2026 deck (commit c6c7d53) and the
 // dashboard's run receipt (uk-autumn-budget-dashboard-2026):
 // policyengine 6.11.1, Microcosm build of 25 October 2026, OBR October 2026
@@ -945,7 +945,7 @@ export const budgetViews = [
   { label: "Household calculator", query: "?tab=household" },
 ];
 
-// ---------- Slide 11: RF's 2026 reports ----------
+// ---------- Slide 12: RF's 2026 reports ----------
 // Figures as each report states them; judgements in quotes. Model use from
 // the figure notes: Spread thin Fig 8 ("HBAI using the IPPR Tax-Benefit
 // Model; ONS, LCF"), Fig 20 and Figs 21–23 ("RF projection including use of
@@ -1005,7 +1005,7 @@ export const rfReports = [
 export const rfReportsFoot =
   "Some work uses no model: Hard truths (PIP); Saving private renters.";
 
-// ---------- Slide 11: RF's projection method ----------
+// ---------- Slide 12: RF's projection method ----------
 // Living Standards Outlook 2026, Annex 1 ("lso26"), with the October 2026
 // base year from Spread thin ("spreadThin"). The split between RF's own
 // processing and the IPPR model is our reading of the annex; the slide asks
@@ -1058,7 +1058,7 @@ export const rfMethodFootItems = [
   { icon: IconHandStop, text: "Sanctions" },
 ];
 
-// ---------- Slides 13 and 12: the mapping tables ----------
+// ---------- Slides 14 and 13: the mapping tables ----------
 // Each row: RF's use (or method step), where RF publishes it (or whose step
 // it is), a short cell on what PolicyEngine does today, and a status. The
 // long text and the code paths for each row are in NOTES.md; the sources
@@ -1169,7 +1169,7 @@ export const usesTable: MapRow[] = [
   },
 ];
 
-// Foot of slide 13: "twoChildLimit" (abolished from 6 April 2026), the
+// Foot of slide 14: "twoChildLimit" (abolished from 6 April 2026), the
 // benefit cap, and UC rebalancing (parameters/gov/dwp/universal_credit/
 // rebalancing, applied in every baseline by simulation.py).
 export type StatusGroup = { tag: Tag; items: TileItem[] };
@@ -1329,13 +1329,13 @@ export const stepsTable: MapRow[] = [
 
 export const stepsAlsoLabel = "Also in RF’s analysis, outside the five steps";
 
-// The known gap makes slide 7's point (one calibrated year; take-up drawn
+// The known gap makes slide 8's point (one calibrated year; take-up drawn
 // at build). Behaviour, managed migration and sanctions are in NOTES.md
 // (sanctions: none found by a search of policyengine-uk 5987eb3).
 export const stepsCaution =
   "Known gap: calibrated to one year (2025), on FRS 2024–25 data; take-up drawn at build; RF projects to 2029–30.";
 
-// ---------- Slide 13: Billing me softly ----------
+// ---------- Slide 14: Billing me softly ----------
 // Left: "billingMeSoftly" (Great Britain; passported by a means-tested
 // benefit or a £24,000 test on the highest individual income in the
 // household; about 40% of households pass the income test; a £2bn scheme,
@@ -1366,7 +1366,7 @@ export const energy = {
   foot: "An illustration of encoding a proposal, not a test of either model.",
 };
 
-// ---------- Slide 15: comparison tables ----------
+// ---------- Slide 16: comparison tables ----------
 // Columns: PolicyEngine UK | IPPR model, as RF uses it | UKMOD.
 // PolicyEngine cells from the BIST deck and the code read on 25 November;
 // IPPR cells only from published notes, each dated (LSO 2026, Spread thin,
@@ -1455,7 +1455,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconScale,
     label: "Weights and effective sample",
     cells: [
-      "1,536 official targets; 78,450 records, effective about 7,500; poverty below HBAI’s (slide 8)",
+      "1,536 official targets; 78,450 records, effective about 7,500; poverty below HBAI’s (slide 9)",
       "Base weights not found published; RF reweights projection years",
       "FRS grossing weights; a three-year pooled option; no other reweighting",
     ],
@@ -1581,7 +1581,7 @@ export const compareRows: CompareRow[] = [
 export const compareShortHeads = ["PolicyEngine UK", "IPPR model, as RF uses it", "UKMOD"];
 
 
-// ---------- Slide 8: calibration ----------
+// ---------- Slide 9: calibration ----------
 // The certified build of 22 November 2026, from the public calibration
 // dashboard's data routes ("dashboard"), read 25 November 2026: 1,536
 // targets; 1,517 within 10% (98.8%, in-sample); 78,450 household records;
@@ -1614,7 +1614,7 @@ export const calibration = {
   footNote: "microcosm#1710. Targets are for 2025.",
 };
 
-// ---------- Slide 14: Autumn Budget 2026 against the OBR ----------
+// ---------- Slide 15: Autumn Budget 2026 against the OBR ----------
 // "budgetBriefing": PolicyEngine's estimates against the OBR's detailed
 // table 1.1, £m, for all seven measures the briefing models. Run:
 // policyengine 6.11.1, Microcosm build of 25 October 2026. The percentage
@@ -1727,13 +1727,13 @@ export const budgetBehaviour = "Most official costings include behaviour; the br
 
 export const budgetLabel = "As published, 31 Oct 2026: policyengine 6.11.1; Microcosm build of 25 Oct 2026";
 
-// ---------- Slide 16: what we do not claim ----------
+// ---------- Slide 17: what we do not claim ----------
 // Not claimed: "scorecard", "scorecardCode"; "hbaiCheck" (untargeted
 // checks against HBAI, case by case); "hmt".
-// Known limits, only those no other slide states (behaviour is on slide 4,
+// Known limits, only those no other slide states (behaviour is on slide 5,
 // 17 and 19; take-up at build on 14; restricted data on 9 and 21; CTR on 8
 // and 14): the BIST deck; "manifest" and "bundleSpec" (one dataset).
-// The scorecard rows that were on this slide are in NOTES.md (slide 16):
+// The scorecard rows that were on this slide are in NOTES.md (slide 17):
 // RF's figures predate the two-child limit's abolition and use an earlier
 // forecast, data year and baseline, so they are not like-for-like.
 export const notClaimed = [
@@ -1743,14 +1743,14 @@ export const notClaimed = [
 ];
 
 export const knownLimits = [
-  { icon: IconUsers, text: "Poverty below HBAI’s: 3.40m children (AHC) against 3.97m (slide 8)" },
+  { icon: IconUsers, text: "Poverty below HBAI’s: 3.40m children (AHC) against 3.97m (slide 9)" },
   { icon: IconBuildingFactory2, text: "Firms and corporation tax: in progress" },
   { icon: IconCalendarStats, text: "One set of weights, fitted to 2025" },
   { icon: IconChartBar, text: "Effective sample about 7,500; areas need 10+ households" },
   { icon: IconCopy, text: "SPI copies’ industry is imputed" },
 ];
 
-// Source for the scorecard rows now in NOTES.md (slide 16): policyengine-scorecard
+// Source for the scorecard rows now in NOTES.md (slide 17): policyengine-scorecard
 // 771c028, app/public/data/populations.json (built 30 October 2026),
 // harvest sources/harvest-uk-ab2025-2026-09-24/. The three RF rows labelled
 // "comparable", all from RF's No half measures (October 2025). PolicyEngine
@@ -1764,7 +1764,7 @@ export const knownLimits = [
 // example (higher-rate threshold and NI upper earnings limit to £46k: RF
 // £9.0bn, PolicyEngine £6.62bn). The notes give the rows; they do not quote
 // the gaps as agreement.
-// ---------- Slide 17: routes in ----------
+// ---------- Slide 18: routes in ----------
 // Web app: a parametric reform with a national report needs no data access
 // ("appReport"); structural reforms without code are not available (only
 // pre-coded switches, hidden from parameter search: "appSearch"); vigintiles
@@ -1812,7 +1812,7 @@ export const routesFootItems = [
 export const routesFoot =
   "Web app: no data access. Python: an access token for Microcosm UK (FRS-derived). Code and outputs reviewable like any script.";
 
-// ---------- Slide 18: three options ----------
+// ---------- Slide 19: three options ----------
 // What PolicyEngine can offer RF: each line is something that exists
 // today or is open work in our repositories; no prices, dates or
 // commitments. Training follows grant 1's listed areas (Nuffield page).
@@ -1830,7 +1830,7 @@ export const offersScoped: TileItem[] = [
   { icon: IconMessageChatbot, title: "Direct support", text: "Questions answered by the team" },
 ];
 
-// Adapting PolicyEngine to RF's projections: the steps of slide 12's earlier
+// Adapting PolicyEngine to RF's projections: the steps of slide 13's earlier
 // version, regrouped by who would do what (sources as stepsTable).
 export const adaptGroups: StatusGroup[] = [
   {
@@ -1848,7 +1848,7 @@ export const adaptGroups: StatusGroup[] = [
       { icon: IconScale, title: "Future-year weights", text: "Today one year, 2025" },
       { icon: IconHeartHandshake, title: "Take-up per run", text: "Today drawn at build" },
       { icon: IconCalendarStats, title: "Earlier-policy baseline", text: "For a Parliament’s impact" },
-      { icon: IconUsers, title: "Poverty closer to HBAI", text: "Below HBAI after calibration (slide 8)" },
+      { icon: IconUsers, title: "Poverty closer to HBAI", text: "Below HBAI after calibration (slide 9)" },
     ],
   },
   {
@@ -1882,7 +1882,7 @@ export const options = [
     title: "C. Run it in-house",
     rows: [
       { label: "What it is", text: "RF’s analysts run PolicyEngine, in Python or with an AI assistant" },
-      { label: "What it needs", text: "Data access, onboarding, and the steps on slide 14" },
+      { label: "What it needs", text: "Data access, onboarding, and the steps on slide 15" },
     ],
   },
 ];
@@ -1898,7 +1898,7 @@ export const optionsFootItems = [
 export const optionsFoot =
   "C would also need: future-year weights, an earlier-policy baseline, run-time take-up, anchoring to outturn, poverty closer to HBAI’s.";
 
-// ---------- Slide 19: a possible pilot ----------
+// ---------- Slide 20: a possible pilot ----------
 export const pilotFlow = [
   { icon: IconTargetArrow, title: "Choose", text: "One RF chart" },
   { icon: IconRefresh, title: "Reproduce", text: "Same measures and year" },
