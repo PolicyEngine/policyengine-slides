@@ -354,10 +354,20 @@ provisional and give only those two numbers.
 
 ## If asked what forecasters now expect (not from the paper)
 
-All of these cover the US except the last. Goldman, the source of the 7
-per cent, now puts displacement at 6–9 per cent of US workers over about a
-decade, and in March estimated that a decade-long transition would add 0.6
-points to US unemployment. Metaculus forecasters, as of mid-November,
+Fortune reports newer estimates from Goldman, whose 2023 note the Irish
+study cites for the 7 per cent. In August 2025 two Goldman economists
+estimated that, under wide adoption, AI could displace 6 to 7 per cent of
+the US workforce, and gave a range of 3 to 14 per cent. By June 2026 one of
+them, Joseph Briggs, put the figure at about 9 per cent, or 15 million
+workers, over a decade. He said that, even if AI displaced 9 per cent, he
+would still expect unemployment to rise by less than one percentage point
+in any given year. In an October note Goldman said that AI could displace
+up to 9 per cent of workers during the AI transition, with slower hiring
+weighing on employment by another 3 per cent. In that note Goldman assumes
+that AI eventually raises productivity by 15 per cent in the US and other
+developed economies, and counts gross job losses, not unemployment. The two
+economists used the same 15 per cent in August 2025. Fortune gives no
+period for either October figure. Metaculus forecasters, as of mid-November,
 expect US employment about flat to 2030 and 1.3 per cent below 2025 by
 2035. In a Forecasting Research Institute survey (a Chicago Fed working
 paper), economists put US unemployment at 5 per cent in 2030, or 6 per
