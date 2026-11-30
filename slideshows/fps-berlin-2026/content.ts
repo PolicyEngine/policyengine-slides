@@ -69,7 +69,7 @@ export type Stat = { icon: Icon; value: string; label: string };
 export type PartKey = "question" | "method" | "central" | "comparisons" | "sensitivity";
 
 export const parts: { key: PartKey; short: string; title: string; icon: Icon; agenda: string }[] = [
-  { key: "question", short: "Question", title: "The question", icon: IconTarget, agenda: "Which jobs are exposed, and two open questions" },
+  { key: "question", short: "Question", title: "The question", icon: IconTarget, agenda: "Which jobs are exposed, who loses the job, and whether it comes as job loss or wage cuts" },
   { key: "method", short: "Method", title: "Data and method", icon: IconDatabase, agenda: "The data, the exposure score, the shock" },
   { key: "central", short: "Central case", title: "The central case", icon: IconReceiptTax, agenda: "Cost, poverty and inequality; who absorbs the loss" },
   { key: "comparisons", short: "Who and how", title: "Who loses the job, and how", icon: IconArrowsSplit, agenda: "Five displacement rules; job loss vs wage cuts" },
@@ -129,7 +129,7 @@ export const openQuestions: { icon: Icon; title: string; views: Point[] }[] = [
     views: [
       { icon: IconChartBar, lead: "The most exposed jobs", text: "Well-paid office and professional work that AI can do (Felten et al. 2021)" },
       { icon: IconTrendingDown, lead: "Experienced high earners", text: "AI lets less experienced staff do their work, so their premium shrinks (Autor 2024)" },
-      { icon: IconSchool, lead: "Young entrants", text: "Fewer junior hires in exposed jobs: early US evidence (Brynjolfsson et al. 2026)" },
+      { icon: IconSchool, lead: "Young entrants", text: "Fewer junior hires in exposed jobs: early US evidence (Hosseini Maasoum and Lichtinger 2026)" },
     ],
   },
   {
@@ -165,17 +165,17 @@ export const scenarioInputs: Stat[] = [
 ];
 
 export const scenarioChips: Chip[] = [
-  { icon: IconHourglass, text: "Out of work for the full year: no re-employment or redundancy pay (model limit: no spell length)" },
-  { icon: IconLifebuoy, text: "UC only for households already flagged as claimants; no contributory JSA for the newly displaced (survey data and model limit)" },
-  { icon: IconBriefcase, text: "Employees only: the self-employed are outside the shock" },
-  { icon: IconDice5, text: "Who loses the job is picked at random, so we repeat it and average: 50 runs (our method; 1.85–2.25m displaced per run)" },
+  { icon: IconHourglass, text: "Out of work for the whole year, with no new job" },
+  { icon: IconLifebuoy, text: "Universal Credit only for households that would claim it; no new JSA" },
+  { icon: IconBriefcase, text: "Employees only, not the self-employed" },
+  { icon: IconDice5, text: "Who loses the job is random, so we average 50 runs" },
 ];
 
 // Slide 11: one titled card per shock; the plain line and the detail.
 export const shockCards: { title: string; plain: string; detail: string }[] = [
   { title: "Job loss", plain: "of employees lose their job for the whole year", detail: "More job losses in the groups most exposed to AI (four other rules are tested later); they lose all pay and pension contributions" },
-  { title: "Pay of those who stay", plain: "average pay rise for those who keep their jobs", detail: "Bigger rises where AI helps workers rather than replacing them (high θ)" },
-  { title: "Capital income", plain: "more income from savings interest and dividends", detail: "The return on savings rises from 1.0% to 1.4%: +40% only because the starting rate is low (from 4% it would be +10%)" },
+  { title: "Pay of those who stay", plain: "average pay rise for those who keep their jobs", detail: "Bigger rises where AI helps workers rather than replacing them" },
+  { title: "Capital income", plain: "more income from savings interest and dividends", detail: "The return on savings goes from 1.0% to 1.4% a year" },
 ];
 
 export const scenarioCaveats: Point[] = [
@@ -189,15 +189,12 @@ export const scenarioCaveats: Point[] = [
 export const central: Stat[] = [
   { icon: IconUserMinus, value: "2.04m", label: "employees lose their job" },
   { icon: IconReceiptTax, value: "£7.3bn", label: "a year: net cost to the budget" },
-  { icon: IconHome, value: "+2.40pp", label: "absolute poverty, before housing costs" },
-  { icon: IconScale, value: "+1.76pp", label: "Gini, from 30.3" },
+  { icon: IconHome, value: "+2.40", label: "points of absolute poverty, before housing costs" },
+  { icon: IconScale, value: "+1.76", label: "Gini points, from 30.3" },
 ];
 
-export const centralChips: Chip[] = [
-  { icon: IconAlertTriangle, text: "The cost and the rise in poverty assume a full year out of work; shorter spells lower both" },
-  { icon: IconHourglass, text: "A provisional rerun (shorter spells, capital income treated differently, other changes) gives a much lower cost and a much smaller rise in poverty" },
-  { icon: IconInfoCircle, text: "Cost excludes corporation tax, VAT and the £26.6bn pay bill of displaced public-sector staff" },
-];
+// Equation jobloss: quota rate = 7% x shifted C-AIOE / employment-weighted mean.
+export const centralRuleTex = String.raw`\textsf{Job-loss rate of a group} = \textsf{7\%} \times \dfrac{\textsf{its exposure score}}{\textsf{average score}}`;
 
 // Section 4.1: each channel alone, 20 paired draws, £bn a year.
 export const channels: { label: string; value: number; text: string }[] = [
@@ -206,22 +203,64 @@ export const channels: { label: string; value: number; text: string }[] = [
   { label: "Capital income", value: -17.9, text: "tax on dividends and savings" },
 ];
 
+// Figure 4.1 data: uk-ai-study results/jr16/fig4_1_transition_by_decile.csv
+// (2027-28 run, commit 6242f2c), per cent of people in each HBAI decile.
+export const transitionByDecile: { decile: number; value: number; low: number; high: number }[] = [
+  { decile: 1, value: 0.78, low: 0.72, high: 0.84 },
+  { decile: 2, value: 1.31, low: 1.24, high: 1.37 },
+  { decile: 3, value: 1.42, low: 1.33, high: 1.50 },
+  { decile: 4, value: 1.73, low: 1.64, high: 1.81 },
+  { decile: 5, value: 2.53, low: 2.40, high: 2.66 },
+  { decile: 6, value: 3.23, low: 3.12, high: 3.34 },
+  { decile: 7, value: 3.53, low: 3.40, high: 3.67 },
+  { decile: 8, value: 4.40, low: 4.24, high: 4.56 },
+  { decile: 9, value: 4.87, low: 4.71, high: 5.04 },
+  { decile: 10, value: 5.57, low: 5.46, high: 5.67 },
+];
+
+// Figure 4.4 data: uk-ai-study results/jr16/fig4_4_decomposition.csv (seed 0),
+// per cent of baseline disposable income. Decile 1 is left out of the chart
+// because it depends on the household ranking (paper, sec:results-deciles).
+export const decompositionByDecile: { decile: number; market: number; benefits: number; tax: number; other: number; disposable: number }[] = [
+  { decile: 1, market: 2.10, benefits: 0.03, tax: -0.38, other: -0.11, disposable: 1.64 },
+  { decile: 2, market: -0.19, benefits: 0.14, tax: -0.21, other: 0.06, disposable: -0.20 },
+  { decile: 3, market: -0.02, benefits: 0.24, tax: -0.17, other: 0.23, disposable: 0.28 },
+  { decile: 4, market: 0.09, benefits: 0.06, tax: -0.22, other: 0.09, disposable: 0.02 },
+  { decile: 5, market: -0.31, benefits: 0.19, tax: -0.20, other: 0.14, disposable: -0.18 },
+  { decile: 6, market: -2.63, benefits: 0.11, tax: 0.38, other: 0.24, disposable: -1.90 },
+  { decile: 7, market: -1.15, benefits: 0.16, tax: -0.16, other: 0.18, disposable: -0.97 },
+  { decile: 8, market: -5.01, benefits: 0.30, tax: 0.71, other: 0.33, disposable: -3.67 },
+  { decile: 9, market: -3.55, benefits: 0.14, tax: 0.03, other: 0.49, disposable: -2.89 },
+  { decile: 10, market: 0.71, benefits: 0.10, tax: -0.86, other: 0.32, disposable: 0.28 },
+];
+
 // Section 4.1: Figure 4.1 and the paragraph after it.
 export const transitionStats: Stat[] = [
-  { icon: IconUsers, value: "0.8%", label: "of the bottom decile move into unemployment" },
+  { icon: IconUsers, value: "1.3%", label: "of the second decile move into unemployment" },
   { icon: IconUsers, value: "5.6%", label: "of the top decile" },
 ];
 
 export const transitionPoints: Point[] = [
-  { icon: IconUsers, lead: "Mostly because employees are in the upper half", text: "An equal chance for every employee gives a similar pattern" },
+  { icon: IconUsers, lead: "Why: most employees live in higher-income households" },
 ];
 
 // Section 4.1, Figure 4.4 (seed 0) and the paragraph on it.
 export const decompositionPoints: Point[] = [
   { icon: IconTrendingDown, lead: "Decile 8 loses most: −3.7%", text: "Market income −5.0%; benefits +0.3%, lower taxes +0.7%, other +0.3%" },
-  { icon: IconScale, lead: "Taxes and benefits offset about a fifth", text: "of the market-income loss in decile 8" },
+  { icon: IconScale, lead: "In decile 8, £1 in every £5 lost comes back" },
   { icon: IconCoins, lead: "At the top, higher capital income offsets lost earnings" },
-  { icon: IconInfoCircle, lead: "Ignore decile 1", text: "Its gain disappears under another household ranking" },
+];
+
+// Figure 4.5 data: uk-ai-study results/jr16/grid.csv (seed 0, capital uplift on).
+// Rows: pay rise 0..5%; columns: job-loss rate 0..10%; values: % change in
+// average household disposable income.
+export const incomeGrid: number[][] = [
+  [2.023, 1.412, 0.879, 0.459, -0.379, -1.000, -1.437, -2.185, -2.709, -3.328, -4.108],
+  [2.532, 1.915, 1.377, 0.953, 0.107, -0.519, -0.961, -1.715, -2.245, -2.869, -3.656],
+  [3.039, 2.416, 1.873, 1.445, 0.591, -0.040, -0.487, -1.248, -1.782, -2.413, -3.203],
+  [3.544, 2.916, 2.368, 1.936, 1.074, 0.438, -0.014, -0.782, -1.321, -1.957, -2.754],
+  [4.050, 3.416, 2.863, 2.426, 1.557, 0.916, 0.459, -0.316, -0.860, -1.501, -2.306],
+  [4.554, 3.914, 3.357, 2.916, 2.038, 1.392, 0.931, 0.149, -0.401, -1.047, -1.858],
 ];
 
 // Section 4.5, Figure 4.5 (seed 0) and the paragraph on it.
@@ -232,20 +271,22 @@ export const gridPoints: Point[] = [
 
 // Section 4.2, Table 3 (OBR-sized displacement, 20 draws) and the take-up
 // paragraph of Section 4.1.
-export const absorption: Stat[] = [
-  { icon: IconScale, value: "29%", label: "of lost earnings absorbed by lower income tax and NI, and higher benefits" },
-  { icon: IconCoins, value: "1.8p", label: "of each £1 lost comes back in benefits: +3.0p of cash benefits (mostly Universal Credit), minus 1.2p of sick pay, maternity pay and childcare help that end with the job. The other 27p is tax and NI they no longer pay" },
+// Pence per £1 of earnings lost, OBR-sized run, 20 draws:
+// results/next_runs/obr_benchmark_deciles.csv: market -24.03bn, tax -6.50bn,
+// benefits +0.43bn -> 27.0p, 1.8p, rest 71.2p (absorbed 28.8%, paper 29%).
+export const poundSplit: { label: string; pence: number; text: string; color: string }[] = [
+  { label: "27p", pence: 27, text: "Less income tax and NI", color: "var(--pe-teal)" },
+  { label: "1.8p", pence: 1.8, text: "More benefits", color: "var(--pe-teal-dark)" },
+  { label: "71p", pence: 71.2, text: "Not replaced", color: "var(--pe-amber-dark)" },
 ];
+
+export const benefitNote = "Benefits: +3.0p of cash benefits (mostly Universal Credit), minus 1.2p of sick pay, maternity pay and childcare help that end with the job";
 
 export const absorptionVariants: Point[] = [
-  { icon: IconPigMoney, lead: "Many have savings", text: "42% of their families have savings above £16,000, the UC limit" },
-  { icon: IconUsers, lead: "Many have a working partner", text: "59% of the displaced" },
-  { icon: IconLifebuoy, lead: "Many entitled do not claim", text: "53% of those entitled claim UC" },
-  { icon: IconWallet, lead: "Contributory JSA only where the survey reports an award", text: "Flat £95.55 a week for 26 weeks; so the newly displaced get none" },
-];
-
-export const absorptionChips: Chip[] = [
-  { icon: IconWorld, text: "Germany and France pay earnings-related unemployment insurance; the UK does not. A stylised 50% wage insurance is on slide 23" },
+  { icon: IconPigMoney, lead: "Savings", text: "42% have family savings above £16,000, the UC limit" },
+  { icon: IconUsers, lead: "A working partner", text: "59% of the displaced" },
+  { icon: IconLifebuoy, lead: "Not claiming", text: "Only 53% of those entitled claim UC" },
+  { icon: IconWallet, lead: "No new JSA", text: "Contributory JSA only where the survey reports an award" },
 ];
 
 // Table 4 (tab:incidence), 50 paired draws, means ± s.d.
@@ -264,6 +305,19 @@ export const incidenceRows: {
   { rule: "Exposure-proportional", text: "central case", cost: "7.3", sd: "1.9", bhc: "+2.40", ahc: "+2.57", gini: "+1.76" },
   { rule: "Expertise compression", text: "high earners in the more exposed groups twice as likely", cost: "11.3", sd: "2.6", bhc: "+2.65", ahc: "+2.76", gini: "+1.78" },
   { rule: "Top-loaded", text: "tilted strongly to high earners (upper bound)", cost: "27.7", sd: "2.7", bhc: "+3.00", ahc: "+3.38", gini: "+1.77", stress: true },
+];
+
+// Five incidence rules (Table tab:incidence, Figure incidence_families).
+// cost, poverty: 50-run means (and s.d.) from uk-ai-study results/robustness/incidence_draws_five.csv.
+// deciles: share of each HBAI decile displaced, one run (seed 0), results/incidence/<rule>.json;
+// decile 1 is left out of the chart (it depends on the household ranking).
+// Colours: validated categorical set (dataviz validator, light, all checks pass).
+export const incidenceChart: { key: string; name: string; text: string; color: string; cost: number; costSd: number; poverty: number; povertySd: number; deciles: number[] }[] = [
+  { key: "uniform", name: "Uniform", text: "Everyone equally likely", color: "#4C78C8", cost: 1.95, costSd: 1.96, poverty: 2.52, povertySd: 0.22, deciles: [1.18, 1.33, 2.57, 2.18, 2.35, 3.27, 4.26, 4.55, 5.08, 5.72] },
+  { key: "junior", name: "Junior-concentrated", text: "Under-25s more likely", color: "#E08A2E", cost: 7.05, costSd: 1.63, poverty: 2.43, povertySd: 0.23, deciles: [0.76, 1.10, 1.32, 1.52, 2.50, 3.33, 3.75, 5.04, 3.91, 5.64] },
+  { key: "exposure", name: "Exposure-proportional", text: "Most exposed jobs (central case)", color: "#109A92", cost: 7.34, costSd: 1.91, poverty: 2.40, povertySd: 0.21, deciles: [0.50, 1.13, 1.07, 1.27, 1.73, 2.64, 2.88, 5.21, 6.13, 5.67] },
+  { key: "compression", name: "Expertise compression", text: "Exposed high earners twice as likely", color: "#8F62CF", cost: 11.28, costSd: 2.59, poverty: 2.65, povertySd: 0.21, deciles: [0.89, 1.74, 1.76, 1.92, 2.06, 3.43, 3.03, 4.03, 4.21, 6.00] },
+  { key: "klein_top_loaded", name: "Top-loaded", text: "Strongly tilted to high earners", color: "#D04F7E", cost: 27.66, costSd: 2.73, poverty: 3.00, povertySd: 0.27, deciles: [0.19, 0.47, 0.74, 0.81, 1.80, 2.58, 4.09, 4.85, 5.46, 8.40] },
 ];
 
 export const incidenceRules: Point[] = [
@@ -323,7 +377,6 @@ export const closure = {
 };
 
 export const closurePoints: Point[] = [
-  { icon: IconCoins, lead: "The central case adds £12.6bn more dividends", text: "than the lost wage bill could fund" },
   { icon: IconWorld, lead: "The rest goes abroad or to pension funds", text: "Not taxed in this account" },
   { icon: IconAlertTriangle, lead: "Static accounting", text: "No profit shifting; public-sector pay cannot become profit" },
 ];
@@ -343,13 +396,13 @@ export const policyPoints: Point[] = [
 
 // Slide 26: three short findings, then where the work goes next.
 export const takeaways: { icon: Icon; title: string; text: string }[] = [
-  { icon: IconUsers, title: "Who loses the job sets the cost", text: "£1.9bn to £11.3bn across four rules; poverty rises by a similar amount under each" },
+  { icon: IconUsers, title: "Who loses the job sets the cost", text: "£1.9bn to £11.3bn across four rules (£27.7bn top-loaded); poverty rises by a similar amount under each" },
   { icon: IconArrowsSplit, title: "Wage cuts: higher cost, less poverty", text: "£19.1bn and +0.3 points, against £7.2bn and +2.4 points for job loss" },
   { icon: IconTrendingUp, title: "The overall cost rests on assumptions", text: "Time out of work, pay of those who stay, and where the lost wages go" },
 ];
 
 export const nextSteps: Point[] = [
-  { icon: IconWorld, lead: "A possible extension: Germany and France", text: "The method and open code carry over; it would need household data with incomes and occupations, and each country's tax and benefit rules" },
+  { icon: IconWorld, lead: "A possible extension: Germany and France", text: "Same method and code; needs each country's household data and tax-benefit rules" },
   { icon: IconTarget, lead: "Refine the UK study", text: "More detailed occupations, realistic time out of work, and every benefit the displaced can claim" },
   { icon: IconSchool, lead: "Hiring and retraining", text: "Fewer jobs for young people starting out; what retraining support would cost" },
 ];
@@ -470,8 +523,9 @@ export const futureLines: Point[] = [
 ];
 
 export const directionPoints: Point[] = [
-  { icon: IconChartBar, lead: "The whole economy, over time", text: "A macro model (OG-UK) with full employment: AI lowers pay growth; there is no job loss in that model" },
+  { icon: IconChartBar, lead: "The whole economy, over time", text: "A general equilibrium, overlapping-generations model of the UK: AI slows pay growth" },
   { icon: IconNetwork, lead: "Firms and production networks", text: "Firm microsimulation, linked to households" },
+  { icon: IconTrendingUp, lead: "Firms over time (in development)", text: "We are building a dynamic microsimulation of firms" },
   { icon: IconPlayerPause, lead: "If the US slows AI development", text: "What a slower pace would mean for UK revenue, jobs and firms" },
 ];
 
@@ -509,15 +563,19 @@ export const indexPoints: Point[] = [
 
 // Section 3.1.
 export const exposureBuild: { icon: Icon; title: string; text: string }[] = [
-  { icon: IconChartBar, title: "How much of the job can AI do?", text: "Compare what AI can do with the abilities each job needs (Felten et al. 2021, US job data)" },
-  { icon: IconArrowsSplit, title: "Does AI help or replace the worker?", text: "Where AI mostly helps, for example in jobs that need judgement or dealing with people, the score is scaled back (Pizzinelli et al. 2023)" },
-  { icon: IconDatabase, title: "One score for each UK group", text: "Mapped to nine UK occupation groups and ranked from most to least exposed" },
+  { icon: IconChartBar, title: "How much of the job can AI do?", text: "AI abilities against the abilities each job needs (Felten et al. 2021)" },
+  { icon: IconArrowsSplit, title: "Does AI help or replace?", text: "Scaled back where AI mostly helps the worker (Pizzinelli et al. 2023)" },
+  { icon: IconDatabase, title: "Rank the nine UK groups", text: "Higher score, higher job-loss rate (slide 5). Everyone in a group gets the same score" },
 ];
 
-export const exposureNotes: Point[] = [
-  { icon: IconChartBar, lead: "Higher score, more job loss", text: "Each group's job-loss rate follows its score (slide 5)" },
-  { icon: IconTarget, lead: "Least exposed group: no job loss", text: "Elementary occupations are set to zero (our assumption)" },
-  { icon: IconUsersGroup, lead: "Same score within a group", text: "Everyone in a group gets the same score: nine groups only" },
+// Worked example from uk_soc2020_major_group_ai_exposure.csv (Felten AIOE,
+// theta, C-AIOE) and Table 1 rates. Admin 0.91 vs managers 0.90 on AIOE;
+// theta 0.54 vs 0.67 (highest); C-AIOE ranks admin 1st, managers 2nd,
+// elementary 9th.
+export const exposureExample: { group: string; can: string; helps: string; result: string }[] = [
+  { group: "Administrative and secretarial", can: "A lot", helps: "Mostly replaces: score kept", result: "1st of 9: 10.3% job loss" },
+  { group: "Managers, directors, senior officials", can: "A lot (about the same)", helps: "Mostly helps: score scaled back", result: "2nd of 9: 9.4% job loss" },
+  { group: "Elementary (e.g. cleaners)", can: "Least of all groups", helps: "Little change", result: "9th of 9: no job loss (our assumption)" },
 ];
 
 // Section 3.4 (Microcosm) and 3.5 (draws).

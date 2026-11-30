@@ -146,7 +146,10 @@ baseline employees; paid to survivors only, their mean uplift runs 2.56–2.74
 per cent by decile. Doorley et al.'s Irish inputs: 7 per cent displaced, 2.6
 per cent survivor wage rise, interest and dividends up 39.8 per cent (the
 return on capital up 0.4 points from 1.005 per cent; read it as a 39.8 per
-cent uplift). Name what is left out. The newly displaced get UC only if
+cent uplift). If asked why +40 per cent: it is large only because the
+starting return is low; from 4 per cent the same 0.4-point rise would be
++10 per cent. Name what is left out. No redundancy pay and no spell
+length: the displaced are out of work for the whole year (a model limit). The newly displaced get UC only if
 their benefit unit (adult, any partner and children, assessed together)
 is simulated as a claimant. Job losses allocated by employment times shifted
 exposure; survivor wages rise in proportion to complementarity; capital
@@ -164,9 +167,10 @@ interval.
 **13. Central case.** 2.04 million displaced, £7.3bn a year, poverty +2.4
 points, Gini +1.8. The £7.3bn nets £42.5bn of displacement cost against
 about £18bn from each offsetting channel, so the sign depends on the offset
-assumptions. If asked why the chart says 7.2: the channel split needs extra runs, so it uses 20 of the 50 runs, whose average is £7.2bn; the bars add to 7.1 because the channels interact by about £0.1bn. Read the qualifier line: the cost and the poverty rise both assume a
+assumptions. If asked why the chart says 7.2: the channel split needs extra runs, so it uses 20 of the 50 runs, whose average is £7.2bn; the bars add to 7.1 because the channels interact by about £0.1bn. Say (no longer on the slide): the cost and the poverty rise both assume a
 full year out of work, and shorter spells lower both (the cost breaks
-even at 9.5 months or less); +0.82
+even at 9.5 months or less). Also say the cost leaves out corporation tax,
+VAT and the £26.6bn pay bill of displaced public-sector staff; +0.82
 on the relative line; +1.99 with full take-up and JSA. Then say: "In a
 provisional rerun with shorter spells out of work, a different treatment
 of capital income and other changes, we estimate a much lower cost and a
@@ -174,9 +178,12 @@ much smaller rise in poverty." If you mention the 9.5-month break-even,
 say it comes from varying spell length alone, so it does not preview the rerun.
 If pressed for figures, see "If pressed for revised figures" below.
 
-**14. By decile.** 0.78 per cent of the bottom decile against 5.57 per
-cent of the top move into unemployment, mostly because that is where
-employees are. Women are 53 per cent of the displaced. Losses peak in the upper-middle deciles; on this
+**14. By decile.** 1.31 per cent of the second decile against 5.57 per
+cent of the top move into unemployment (decile 1 is left blank on slides
+14 and 15 because it depends on how households are ranked; the paper's
+figure for it is 0.78 per cent), mostly because that is where
+employees are. Giving every employee an equal chance of losing the job
+gives a similar pattern. Women are 53 per cent of the displaced. Losses peak in the upper-middle deciles; on this
 draw decile 8 loses 3.7 per cent of disposable income, 2.9 per cent over
 20 draws, and which of deciles 6–9 loses most depends on the ranking. Ignore decile 1: its gain reverses
 under another household ranking.
@@ -194,7 +201,11 @@ households are ranked; don't read much into it.
 **16. Absorption.** Job loss alone, OBR-sized. Tax and benefits absorb 29
 per cent: 1.8p per pound lost from higher benefits in total (3.0p in
 cash benefits alone; 8.7p with full take-up and JSA), and the rest from
-lower income tax and NI. The model pays new-style JSA only where the
+lower income tax and NI. The slide's "71p not replaced" is on that same
+tax-benefit basis; counting lost pension contributions too, households
+bear 66p (paper). Germany and France pay earnings-related unemployment
+insurance and the UK does not; slide 23 tests a 50% wage insurance.
+The model pays new-style JSA only where the
 survey reports an award, so the newly displaced get none. If the 27
 November PDF is on screen, correct it aloud: its "3p … lower taxes do the
 rest" mixes bases (3p is cash benefits only; on the 29 per cent basis it is
@@ -236,7 +247,11 @@ cent, the result runs from a £0.9bn gain to a £14.4bn cost. The range runs
 from half the fall becoming profit, half of it UK-owned (£14.4bn cost), to
 all of it becoming UK-owned profit (£0.9bn gain); the cells between are
 £12.1bn and £3.6bn. This is where
-the tax-base question for this audience sits.
+the tax-base question for this audience sits. On the first point: the
+central case assumes savings income rises ~40%, adding £38.2bn of dividends;
+even if every lost pound became profit paid to UK households, the lost
+wages would fund only £25.6bn. So £12.6bn of the central dividend gain has
+no source in the shock, and its tax lowers the £7.3bn, which may be too low.
 
 **23. Policy.** Three stylised responses, compared on cost and poverty only.
 The slide names the reforms without codes; the paper calls them R1 (wage insurance), R2 (UC allowance +20%) and R3 (no benefit cap, lower taper). R1 replaces 50 per cent of lost earnings (capped at £15,000): poverty −1.89
@@ -277,7 +292,7 @@ unemployment) asking a different question, so its slower pay growth
 not a cut) and this paper's 7 per cent job loss are not two answers to one question. Say the dashboard results are preliminary and not yet published.
 
 **26. Thank you.** Leave this up for the discussion. Two QR codes: the
-paper PDF in the uk-ai-study repository (github.com/PolicyEngine/uk-ai-study, paper/main.pdf) and my LinkedIn. SSRN still has the older version (£17.7bn, 1.87 points), so point people to the repo. If the 27 November PDF is on screen, its QR code opens SSRN: say the current paper is in the repo.
+paper on SSRN (abstract 7174479, revised with the 2027–28 version) and my LinkedIn. The PDF is also in the uk-ai-study repository (github.com/PolicyEngine/uk-ai-study, paper/main.pdf).
 
 ## If asked about other exposure scores (not on the slides)
 
