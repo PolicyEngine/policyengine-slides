@@ -518,14 +518,14 @@ export const whoWeAre = {
   government: [
     {
       icon: IconBuildingEstate,
-      name: "10 Downing Street", logo: { src: "/logos/orgs/10-downing-street.png" },
+      name: "10 Downing Street",
       source: sources.no10,
-      caption: "Its data science team and our co-founder built 10ds-microsim on it (experimental)",
+      caption: "10 Downing Street uses PolicyEngine",
     },
     { icon: IconBuildingBank, name: "HM Treasury", source: sources.hmt, caption: "Piloted it; not deployed (record of Dec 2024)" },
     {
       icon: IconBuildingMonument,
-      name: "House of Lords", logo: { src: "/logos/orgs/house-of-lords.svg" },
+      name: "House of Lords",
       source: sources.hansard,
       caption: "A debate cited Commons Library research using it (Feb 2026)",
     },
@@ -553,8 +553,6 @@ export const whoWeAre = {
     { name: "UBILabs", logo: { src: "/logos/orgs/ubilabs.png" } },
     { name: "Digital Public Goods Alliance", logo: { src: "/logos/orgs/dpga.svg" } },
     { name: "Citizens’ Economic Council", logo: { src: "/logos/orgs/cec.svg" } },
-    { name: "Green Party", logo: { src: "/logos/orgs/gpew.png" } },
-    { name: "Liberal Party", logo: { src: "/logos/orgs/liberal-party.png" } },
   ] as WhoOther[],
 };
 
@@ -1575,10 +1573,10 @@ const byLabel = (rows: CompareRow[], label: string) => rows.find((row) => row.la
 export const compareRows: CompareRow[] = [
   { icon: byLabel(dataCompare, "Base survey"), label: "Base survey", cells: ["FRS 2024–25", "FRS and HBAI 2024–25", "FRS 2024–25, since June 2026"], step: 1 },
   { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI incomes added", "HBAI incomes", "Optional HBAI extension"], step: 1 },
-  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Drawn at build, to DWP and HMRC", "Calibrated to DWP and HMRC", "Official rates, editable"], step: 1 },
-  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Fitted to 1,536 official targets", "RF reweights projection years", "FRS grossing weights"], step: 1 },
-  { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Open source (AGPL, MIT)", "Licensed for a fee", "Free (EUPL; CC BY-NC-ND)"], step: 1 },
-  { icon: byLabel(rulesCompare, "Behaviour"), label: "Behaviour", cells: ["Two responses on by default", "Static", "Static; add-on available"], step: 1 },
+  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Drawn at build, to DWP and HMRC", "Calibrated to DWP and HMRC (Scottish Government, 2018)", "Official rates, editable"], step: 1 },
+  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Fitted to 1,536 official targets", "RF reweights projection years (LSO 2026)", "FRS grossing weights; HBAI weights in the HBAI extension"], step: 1 },
+  { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Open source (AGPL, MIT)", "Licensed for a fee (CeMPA WP 7/21, 2021)", "Free (EUPL; CC BY-NC-ND)"], step: 1 },
+  { icon: byLabel(rulesCompare, "Behaviour"), label: "Behaviour", cells: ["Two responses on by default", "Static (Fraser of Allander, 2025)", "Static; add-on available"], step: 1 },
 ];
 export const compareShortHeads = ["PolicyEngine UK", "IPPR model, as RF uses it", "UKMOD"];
 
@@ -1818,14 +1816,17 @@ export const routesFoot =
 // What PolicyEngine can offer RF: each line is something that exists
 // today or is open work in our repositories; no prices, dates or
 // commitments. Training follows grant 1's listed areas (Nuffield page).
-export const offers: TileItem[] = [
+export const offersNow: TileItem[] = [
   { icon: IconLockOpen, title: "Open model and code", text: "Rules, data pipeline and tests, all public" },
-  { icon: IconDatabase, title: "Microcosm UK data", text: "Access by token, on terms to agree" },
   { icon: IconBrandPython, title: "Python and AI tools", text: "policyengine.py; a Claude Code plugin" },
-  { icon: IconPuzzle, title: "New features", text: "Scoped with RF, built in the open" },
-  { icon: IconSchool, title: "Getting started", text: "Walk-throughs for RF’s analysts" },
-  { icon: IconGitCompare, title: "Joint checks", text: "One RF result reproduced and reconciled" },
   { icon: IconChartBar, title: "Dashboards", text: "Budgets by constituency, age and income" },
+  { icon: IconDatabase, title: "Microcosm UK data", text: "Full access with UK Data Service access" },
+];
+
+export const offersScoped: TileItem[] = [
+  { icon: IconPuzzle, title: "New features", text: "Built in the open" },
+  { icon: IconSchool, title: "Walk-throughs", text: "For RF’s analysts" },
+  { icon: IconGitCompare, title: "Joint checks", text: "One RF result reproduced and investigated" },
   { icon: IconMessageChatbot, title: "Direct support", text: "Questions answered by the team" },
 ];
 
@@ -1842,7 +1843,7 @@ export const adaptGroups: StatusGroup[] = [
     ],
   },
   {
-    tag: tag("Build together", "caution"),
+    tag: tag("Could work on together", "caution"),
     items: [
       { icon: IconScale, title: "Future-year weights", text: "Today one year, 2025" },
       { icon: IconHeartHandshake, title: "Take-up per run", text: "Today drawn at build" },
@@ -1872,7 +1873,7 @@ export const options = [
     icon: IconArrowsSplit,
     title: "B. Analyses together",
     rows: [
-      { label: "What it is", text: "RF specifies an analysis; PolicyEngine runs it and returns tables and code" },
+      { label: "What it is", text: "RF specifies an analysis; PolicyEngine could run it and return tables and code" },
       { label: "What it needs", text: "A specification, and time to review the results" },
     ],
   },
@@ -1901,7 +1902,7 @@ export const optionsFoot =
 export const pilotFlow = [
   { icon: IconTargetArrow, title: "Choose", text: "One RF chart" },
   { icon: IconRefresh, title: "Reproduce", text: "Same measures and year" },
-  { icon: IconArrowsSplit, title: "Reconcile", text: "Explain each difference" },
+  { icon: IconArrowsSplit, title: "Reconcile", text: "Investigate differences" },
   { icon: IconBook, title: "Decide", text: "What it would take" },
 ];
 
@@ -1931,7 +1932,7 @@ export const pilotCandidates = [
   {
     icon: IconReceiptTax,
     title: "Candidate 1: Spread thin, Fig 8",
-    text: "Agree the list of measures first: the headlines differ in scope. Show deciles as well: about 375 effective households per vigintile",
+    text: "Agree the list of measures first: the headlines differ in scope. Show deciles as well",
   },
   { icon: IconBolt, title: "Candidate 2, smaller: Billing me softly", text: "Already encoded; add the non-take-up method" },
 ];
@@ -1942,7 +1943,6 @@ export const questions = [
   { icon: IconTargetArrow, text: "Which analysis is most worth trying first?" },
   { icon: IconArrowsSplit, text: "Which projection steps would stay in RF’s own code?" },
   { icon: IconCircleCheck, text: "What would RF need to see to trust the results?" },
-  { icon: IconDatabase, text: "How could RF hold FRS-derived data such as Microcosm UK?" },
   { icon: IconUsers, text: "Who at RF would use it, and what support would help?" },
 ];
 

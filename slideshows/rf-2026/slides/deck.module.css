@@ -3383,3 +3383,16 @@
   color: var(--pe-dark);
   font-weight: 500;
 }
+
+/* Slide 13: offers in two groups, each under its tag. */
+.offerGroups {
+  display: grid;
+  gap: calc(var(--u) * 1.8);
+}
+.offerGroups section {
+  border-top: 1px solid var(--line);
+  padding-top: calc(var(--u) * 0.9);
+}
+.offerGroups .tile {
+  align-items: flex-start;
+}

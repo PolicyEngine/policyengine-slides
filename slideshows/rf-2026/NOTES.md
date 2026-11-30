@@ -5,13 +5,14 @@
 2, 3, 4, 8, 12, 13, 14, 16 and 17. Seven are passed without stopping: 5, 6,
 7, 9, 10, 11 and 15. Slide 18 closes; slide 19 is shown only if asked.
 
-Working together (slides 12 to 16) is the heart of the talk and takes 6:15
-of it. Spoken time is 9:15; passing the reference slides adds about 30
-seconds, so discussion opens by 9:45. Checkpoints, on arriving: slide 4 at
-1:05, slide 8 at 1:55, slide 12 at 3:05, slide 13 at 4:35, slide 14 at
-6:05, slide 16 at 8:25, slide 17 at 9:25. The live look at slide 9 is
-optional and not in these times: up to a minute keeps the talk inside 12
-minutes; add what you take to every later checkpoint.
+Slide 3 now carries the Nuffield work and ends by asking RF how it uses the
+IPPR model; slides 12 and 14 then follow RF's answer. Working together
+(slides 12 to 16) takes 6:15. Spoken time is about 10:00; passing the
+reference slides adds about 30 seconds. Checkpoints, on arriving: slide 4
+at 1:50, slide 8 at 2:40, slide 12 at 3:50, slide 13 at 5:20, slide 14 at
+6:50, slide 16 at 9:10, slide 17 at 10:10. If RF's answer on slide 3 runs
+long, pass slides 4 and 8 with a sentence each. The live look at slide 9 is
+optional and not in these times.
 
 Use the arrow key, not the mouse: a click anywhere on a slide moves on one
 step. Slides 9 and 11 hold live pages, where a click inside the frame goes
@@ -66,18 +67,34 @@ One sentence on the four parts: the model and its data, then how we could
 work together, then questions. One sentence on the word on screen:
 Microcosm is PolicyEngine's household file, built from the FRS.
 
-### 3. Who we are (spoken, 30 seconds)
+### 3. Who we are (spoken, 1 minute 15)
 
 "We are a non-profit, funded in the UK by the Nuffield Foundation. The
 models are open source. They have been used in government and Parliament,
-and in published research." Do not read the cards. The bottom row of logos
+and in published research." Do not read the cards.
+
+Then the Nuffield work, a few sentences. "The first Nuffield grant, from
+September 2024 to September 2025, funded local-area data for 650
+constituencies and 361 local authorities, childcare and public services in
+household incomes, a public scorecard that sets published Budget results
+side by side, and our AI tools. The second, from July 2026 to June 2029,
+funds Budget analysis by constituency, which you will see on slide 11,
+local Council Tax Reduction schemes and results for local journalists."
+What exists today is described; do not claim each item was finished inside
+a grant period.
+
+Then ask RF: "Before we go on, how does RF use the IPPR model today, and
+which uses matter most?" Listen, and use slides 12 and 14 to follow the
+answer. The bottom row of logos
 is other organisations in the logo strip on policyengine.org's home page;
 the site states no specific use for them, so we claim none.
 
 If asked:
 
-- 10 Downing Street: 10ds-microsim's results are described as
-  supplementary, experimental analysis.
+- 10 Downing Street: its data science team, with PolicyEngine co-founder
+  Nikhil Woodruff as a No10 Innovation Fellow, built the 10ds-microsim
+  package on PolicyEngine; its results are described as supplementary,
+  experimental analysis.
 - HM Treasury: its transparency record (17 December 2024) describes a pilot
   alongside its own model and says HMT does not currently use PolicyEngine.
   The record gives no start date, so do not quote one. The notes to slide
@@ -136,7 +153,7 @@ change is a pull request to a public repository, reviewed before it merges.
 
 ### 7. Microcosm UK 2024–25: how the household file is built (reference)
 
-The reason for two "Build together" tiles on slide 14: one calibrated year
+The reason for two "Could work on together" tiles on slide 14: one calibrated year
 and take-up drawn at build. Three choices:
 
 1. Top incomes come from the SPI 2022–23 public-use file at record level:
@@ -160,8 +177,8 @@ single-rate draw). It cannot be set per run.
 The costs: an effective sample size of about 7,500 from 78,450 records; the
 SPI copies' industry is imputed; the targets are for 2025. The build has
 57 source stages, each survey file pinned by SHA-256. The records are not
-public: access is by token, and how RF could hold them is to be agreed
-(question 5 on slide 17). Slide 19 sets this beside the IPPR model and
+public: we offer full access to Microcosm UK to anyone with UK Data Service
+access, by token. Slide 19 sets this beside the IPPR model and
 UKMOD.
 
 ### 8. Calibration: weights fitted to official statistics (spoken, 55 seconds)
@@ -307,8 +324,8 @@ tiles. Pick four:
 
 - Open model and code. Rules, data pipeline and tests are public; changes
   go through public pull requests.
-- Microcosm UK data, by token. The records are FRS-derived and not public.
-  How RF could hold them is to be agreed: question 5 on slide 17.
+- Microcosm UK data. The records are FRS-derived and not public; we offer
+  full access to anyone with UK Data Service access, by token.
 - New features, scoped with RF and built in the open. The next slide lists
   the candidates.
 - Joint checks. One RF result reproduced and reconciled: slide 16.
@@ -317,13 +334,12 @@ The others, a word each: Python and AI tools (policyengine.py; a Claude
 Code plugin), walk-throughs for analysts new to the model, the dashboards
 (slide 11) and direct support from the team.
 
-Four tiles exist today (code, tools, dashboards, the data). The rest is
-what we would do with RF, in a form to agree. Give no price, date or
-commitment.
+The top row is available now; the bottom row is what we would scope with
+RF. Give no price, date or commitment.
 
 ### 14. Adapting PolicyEngine to RF's projections (spoken, 2 minutes 15)
 
-"For RF's projections: what is ready, what we would build together, and
+"For RF's projections: what is ready, what we would could work on together, and
 what could stay with RF. This is our reading of your method, mainly from
 Annex 1 of the Living Standards Outlook 2026, with Spread thin for the
 Budget charts. Please correct us."
@@ -332,7 +348,7 @@ Ready now, one breath: OBR uprating to 2031–32, VAT and fuel duty, the four
 HBAI poverty measures and deciles, and the benefit rules, including the LHA
 freeze.
 
-Build together, the four that matter. Take them in this order:
+Could work on together, the four that matter. Take them in this order:
 
 1. Future-year weights. PolicyEngine fits its weights to one year, 2025. It
    uprates incomes with OBR growth rates. It does not reweight to projected
@@ -345,7 +361,7 @@ Build together, the four that matter. Take them in this order:
 4. Poverty closer to HBAI. Poverty on the fitted file runs below HBAI's.
    The figures were on slide 8; do not repeat them.
 
-Say what "build together" means and no more: open work in our repositories,
+Say what "could work on together" means and no more: open work in our repositories,
 shaped by what RF needs. No dates.
 
 Could stay with RF: anchoring modelled growth to outturn, which could also be
@@ -496,7 +512,7 @@ policyengine-app-v2 d27867f, 25 November 2026):
 
 Smaller steps are part-built and not on the slide: the minimum-wage floor,
 rents after 2025–26 and PIP caseloads beyond 2025. They would join the
-build-together list.
+work-on-together list.
 
 ### 15. An RF proposal already modelled: the targeted energy bill discount (reference)
 
@@ -539,9 +555,8 @@ Detail, for questions:
   seven measures (£3.11bn in 2026–27). The pilot would start by agreeing the
   list of measures. What it needs exists in Python: vigintiles, with RF's
   equivalised ranking passed in as a grouping, and indirect taxes on LCF
-  2024–25 spending. Thin cells: vigintiles on an effective sample of about
-  7,500 give about 375 effective households per group, so deciles would be
-  shown alongside. Two things to check first: the bottom-decile spending
+  2024–25 spending. Thin cells at vigintile level are a risk, so deciles
+  would be shown alongside. Two things to check first: the bottom-decile spending
   level (microcosm#1717) and where UC receipt sits in the income
   distribution on the current build.
 - A smaller alternative, not on the slide: Billing me softly. The proposal is already encoded (slide
@@ -561,9 +576,9 @@ Detail, for questions:
 
 Stop presenting and leave this slide up. Read question 1 aloud: "Which way
 of working suits RF: public tools, joint analyses or in-house?" The other
-five follow from the answer: which analysis to try first, which projection
+four follow from the answer: which analysis to try first, which projection
 steps stay in RF's code, what RF would need to see to trust the results,
-how RF could hold the data, and who would use it.
+and who would use it.
 
 The backup slide, the model comparison, is past "Thank you" (slide 19).
 Press on to reach it; the left arrow steps back.
@@ -747,7 +762,7 @@ Which targets do it: #1334 named three families that pull weight off low-income 
 
 If asked how many records are real FRS households: 10,000 are SPI copies, plus more copies in the four top bands; the raw FRS 2024–25 count and the number of band copies are not sourced, so say we will follow up. Every record has a positive weight. Weights are concentrated: the top 1% of records hold 24% of the weight, and the largest weight sits at the 10 times bound. On the 19 October build, calibration roughly halved the effective sample from the FRS's own weights (#1334).
 
-Precision: the effective sample of about 7,500 gives about 750 effective households per decile and 375 per vigintile. We publish no standard errors for national results; the 90% intervals are for local areas only. Say we will follow up on national intervals.
+Precision: the national effective sample is about 7,500; we have not computed it per decile or vigintile on RF's grouping. We publish no standard errors for national results; the 90% intervals are for local areas only. Say we will follow up on national intervals.
 
 ### Q3. Which benefits are simulated and which taken as reported, and what take-up rate does the file imply?
 
@@ -769,4 +784,4 @@ If asked about reproducing a result: each run records the package versions, the 
 
 Be straight on movement: builds change often (15 and 22 November), and results move with them. In microcosm#1710 a three-child-limit result moved from 336,000 to 300,000 between two builds, not yet traced. A user who needs a stable series pins one version and one build.
 
-If asked on what terms we hold and share the records: they are FRS-derived under the UK Data Service licence, kept in a private repository, reached by token; we publish tables, not records. The terms on which another organisation could hold them are not settled: that is question 5 on slide 17. Say we will follow up in writing, and do not describe the licence from memory.
+If asked on what terms we hold and share the records: they are FRS-derived under the UK Data Service licence, kept in a private repository, reached by token; we publish tables, not records. We offer full access to Microcosm UK to anyone with UK Data Service access; RF's analysts would need their own UK Data Service registration. Do not describe the licence terms from memory.

@@ -161,7 +161,7 @@ slide is shown only if asked. NOTES.md has the timings and checkpoints.
 - Slide 16 suggests one pilot: four steps, who brings what and one
   possible first chart, with no dates, prices or commitments. The smaller
   alternative, Billing me softly, is in the notes.
-- Slide 17 shows six questions and no summary. Slide 18 has links and
+- Slide 17 shows five questions and no summary. Slide 18 has links and
   contacts only.
 - Commit hashes and file pins sit in the notes, except the version labels
   on slides 5 and 15.

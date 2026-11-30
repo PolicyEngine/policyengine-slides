@@ -18,7 +18,8 @@ import {
   breakdowns,
   compareShortHeads,
   pilotRoles,
-  offers,
+  offersNow,
+  offersScoped,
   adaptGroups,
   compareRows,
   calibrationPages,
@@ -715,7 +716,7 @@ export function CalibrationDashboardSlide() {
       title="The calibration dashboard, live"
       scale={1.1}
       fill
-      subtitle="Every target and its fit, for the certified build of 22 November 2026"
+      subtitle="Every target and its fit, for the certified build of 22 November 2026; in-sample"
     >
       <Only when="live">
         <Embed href={sources.dashboard.href} title={sources.dashboard.label} zoom={0.8} />
@@ -1087,9 +1088,16 @@ export function OptionsSlide() {
 
 export function OffersSlide() {
   return (
-    <Frame section="uses" title="What PolicyEngine can bring" scale={1.4} subtitle="Whichever way RF chooses">
-      <div className={styles.offerGrid}>
-        <Tiles items={offers} count={4} />
+    <Frame section="uses" title="What PolicyEngine can bring" scale={1.3} subtitle="Whichever way RF chooses">
+      <div className={styles.offerGroups}>
+        <section>
+          <StatusTag tag={{ label: "Available now", tone: "built" }} />
+          <Tiles items={offersNow} count={4} />
+        </section>
+        <section>
+          <StatusTag tag={{ label: "To scope with RF", tone: "caution" }} />
+          <Tiles items={offersScoped} count={4} />
+        </section>
       </div>
     </Frame>
   );
@@ -1101,7 +1109,7 @@ export function AdaptSlide() {
       section="uses"
       title="Adapting PolicyEngine to RF’s projections"
       scale={1.1}
-      subtitle="What is ready, what we would build together, and what could stay with RF"
+      subtitle="What is ready, what we could work on together, and what could stay with RF"
     >
       <StatusColumns groups={adaptGroups} />
     </Frame>
@@ -1116,7 +1124,7 @@ export function PilotSlide() {
       section="uses"
       title="A suggested pilot project, together"
       scale={1.15}
-      subtitle="Reproduce one RF chart in PolicyEngine and explain the difference"
+      subtitle="Reproduce one RF chart in PolicyEngine and investigate the differences; scope and timing to agree"
     >
       <Flow steps={pilotFlow} />
       <div className={styles.pilotRoles}>
