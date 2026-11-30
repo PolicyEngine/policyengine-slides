@@ -456,7 +456,7 @@ export function WhoSlide() {
           <WhoCards users={research} count={5} />
         </section>
         <section className={styles.whoOthers}>
-          <p className={styles.rowLabel}>Also listed on policyengine.org</p>
+          <p className={styles.rowLabel}>Other users and validators</p>
           <div className={styles.whoLogos}>
             {others.map((org) => (
               <span key={org.name} className={styles.whoLogoCell}>
@@ -1064,7 +1064,7 @@ export function NuffieldSlide() {
       section="intro"
       title="Our Nuffield Foundation work"
       scale={1.1}
-      subtitle="Two grants, and what each has funded so far"
+      subtitle="Two grants: the areas each covers, and what exists today"
     >
       <div className={styles.grantCols}>
         {grantTiles.map((grant) => (

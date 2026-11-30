@@ -475,11 +475,10 @@ export const inBrief = [
 // experimental, on PolicyEngine ("no10"); HM Treasury's pilot, recorded on 17
 // December 2024, not deployed ("hmt"); a Lords debate of 24 February 2026
 // cited House of Commons Library research that used PolicyEngine
-// ("hansard"). No 10 and the House of Lords carry a logo; HM Treasury, which
-// policyengine.org does not list, has an icon. The OBR's listing of
+// ("hansard"). All three carry a neutral icon, not a logo. The OBR's listing of
 // PolicyEngine among organisations it engaged with ("obr") is left off as too
 // weak. Research cards: only organisations with a public source. The bottom
-// row is the rest of the site's UK logo strip, with no use claimed.
+// row: other organisations that have used or validated PolicyEngine.
 export type Logo = {
   name: string;
   logo?: string;
@@ -540,8 +539,9 @@ export const whoWeAre = {
     { icon: IconUsers, name: "Centre for Policy Studies", logo: { src: "/logos/orgs/centre-for-policy-studies.png" }, source: sources.cps, caption: "Family-friendly taxation, 2023" },
     { icon: IconBook, name: "Mosley and Cornforth", source: sources.niesr, caption: "LSE CFM paper, with NIESR’s NiGEM, 2023" },
   ] as WhoUser[],
-  // The other UK organisations in policyengine.org's logo list (same file);
-  // the site states no specific use for these, so the slide claims none.
+  // Other UK organisations in policyengine.org's logo list (same file) that
+  // have used or validated PolicyEngine. The Digital Public Goods Alliance is
+  // left off.
   others: [
     { name: "Social Market Foundation", logo: { src: "/logos/orgs/smf.png" } },
     { name: "Adam Smith Institute", logo: { src: "/logos/orgs/asi.png" } },
@@ -551,7 +551,6 @@ export const whoWeAre = {
     { name: "UK in a Changing Europe", logo: { src: "/logos/orgs/ukeu.svg" } },
     { name: "UBI Center", logo: { src: "/logos/orgs/ubicenter.png" } },
     { name: "UBILabs", logo: { src: "/logos/orgs/ubilabs.png" } },
-    { name: "Digital Public Goods Alliance", logo: { src: "/logos/orgs/dpga.svg" } },
     { name: "Citizens’ Economic Council", logo: { src: "/logos/orgs/cec.svg" } },
   ] as WhoOther[],
 };
@@ -1358,7 +1357,7 @@ export const energy = {
     {
       icon: IconUsers,
       title: "11.95 million recipient households",
-      text: "42% of GB households, passported or passing; income test alone 35% (RF: about 40%)",
+      text: "42% of GB households, passported or passing; income test 38% on 2024–25 incomes (RF: about 40%)",
     },
     { icon: IconCoins, title: "£2.09bn", text: "Cost in 2026–27" },
   ],
@@ -1572,10 +1571,10 @@ export const rulesCompare: CompareRow[] = [
 const byLabel = (rows: CompareRow[], label: string) => rows.find((row) => row.label === label)!.icon;
 export const compareRows: CompareRow[] = [
   { icon: byLabel(dataCompare, "Base survey"), label: "Base survey", cells: ["FRS 2024–25", "FRS and HBAI 2024–25", "FRS 2024–25, since June 2026"], step: 1 },
-  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI incomes added", "HBAI incomes", "Optional HBAI extension"], step: 1 },
-  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Drawn at build, to DWP and HMRC", "Calibrated to DWP and HMRC (Scottish Government, 2018)", "Official rates, editable"], step: 1 },
-  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Fitted to 1,536 official targets", "RF reweights projection years (LSO 2026)", "FRS grossing weights; HBAI weights in the HBAI extension"], step: 1 },
-  { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Open source (AGPL, MIT)", "Licensed for a fee (CeMPA WP 7/21, 2021)", "Free (EUPL; CC BY-NC-ND)"], step: 1 },
+  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI incomes on copies of FRS households", "HBAI incomes (DWP adjusts the richest to the SPI)", "HBAI incomes in an optional extension, recommended for cross-sections"], step: 1 },
+  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Drawn at build, to DWP and HMRC; not set per run", "Take-up model calibrated to DWP and HMRC (2018); in LSO 2026, UC 80%, Pension Credit 65% to 70%", "Official rates by claimant type, editable"], step: 1 },
+  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Fitted to 1,536 official targets; effective sample about 7,500", "RF reweights projection years (LSO 2026)", "FRS grossing weights; HBAI weights in the HBAI extension"], step: 1 },
+  { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Free, open source (AGPL, MIT)", "Licensed for a fee (CeMPA WP 7/21, 2021)", "Free, open source (EUPL); model CC BY-NC-ND"], step: 1 },
   { icon: byLabel(rulesCompare, "Behaviour"), label: "Behaviour", cells: ["Two responses on by default", "Static (Fraser of Allander, 2025)", "Static; add-on available"], step: 1 },
 ];
 export const compareShortHeads = ["PolicyEngine UK", "IPPR model, as RF uses it", "UKMOD"];
@@ -1883,6 +1882,7 @@ export const options = [
     rows: [
       { label: "What it is", text: "RF’s analysts run PolicyEngine, in Python or with an AI assistant" },
       { label: "What it needs", text: "Data access, onboarding, and the steps on slide 15" },
+      { label: "What it costs", text: "A break in RF’s published series; past figures reconciled to the new model" },
     ],
   },
 ];

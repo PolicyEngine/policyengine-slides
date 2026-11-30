@@ -18,8 +18,8 @@ is optional and not in these times.
 Use the arrow key, not the mouse: a click anywhere on a slide moves on one
 step. Slides 10 and 12 hold live pages, where a click inside the frame goes
 to the page instead, and so do the arrow keys until you click outside the
-frame. No slide builds. If time is short, cut slides 3, 5 and 9 to a
-sentence each and keep 12 to 16 whole.
+frame. No slide builds. If time is short, cut slides 3 and 5 to a sentence
+each, give only the child-poverty line on slide 9, and keep 13 to 17 whole.
 
 Years: the weights are fitted to calendar 2025 (fiscal-year sources are
 converted to 2025, 3/12 of 2024–25 plus 9/12 of 2025–26; DWP caseloads
@@ -58,7 +58,7 @@ forecast it used.
 
 ### 1. Title (spoken, 15 seconds)
 
-Thank the Resolution Foundation for the time. The deck has 19 slides: the
+Thank the Resolution Foundation for the time. The deck has 20 slides: the
 talk follows about half, and the last one is backup. What we say about
 RF's method comes from published sources; please correct us.
 
@@ -71,10 +71,10 @@ Microcosm is PolicyEngine's household file, built from the FRS.
 ### 3. Who we are (spoken, 30 seconds)
 
 "We are a non-profit, funded in the UK by the Nuffield Foundation. The
-models are open source. They have been used in government and Parliament,
-and in published research." Do not read the cards. The bottom row of logos
-is other organisations in the logo strip on policyengine.org's home page;
-the site states no specific use for them, so we claim none.
+models are open source. They have been used, trialled or cited in
+government and Parliament, and used in published research." Do not read the
+cards. The bottom row is other organisations that have used or validated
+PolicyEngine; the slide gives no specific use for each.
 
 If asked:
 
@@ -89,8 +89,8 @@ If asked:
 - House of Lords: the debate cited House of Commons Library research that
   used PolicyEngine.
 - Mosley and Cornforth (2023) is an LSE Centre for Macroeconomics paper
-  that combined PolicyEngine UK with NIESR's NiGEM model. It is not NIESR's
-  own work; NIESR's card is its UK Living Standards Review 2025.
+  that combined PolicyEngine UK with NIESR's NiGEM model; both authors
+  were at NIESR. NIESR's own card is its UK Living Standards Review 2025.
 - The OBR's annual report lists PolicyEngine among organisations it engaged
   with. That is too weak a link to show, so it is left off.
 - The Nuffield Foundation, two grants. Grant 1, £251,296, September 2024 to
@@ -104,12 +104,12 @@ If asked:
 
 ### 4. Our Nuffield Foundation work (spoken, 45 seconds)
 
-"The first Nuffield grant, from
-September 2024 to September 2025, funded local-area data for 650
-constituencies and 361 local authorities, childcare and public services in
-household incomes, a public scorecard that sets published Budget results
-side by side, and our AI tools. The second, from July 2026 to June 2029,
-funds Budget analysis by constituency, which you will see on slide 12,
+"The first Nuffield grant, from September 2024 to September 2025, covered
+local-area data, childcare and public services in household incomes,
+comparison with other models, and tools for AI. Today we have data for 650
+constituencies and 361 local authorities, a public scorecard that sets
+published Budget results side by side, and a Claude Code plugin. The
+second, from July 2026 to June 2029, funds Budget analysis by constituency, which you will see on slide 12,
 local Council Tax Reduction schemes and results for local journalists."
 What exists today is described; do not claim each item was finished inside
 a grant period.
@@ -190,8 +190,8 @@ Say first what this is not. It is how well the weights reproduce the totals
 they were fitted to. So 98.8% is not accuracy on anything else.
 
 Its value is two things. Every target and its fit is on a public page. And
-benefit caseloads the raw FRS under-records are matched: for Universal
-Credit, 18% of targets within 10% before, 97% after, in-sample.
+benefit caseloads match DWP's: for Universal Credit, 18% of targets within
+10% at the starting weights, 97% after, in-sample.
 
 Then the foot, plainly. This is the one place to give the figures. On the
 fitted file, 3.40m children are below the after-housing-costs line. HBAI
@@ -288,17 +288,18 @@ analysis.
 ### 13. Three ways to work together (spoken, 1 minute 30)
 
 The heart of the talk starts here. "Three ways to work together. They can
-be combined, and none comes with a price or a timetable today." One
+be combined, and we would agree the scope and timing of any of them
+together." One
 sentence a card:
 
 - A, use our public tools: the web app, the Budget dashboards and published
   analyses, as a second source. It needs nothing: no data access, no code.
-- B, analyses together: RF specifies an analysis; PolicyEngine runs it and
-  returns the tables and the code. It needs a specification and time to
+- B, analyses together: RF specifies an analysis; PolicyEngine could run it
+  and return the tables and the code. It needs a specification and time to
   review.
 - C, run it in-house: RF's analysts run PolicyEngine, in Python or with an
-  AI assistant. It needs data access, onboarding, and the steps on the next
-  two slides.
+  AI assistant. It needs data access, onboarding, and the steps on slide
+  15.
 
 Be even-handed on C: a change of model breaks the continuity of RF's
 published series, and past figures would need reconciling. The lighter form
@@ -342,7 +343,7 @@ RF. Give no price, date or commitment.
 
 ### 15. Adapting PolicyEngine to RF's projections (spoken, 2 minutes 15)
 
-"For RF's projections: what is ready, what we would could work on together, and
+"For RF's projections: what is ready, what we could work on together, and
 what could stay with RF. This is our reading of your method, mainly from
 Annex 1 of the Living Standards Outlook 2026, with Spread thin for the
 Budget charts. Please correct us."
@@ -534,11 +535,11 @@ the 42%.
 ### 17. A suggested pilot project, together (spoken, 1 minute)
 
 "The smallest useful step: reproduce one RF chart in PolicyEngine and
-explain the difference." Walk the four steps in a breath: choose one chart,
+investigate the differences; scope and timing are for us to agree." Walk the four steps in a breath: choose one chart,
 reproduce it with the same measures and year, reconcile, decide.
 
-The output that matters is the reconciliation, not agreement: each
-difference split into data, rules, take-up and uprating. Then the tiles. RF
+The output that matters is the reconciliation, not agreement: the
+differences traced, as far as we can, to data, rules, take-up and uprating. Then the tiles. RF
 brings the chart, its definitions and a reviewer. PolicyEngine brings the
 run, the code and a reconciliation note.
 
@@ -563,7 +564,7 @@ Detail, for questions:
   level (microcosm#1717) and where UC receipt sits in the income
   distribution on the current build.
 - A smaller alternative, not on the slide: Billing me softly. The proposal is already encoded (slide
-  15); the pilot would add the report's non-take-up method. PolicyEngine can
+  16); the pilot would add the report's non-take-up method. PolicyEngine can
   run full entitlement for Universal Credit, Pension Credit, Child Benefit,
   pension-age Housing Benefit and Council Tax Reduction, not for working-age
   Housing Benefit or legacy benefits.
@@ -602,14 +603,14 @@ UKMOD.
 
 "Three models on the same survey. These are design differences, not a
 ranking." Then one row, "Weights". PolicyEngine fits
-weights to official totals, so benefit caseloads the raw FRS under-records
-are matched, in-sample. The cost is an effective sample of about 7,500 from
+weights to official totals, so benefit caseloads match DWP's, in-sample. The cost is an effective sample of about 7,500 from
 78,450 records, and the poverty gap from slide 9. UKMOD keeps the FRS
-grossing weights, so results stay traceable to the survey. RF reweights
+grossing weights, or HBAI's weights in its HBAI extension, so results stay
+traceable to the survey; it also offers three years pooled for thin cells. RF reweights
 projection years in its own code. Leave the other five rows to read.
 
-All three inherit the FRS's under-recording of top incomes and of benefit
-receipt and handle it differently. The IPPR column is what we found
+All three inherit the FRS's thin coverage of top incomes and handle it
+differently. The IPPR column is what we found
 published; "Not found in published sources" means only that.
 
 The cells are a few words each. Fuller wording, row by row:
@@ -631,7 +632,8 @@ The cells are a few words each. Fuller wording, row by row:
 - Weights, PolicyEngine: 1,536 targets (HMRC 776, ONS 366, DWP 234, MHCLG
   82, others 78); 98.8% within 10%, in-sample. UKMOD: FRS grossing weights;
   a three-year pooled dataset (UK_2023_b2: 58,163 households, p.82) eases
-  thin cells. IPPR model: starting weights not found in published sources.
+  thin cells. IPPR model: in the Fraser of Allander's 2025 run, FRS grossing
+  weights (gross4), with each household's income calibrated to HBAI.
 - Licence and maintainer, IPPR model: from CeMPA working paper 7/21 (2021),
   written by UKMOD's developers. It says the model is "licensed to users
   for a hefty fee" and that structural reforms are commissioned from PERU

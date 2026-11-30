@@ -1,6 +1,6 @@
 # PolicyEngine UK and the Resolution Foundation's modelling, 30 November 2026
 
-19 slides at `/slides/rf-2026`, for a meeting with the Resolution
+20 slides at `/slides/rf-2026`, for a meeting with the Resolution
 Foundation. The deck is public: anyone with the link can open it, and this
 folder is public on GitHub, so everything here is written to be read
 publicly.
@@ -122,8 +122,7 @@ slide is shown only if asked. NOTES.md has the timings and checkpoints.
 - No slide builds; every slide is shown whole.
 - Slide 3 shows cards for government, Parliament and published research,
   each linked to a public source, and a row of logos for other
-  organisations in policyengine.org's home-page logo strip; the site states
-  no specific use for those, so the slide claims none.
+  organisations that have used or validated PolicyEngine.
 - One Microcosm build for every data figure; results from other builds
   carry a run label on the slide or in the notes.
 - Slide 9's figures are static (no count-up), to match the in-sample tag.
