@@ -1426,7 +1426,7 @@ export function PolicySlide() {
           </div>
         ))}
       </div>
-      <Points items={policyPoints} cols={3} />
+      <Points items={policyPoints} cols={2} />
     </Frame>
   );
 }

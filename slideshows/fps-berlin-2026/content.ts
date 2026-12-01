@@ -389,7 +389,6 @@ export const policyRows: { reform: string; text: string; cost: string; bhc: stri
 
 export const policyPoints: Point[] = [
   { icon: IconTarget, lead: "They help different people", text: "Wage insurance pays only the displaced; the other two also pay existing UC claimants" },
-  { icon: IconScale, lead: "Not a ranking", text: "Nobody changes how much they work or how fast they find a job" },
   { icon: IconReceiptTax, lead: "Wage insurance is assumed tax-free and ignored by benefits", text: "so its cost here is at the high end" },
 ];
 
