@@ -180,7 +180,8 @@ If pressed for figures, see "If pressed for revised figures" below.
 **14. By decile.** 1.31 per cent of the second decile against 5.57 per
 cent of the top move into unemployment (decile 1 is left blank on slides
 14 and 15 because it depends on how households are ranked; the paper's
-figure for it is 0.78 per cent), mostly because that is where
+figure for it is 0.78 per cent; the bars are the average of 50 runs and
+the lines the 95 per cent interval for that average), mostly because that is where
 employees are. Giving every employee an equal chance of losing the job
 gives a similar pattern. Women are 53 per cent of the displaced. Losses peak in the upper-middle deciles; on this
 draw decile 8 loses 3.7 per cent of disposable income, 2.9 per cent over

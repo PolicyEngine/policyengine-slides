@@ -953,7 +953,6 @@ export function TransitionSlide() {
       <div className={`${fps.split} ${fps.splitWide} ${fps.figureShort}`} style={{ alignItems: "center" }}>
         <figure className={fps.figure}>
           <TransitionChart />
-          <figcaption>Average of 50 runs; lines: 95% interval for the average. Decile 1 blank: depends on household ranking</figcaption>
         </figure>
         <div style={{ display: "grid", gap: "calc(var(--u) * 2)" }}>
           {transitionStats.map((stat, index) => (
