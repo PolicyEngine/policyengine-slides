@@ -350,7 +350,7 @@ export function ExposureSlide() {
 
 export function QuestionsSlide() {
   return (
-    <Frame section="question" title="The size of the shock leaves two questions open" subtitle="I hold the size fixed, then test five rules for who loses the job, and job loss against wage cuts" scale={1.08}>
+    <Frame section="question" title="The size of the shock leaves two questions open" subtitle="I hold the size fixed, then test five rules for who loses the job" scale={1.08}>
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={columns(2)}>
         {openQuestions.map((question, index) => (
           <div key={question.title} className={`${styles.card} ${styles.enter}`} style={enter(index)}>

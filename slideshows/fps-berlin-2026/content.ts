@@ -69,10 +69,10 @@ export type Stat = { icon: Icon; value: string; label: string };
 export type PartKey = "question" | "method" | "central" | "comparisons" | "sensitivity";
 
 export const parts: { key: PartKey; short: string; title: string; icon: Icon; agenda: string }[] = [
-  { key: "question", short: "Question", title: "The question", icon: IconTarget, agenda: "Which jobs are exposed, who loses the job, and whether it comes as job loss or wage cuts" },
+  { key: "question", short: "Question", title: "The question", icon: IconTarget, agenda: "Which jobs are exposed, and who loses the job" },
   { key: "method", short: "Method", title: "Data and method", icon: IconDatabase, agenda: "The data, the exposure score, the shock" },
   { key: "central", short: "Central case", title: "The central case", icon: IconReceiptTax, agenda: "Cost, poverty and inequality; who absorbs the loss" },
-  { key: "comparisons", short: "Who and how", title: "Who loses the job, and how", icon: IconArrowsSplit, agenda: "Five displacement rules; job loss vs wage cuts" },
+  { key: "comparisons", short: "Who loses", title: "Who loses the job", icon: IconArrowsSplit, agenda: "Five rules for who loses the job" },
   { key: "sensitivity", short: "What moves it", title: "What moves the cost, and policy", icon: IconScale, agenda: "Pay rises against job loss, where the lost wages go, three policy responses" },
 ];
 
@@ -134,10 +134,10 @@ export const openQuestions: { icon: Icon; title: string; views: Point[] }[] = [
   },
   {
     icon: IconArrowsSplit,
-    title: "How does the loss arrive?",
+    title: "Where does the lost pay go?",
     views: [
-      { icon: IconUserMinus, lead: "Job loss", text: "Fewer people lose all their earnings" },
-      { icon: IconUsersGroup, lead: "Wage cuts", text: "The same total loss, spread over many workers (Acemoglu and Restrepo 2022)" },
+      { icon: IconUserMinus, lead: "Those who lose the job", text: "Lose all their pay and pension contributions" },
+      { icon: IconUsersGroup, lead: "Those who stay", text: "May see pay rise where AI helps them" },
       { icon: IconCoins, lead: "And income shifts to capital", text: "Labour taxes shrink (Korinek and Lockwood 2026)" },
     ],
   },
@@ -396,7 +396,7 @@ export const policyPoints: Point[] = [
 // Slide 26: three short findings, then where the work goes next.
 export const takeaways: { icon: Icon; title: string; text: string }[] = [
   { icon: IconUsers, title: "Who loses the job sets the cost", text: "£1.9bn to £11.3bn across four rules (£27.7bn top-loaded); poverty rises by a similar amount under each" },
-  { icon: IconArrowsSplit, title: "Wage cuts: higher cost, less poverty", text: "£19.1bn and +0.3 points, against £7.2bn and +2.4 points for job loss" },
+  { icon: IconArrowsSplit, title: "The system cushions 29p of each £1 lost", text: "Almost all through lower tax; benefits add under 2p" },
   { icon: IconTrendingUp, title: "The overall cost rests on assumptions", text: "Time out of work, pay of those who stay, and where the lost wages go" },
 ];
 
