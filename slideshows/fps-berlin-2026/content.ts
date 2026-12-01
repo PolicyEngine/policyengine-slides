@@ -286,7 +286,6 @@ export const absorptionVariants: Point[] = [
   { icon: IconPigMoney, lead: "Savings", text: "42% have family savings above £16,000, the UC limit" },
   { icon: IconUsers, lead: "A working partner", text: "59% of the displaced" },
   { icon: IconLifebuoy, lead: "Not claiming", text: "Only 53% of those entitled claim UC" },
-  { icon: IconWallet, lead: "No new JSA", text: "Contributory JSA only where the survey reports an award" },
 ];
 
 // Table 4 (tab:incidence), 50 paired draws, means ± s.d.
