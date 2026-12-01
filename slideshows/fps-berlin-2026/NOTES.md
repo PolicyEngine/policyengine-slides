@@ -5,13 +5,13 @@ Finances", Federal Ministry of Finance, Berlin, 1–2 December 2026. 25
 minutes of presentation, then 20 minutes of open discussion.
 
 The ministry runs the deck from its own machine, so it is sent as a PDF
-by 27 November. No slide has build steps. Slide 25 embeds the live
+by 27 November. No slide has build steps. Slide 24 embeds the live
 dashboard in the browser deck; the PDF shows a screenshot (no QR code: the dashboard is not yet published).
 
 Every number on the slides is the merged paper's (PolicyEngine/uk-ai-study main at
 c42be9f, tax year 2027–28). The unmerged revision on PR #26 (calibrated
 spells, and a closed capital account built into every run) is not in the
-deck; slide 22 is the merged paper's own static closed account. If asked about spell
+deck; slide 21 is the merged paper's own static closed account. If asked about spell
 length, say it is the main revision under way. The paper's 9.5-month
 spell break-even (see "If asked how solid the £7.3bn is") varies spell
 length alone, so it does not preview the revision.
@@ -27,7 +27,7 @@ in the notes for slides 10, 15 and 16).
 
 ## Timing
 
-26 slides (five of them section dividers) in 25 minutes is under a minute each, so pace by part rather
+25 slides (five of them section dividers) in 25 minutes is under a minute each, so pace by part rather
 than by slide:
 
 | Part | Slides | Minutes | Ends by |
@@ -36,11 +36,11 @@ than by slide:
 | 1 The question | 4–6 | 2.5 | 4:00 |
 | 2 Data and method | 7–11 | 4.5 | 8:30 |
 | 3 The central case | 12–16 | 5.5 | 14:00 |
-| 4 Who and how | 17–19 | 4 | 18:00 |
-| 5 What moves it | 20–23 | 4 | 22:00 |
-| Close | 24–26 | 3 | 25:00 |
+| 4 Who loses the job | 17–18 | 3 | 17:00 |
+| 5 What moves it | 19–22 | 4.5 | 21:30 |
+| Close | 23–25 | 3.5 | 25:00 |
 
-Slides 4, 7, 12, 17 and 20 are section dividers: say the part's title and
+Slides 4, 7, 12, 17 and 19 are section dividers: say the part's title and
 move on (a few seconds each).
 
 The slides carry one headline per slide; the detail behind each is in
@@ -67,9 +67,8 @@ system absorbs, and who bears the rest.
 **2. Agenda.** A short introduction to PolicyEngine, then five parts.
 Give the three results quickly so the audience knows where it is
 going: who loses the job moves the Exchequer cost (£1.9bn to £11.3bn a year
-across four rules for the same 7 per cent); how the loss arrives sets who
-bears it (as wage cuts, poverty +0.3 points instead of +2.4, at £12bn more
-cost); and the sign rests on assumed offsets. One speculative scenario,
+across four rules for the same 7 per cent); taxes and benefits cushion
+about 29p of each £1 of lost pay; and the sign rests on assumed offsets. One speculative scenario,
 applied all at once: a scenario, not a forecast.
 
 **3. PolicyEngine.** Who we are, before the paper. A nonprofit; the rules,
@@ -97,8 +96,8 @@ from it (savings, a working partner). Job-loss rates are the central quotas, pro
 employment times exposure.
 
 **6. Two open questions.** Incidence is unsettled (exposure, expertise
-compression, juniors), and so is the margin (job loss or relative wage
-decline). I hold the size fixed and vary both.
+compression, juniors), and the lost pay goes partly to those who keep their
+jobs and partly to capital. I hold the size fixed and vary who loses the job.
 
 ## 2. Data and method
 
@@ -204,7 +203,7 @@ cash benefits alone; 8.7p with full take-up and JSA), and the rest from
 lower income tax and NI. The slide's "71p not replaced" is on that same
 tax-benefit basis; counting lost pension contributions too, households
 bear 66p (paper). Germany and France pay earnings-related unemployment
-insurance and the UK does not; slide 23 tests a 50% wage insurance.
+insurance and the UK does not; slide 22 tests a 50% wage insurance.
 The model pays new-style JSA only where the
 survey reports an award, so the newly displaced get none. If the 27
 November PDF is on screen, correct it aloud: its "3p … lower taxes do the
@@ -216,32 +215,25 @@ in the US, but they assume full take-up and add people like the existing
 unemployed, so the numbers are not comparable. If asked about the OBR benchmark: £10.2bn against the OBR's £9bn, close only because
 the lines offset: more lost receipts, less welfare.
 
-## 4. Who loses the job, and how
+## 4. Who loses the job
 
-**17. Section: Who loses the job, and how.** Divider; name the part and move on.
+**17. Section: Who loses the job.** Divider; name the part and move on.
 
 **18. Five rules.** Cost runs from £1.9bn to £11.3bn (£27.7bn under the
 top-loaded rule) and tracks the earnings of those displaced. Poverty varies
 much less; the uniform-versus-exposure gap fails a 2,000-draw check. Every rule displaces more in the upper half. Ten seconds.
 
-**19. Margin.** Same gross loss: job loss £7.18bn and +2.38
-points; wage cuts £19.13bn and +0.28 points (channels on in both). Without
-the channels, +2.88 against +0.92. Per pound, 42p against 55p. Why: wage
-cuts remove pounds at the margin; job loss removes whole earnings and
-concentrates the loss. A result for this shock, not a property of the UK
-system; shorter spells narrow the cost gap.
-
 ## 5. What moves the cost, and policy
 
-**20. Section: What moves the cost, and policy.** Divider; name the part and move on.
+**19. Section: What moves the cost, and policy.** Divider; name the part and move on.
 
-**21. Pay rise against job loss.** One draw, capital shock on, central
+**20. Pay rise against job loss.** One draw, capital shock on, central
 rule. At 7 per cent job loss, average household disposable income falls
 with pay rises up to 4 per cent (−0.32 per cent) and rises at 5 per cent
 (+0.15). With no pay rise, it already falls at 4 per cent job loss
 (−0.38). The pay assumption drives living standards as well as the budget.
 
-**22. Closure.** The capital uplift is not tied to the labour shock. If a
+**21. Closure.** The capital uplift is not tied to the labour shock. If a
 share of the £68.3bn net labour-income fall becomes profit taxed at 25 per
 cent, the result runs from a £0.9bn gain to a £14.4bn cost. The range runs
 from half the fall becoming profit, half of it UK-owned (£14.4bn cost), to
@@ -253,7 +245,7 @@ even if every lost pound became profit paid to UK households, the lost
 wages would fund only £25.6bn. So £12.6bn of the central dividend gain has
 no source in the shock, and its tax lowers the £7.3bn, which may be too low.
 
-**23. Policy.** Three stylised responses, compared on cost and poverty only.
+**22. Policy.** Three stylised responses, compared on cost and poverty only.
 The slide names the reforms without codes; the paper calls them R1 (wage insurance), R2 (UC allowance +20%) and R3 (no benefit cap, lower taper). R1 replaces 50 per cent of lost earnings (capped at £15,000): poverty −1.89
 points at £26.9bn, £14.3bn per point; R2 and R3 cost £8.6bn and £6.7bn per
 point. They aim at different things: R1 replaces earnings for the
@@ -263,10 +255,10 @@ reaches deciles 8–10; R2 and R3 place 77 and 73 per cent in deciles 1–5.
 
 ## Close
 
-**24. Conclusions and next steps.** Three findings, quickly: who
+**23. Conclusions and next steps.** Three findings, quickly: who
 loses the job drives the budget cost (£1.9bn to £11.3bn across four rules)
-while poverty moves far less; job loss raises poverty far more than wage
-cuts of the same size (+2.4 against +0.3 points); and whether the state
+while poverty moves far less; taxes and benefits cushion 29p of each £1 of
+lost pay, almost all through lower tax; and whether the state
 loses at all depends on where the lost wages go (a £0.9bn gain to a
 £14.4bn cost). Say it is a scenario, not a forecast. Then where next.
 Present Germany and France as a possible extension, not an offer: the method and
@@ -280,7 +272,7 @@ take-up for the newly displaced. Hiring and retraining: the entry margin
 for young workers (Brynjolfsson et al. 2026) and the cost of retraining
 (Hyman et al. 2025).
 
-**25. Beyond this research (with the live dashboard).** Not results: directions for the same tools. The
+**24. Beyond this research (with the live dashboard).** Not results: directions for the same tools. The
 macro model next to this study; firms and production networks linked to
 households; what a slower US pace of AI development would mean for
 government, people and firms. Name them quickly. PolicyEngine's dashboard "AI and the
@@ -291,7 +283,7 @@ unemployment) asking a different question, so its slower pay growth
 (−1.27 per cent by 2030 against the OBR's forecast path: slower growth,
 not a cut) and this paper's 7 per cent job loss are not two answers to one question. Say the dashboard results are preliminary and not yet published.
 
-**26. Thank you.** Leave this up for the discussion. Two QR codes: the
+**25. Thank you.** Leave this up for the discussion. Two QR codes: the
 paper on SSRN (abstract 7174479, revised with the 2027–28 version) and my LinkedIn. The PDF is also in the uk-ai-study repository (github.com/PolicyEngine/uk-ai-study, paper/main.pdf).
 
 ## If asked about other exposure scores (not on the slides)
@@ -312,7 +304,7 @@ the fitted cost-count line.
    Irish calibration; the same 0.4 points on a 4 per cent base is a 10 per
    cent uplift. With 10 per cent the cost is £20.6bn, with 20 per cent
    £16.2bn, with the uplift on dividends only £11.0bn (20 draws). That is
-   why slide 22 replaces the uplift with an explicit account.
+   why slide 21 replaces the uplift with an explicit account.
 2. **"Dolls et al. find unemployment shocks absorbed more than income
    shocks; you find the reverse."** For this shock the job losses fall on
    above-average earners with capital, working partners and owned homes,
