@@ -70,9 +70,8 @@ bun run export <id> [output.pdf] [--url <origin>]  # Export slideshow to PDF (he
 
 ## Private slideshows
 
-- Set `private: true` in a slideshow's `config.ts` to require a password before viewing
-- Set the `NEXT_PUBLIC_PRIVATE_PASSWORD` env var (in Vercel and locally) to define the password
-- Private decks show a "Private" badge on the home page card grid
+- `private: true` in a slideshow's `config.ts` puts a password prompt in front of the deck and a "Private" badge on its home page card. The password comes from the `NEXT_PUBLIC_PRIVATE_PASSWORD` env var (set in Vercel and locally).
+- The prompt hides nothing. It runs in the browser, Next.js builds `NEXT_PUBLIC_` variables into the JavaScript it serves, the deck's text ships in the same bundle, and this repository is public. Treat every deck on main as public, and keep anything that must stay private out of this repository.
 
 ## Hosting and basePath
 
