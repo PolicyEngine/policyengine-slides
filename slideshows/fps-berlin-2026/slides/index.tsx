@@ -249,7 +249,7 @@ export function TitleSlide() {
 
 export function AgendaSlide() {
   return (
-    <Frame title="Agenda" subtitle="25 minutes, then discussion" scale={1.05}>
+    <Frame title="Agenda" scale={1.05}>
       <div className={fps.agenda}>
         <div className={`${fps.agendaRow} ${styles.enter}`} style={enter(0)}>
           <span className={fps.agendaNum} />
