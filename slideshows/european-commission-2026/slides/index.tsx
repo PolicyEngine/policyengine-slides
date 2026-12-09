@@ -535,15 +535,15 @@ export function SupportSlide() {
   return (
     <Frame
       kicker={step(2, "Build the support")}
-      title="A spine survey, added records and donor sources"
-      subtitle="The spine survey's households form the file. Added records widen it; donor sources supply, by imputation, what the spine survey does not ask"
+      title="Spine surveys, added records and donor sources"
+      subtitle="Spine households form the file. Added records widen it; donor sources impute what the spine surveys do not ask"
       center
       sources={[links.usImputation, links.ukMethodology]}
     >
       <SupportLanes />
       <p className={styles.note}>
         Imputation is statistical: no record is linked to an identifiable household in another
-        survey.
+        survey. Stacking and copying leave the total starting weight unchanged.
       </p>
     </Frame>
   );

@@ -287,7 +287,7 @@ export const sharedPackages = [
 
 export const countryDeclarations = [
   "Its sources and their vintages, pinned by version and checksum",
-  "Its spine survey and donor surveys",
+  "Its spine and donor surveys",
   "How its rules engine's inputs map to the shared concepts",
   "Its calibration targets, chosen from published facts",
   "Its geography and its release gates",
@@ -303,17 +303,17 @@ export const countries = [
 export const pipelineStages = [
   {
     title: "Harmonise",
-    sources: ["Survey microdata", "Official statistics"],
+    sources: ["Survey microdata"],
     adds: "Declared concepts, units, periods and vintages",
   },
   {
     title: "Build the support",
-    sources: ["Spine survey", "Donor surveys"],
-    adds: "Add records, and impute what the spine survey lacks",
+    sources: ["Spine surveys", "Tax records", "Donor surveys"],
+    adds: "Add records, and impute what the spine surveys lack",
   },
   {
     title: "Choose targets",
-    sources: ["Published totals, as Chronicle facts"],
+    sources: ["Official statistics, as Chronicle facts"],
     adds: "Each record's contribution, computed by the rules engine",
   },
   {
@@ -372,15 +372,14 @@ export type Lane = {
 export const supportLanes: Lane[] = [
   {
     country: "United States",
-    spine: ["CPS ASEC", "incomes, benefits and household structure"],
-    added: ["ACS households", "the spine of the local-area file, given CPS incomes and benefits"],
+    spine: ["CPS ASEC + ACS", "stacked into one spine; each survey's own variables imputed for the other's households"],
+    added: ["IRS public use file copies", "every household copied once, with tax detail imputed from IRS returns"],
     donors: [
-      ["IRS public use file", "tax detail"],
       ["SCF 2022", "wealth and debts"],
       ["SIPP", "tips, vehicles"],
       ["CPS-ORG", "hourly wages"],
       ["MEPS-IC", "employer health premiums"],
-      ["ACS", "rent"],
+      ["ACS 2022", "rent"],
     ],
     output: "National and local-area files",
   },

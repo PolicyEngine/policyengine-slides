@@ -142,7 +142,7 @@ export function SupportLanes() {
   return (
     <div className={styles.lanes}>
       <span />
-      <span className={styles.laneHead}>Spine survey</span>
+      <span className={styles.laneHead}>Spine surveys</span>
       <span className={styles.laneHead}>Added records</span>
       <span className={styles.laneHead}>Donor sources, imputed</span>
       <span />
