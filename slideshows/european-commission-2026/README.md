@@ -1,8 +1,8 @@
-# Microcosm: how PolicyEngine builds survey microdata (European Commission)
+# Microcosm: how PolicyEngine builds survey microdata, 9 December 2026
 
-35 slides at `/slides/european-commission-2026`, for a meeting with the
-European Commission that compares how each side builds survey microdata for
-tax-benefit models. The deck walks through Microcosm
+35 slides at `/slides/european-commission-2026`, presented by María Juaristi
+and Max Ghenis at a meeting with the European Commission that compares how
+each side builds survey microdata for tax-benefit models. The deck walks through Microcosm
 ([microcosm.institute](https://microcosm.institute)) stage by stage, shows
 how it is used in the US and the UK, and sets out the Belgian transfer
 dataset.

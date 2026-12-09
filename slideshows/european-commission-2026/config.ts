@@ -42,8 +42,7 @@ export const europeanCommission2026Config: SlideshowConfig = {
   title: "Microcosm: how PolicyEngine builds survey microdata",
   description:
     "For the European Commission: Microcosm, PolicyEngine's open pipeline for survey microdata, step by step, with US and UK targets, the calibration dashboard and a Belgian transfer dataset.",
-  // Placeholder: the meeting date is not set yet. Day 01 displays as the month.
-  date: "2026-12-01",
+  date: "2026-12-09",
   location: "European Commission",
   footerText: "Microcosm · European Commission",
   clickerKeys: true,

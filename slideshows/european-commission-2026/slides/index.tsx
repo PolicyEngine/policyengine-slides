@@ -192,13 +192,14 @@ export function TitleSlide() {
       subtitle="Meeting with the European Commission"
       contentClassName={`pt-28 ${styles.cover}`}
       event=""
-      date=""
+      date="9 December 2026"
       speakers={[
         {
           ...speakers["maria-juaristi"],
           name: "María Juaristi",
           title: "Research Associate, PolicyEngine",
         },
+        { ...speakers["max-ghenis"], title: "CEO, PolicyEngine" },
       ]}
     />
   );
