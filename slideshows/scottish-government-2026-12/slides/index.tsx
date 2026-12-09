@@ -748,7 +748,7 @@ const axiomVerbs = [
   {
     Icon: IconFileCode,
     verb: "Encode",
-    text: "Legislation into open rule files, each value tied to the text it comes from.",
+    text: "Legislation into open rule files, with citations back to the source text.",
   },
   {
     Icon: IconShieldCheck,
