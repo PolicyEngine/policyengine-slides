@@ -11,7 +11,7 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
 | 2 · Property income in Scotland | 7–9 | Vahid, María | Helen's 16 November comparison with outturn; Microcosm #1145, #1535 and #1872 |
 | 3 · Scotland's microdata | 10–12 | María | 1,684 FRS households, pooling FRS years (#1838, #1765), new Scottish data, the live calibration dashboard |
 | 4 · Council Tax Reduction | 13–14 | Vahid | What policyengine-uk simulates in Scotland, Wales and England, and Axiom's rule files |
-| 5 · Axiom and benchmarking | 15–16 | Max | Axiom's rule files, and how a government can run its own model against them |
+| 5 · Axiom and benchmarking | 15–16 | Max | Axiom's rule files, and how a government can compare its model with PolicyEngine and trace the gaps to the law |
 | 6 · Next steps | 17 | All | Tools and access for benchmarking data, simulations and policy scoring |
 
 ## Sources, checked on 9 December 2026
@@ -59,5 +59,11 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
 - **Scottish CTR:** the band E to H relief (reg 79(2)) is not modelled. English working-age CTR is simulated for 5 councils only.
 - **Axiom:** 100 English councils' working-age schemes are encoded, out of 296.
   The Scottish award isn't assembled yet (rulespec-uk #442).
-- **Landfall:** its figures (6,619 cases on 19 November, no unexplained
-  differences) are from its own methodology page.
+- **Benchmarking (slide 16):** don't say Axiom can run the full set of Scottish
+  benchmark cases yet. The Scottish CTR award isn't assembled, and its Scottish
+  income tax pipeline takes one person's earnings at 2026-27 rates. PolicyEngine
+  runs the cases, and Axiom's citations help trace the gaps. Don't say every
+  value carries its effective dates or cites its source either: 674 of the 1,500
+  start dates in rulespec-uk's `uk/` (test files excluded) are the placeholder
+  0001-01-01 (rulespec-uk #548), and some generated constants aren't grounded
+  in the source they cite (rulespec-uk `docs/ENCODING-GAPS.md`).

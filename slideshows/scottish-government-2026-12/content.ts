@@ -68,10 +68,6 @@ export const sources = {
     label: "Dashboard method note",
     href: "https://github.com/PolicyEngine/uk-scottish-budget-2027-28/blob/main/docs/METHOD.md",
   },
-  landfall: {
-    label: "Landfall methodology",
-    href: "https://landfall.money/methodology",
-  },
 } satisfies Record<string, Source>;
 
 export type Publication = {
