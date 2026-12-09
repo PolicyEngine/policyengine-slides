@@ -1,6 +1,6 @@
 # Microcosm: how PolicyEngine builds survey microdata, 9 December 2026
 
-35 slides at `/slides/european-commission-2026`, presented by María Juaristi
+33 slides at `/slides/european-commission-2026`, presented by María Juaristi
 and Max Ghenis at a meeting with the European Commission that compares how
 each side builds survey microdata for tax-benefit models. The deck walks through Microcosm
 ([microcosm.institute](https://microcosm.institute)) stage by stage, shows
@@ -13,14 +13,14 @@ dataset.
 3. Microcosm, the stack (6–10): the site, the frame and its operators, six
    strategies with their papers, and the shared core with each country's
    declaration
-4. The pipeline, step by step (11–22): harmonise, build the support (with
-   three slides on imputation), choose targets, calibrate, select, check and
-   release
-5. Microcosm in the US and the UK (23–26): what each national file is
+4. The pipeline, step by step (11–20): harmonise, build the support (with a
+   slide on the imputation method), choose targets, calibrate, select, check
+   and release
+5. Microcosm in the US and the UK (21–24): what each national file is
    calibrated to, and the calibration dashboard
-6. Belgium: a transfer dataset (27–32): the method, the build, the release,
+6. Belgium: a transfer dataset (25–30): the method, the build, the release,
    the two rules engines and how a transfer is tested
-7. Discussion questions, papers and code, and thank you (33–35)
+7. Discussion questions, papers and code, and thank you (31–33)
 
 No slide has build steps. Every link opens in a new tab and leaves the slide
 in place. To send the deck as a PDF:
@@ -49,9 +49,6 @@ Figures and sources:
   microcosm.institute (site source at 6f87053) and Microcosm main at
   c32b2aae, read on 9 December 2026. Links into the Microcosm code are
   pinned to that commit.
-- The imputation figures come from the imputation paper's abstract and
-  conclusion (imputation-paper main at 4b2e074), as published at
-  microcosm.institute/support/paper.
 - The L0 comparison is Table 5 of the L0 paper (Microcosm 558e46c1, pooled
   CPS ASEC support for 2024).
 - Target counts and fit come from the public calibration dashboard's API,
@@ -60,6 +57,10 @@ Figures and sources:
   figures cover the whole national file: its record count, its targets by
   theme, the share of targets within 10% and the weight bound. The fit of
   each UK target is left to the dashboard.
+- That the Belgian file uses no EU-SILC records rests on the manifest of the
+  23 August 2026 release (its support is the US CPS ASEC donor pool, and
+  surveys only validate it) and on Microcosm's changelog, which records the
+  Belgian package's move from a BE-SILC design to donor transport.
 - The engine comparison comes from the Belgian pilot (microcosm#259), Axiom's
   record-by-record comparison of 6 July 2026 (axiom-oracles) and
   rulespec-be#118 for the income tax of test couples. The pilot population

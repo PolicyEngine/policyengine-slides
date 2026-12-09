@@ -153,11 +153,11 @@ export const needs = [
 export const microcosmFacts = [
   {
     label: "United States",
-    text: "The default dataset in policyengine.py, PolicyEngine's Python package",
+    text: "The default for US simulations in policyengine.py, PolicyEngine's Python package",
   },
   {
     label: "United Kingdom",
-    text: "The default since policyengine.py 6.10.0 (21 October 2026), with a national and a local-area file",
+    text: "The default for UK simulations since policyengine.py 6.10.0 (21 October 2026), with a national and a local-area file",
   },
   {
     label: "Belgium",
@@ -213,7 +213,7 @@ export const strategies: Strategy[] = [
     number: "01",
     name: "Support",
     question: "Which records exist?",
-    text: "Survey records, completed by chained, regime-gated quantile regression forests.",
+    text: "Survey records, completed by imputation with chained, regime-gated quantile regression forests.",
     status: "Preprint",
     page: links.support,
     paper: links.imputationPaper,
@@ -380,10 +380,11 @@ export const supportLanes: Lane[] = [
     added: ["ACS households", "the spine of the local-area file, given CPS incomes and benefits"],
     donors: [
       ["IRS public use file", "tax detail"],
-      ["SCF", "wealth and debts"],
+      ["SCF 2022", "wealth and debts"],
       ["SIPP", "tips, vehicles"],
       ["CPS-ORG", "hourly wages"],
-      ["MEPS-IC", "employer premiums"],
+      ["MEPS-IC", "employer health premiums"],
+      ["ACS", "rent"],
     ],
     output: "National and local-area files",
   },
@@ -392,10 +393,12 @@ export const supportLanes: Lane[] = [
     spine: ["FRS 2024–25", "people, benefit units and households"],
     added: ["SPI 2022–23 copies", "taxpayer incomes and capital gains; high-value homes split in six"],
     donors: [
-      ["WAS", "property, financial and pension wealth"],
-      ["LCFS", "spending by category"],
+      ["WAS round 8", "property, financial and pension wealth; debts"],
+      ["LCFS 2024–25", "spending by category"],
       ["NTS", "bus use"],
-      ["ETB", "VAT and public services"],
+      ["ETB; NHS tables", "VAT; use of public services"],
+      ["HMRC; HM Land Registry", "landlords' rents; home values in England and Wales"],
+      ["SPI 2022–23", "landlords' mortgage interest"],
     ],
     output: "National and local-area files",
   },
@@ -419,54 +422,6 @@ export const imputationSteps = [
     text: "The next variable conditions on those already drawn, so related variables stay related.",
   },
 ];
-
-// The imputation paper's abstract and conclusion (imputation-paper main at
-// 4b2e074), as published at microcosm.institute/support/paper.
-export const imputationEvidence = [
-  {
-    label: "Survey weights",
-    value: "4.3–6.1×",
-    text: "worse fit of the net-worth distribution when the same forests ignore the weights (SCF 2022 and 2025). The imputed 99th percentile rises to 1.8–2.3 times the held-out survey's.",
-    limit: false,
-  },
-  {
-    label: "Regime gates",
-    value: "0.6 vs 7.2",
-    text: "percentage points of error in the share of CPS records with no dividend income, with the gates and with the gates switched off.",
-    limit: false,
-  },
-  {
-    label: "Related variables",
-    value: "4.9–5.8",
-    text: "points of classifier AUC lost when four balance-sheet components are imputed independently. Imposing net worth = assets − debts recovers them.",
-    limit: false,
-  },
-  {
-    label: "A limit",
-    value: "23–37%",
-    text: "below the held-out survey's: the forests' imputed 99th percentile of net worth, across the two SCF waves.",
-    limit: true,
-  },
-];
-
-export const donorRows = {
-  us: [
-    { source: "IRS public use file", adds: "Capital gains, dividends, interest, deductions, pass-through income" },
-    { source: "CPS ASEC to ACS", adds: "Incomes, benefits, health cover and expenses for ACS households" },
-    { source: "SCF 2022", adds: "Wealth: accounts, stocks, debts, net worth" },
-    { source: "SIPP", adds: "Tips in tipped jobs; vehicles" },
-    { source: "CPS-ORG", adds: "Hourly wage, paid-hourly status, union cover" },
-    { source: "MEPS-IC; ACS", adds: "Employer health premiums; rent" },
-  ],
-  uk: [
-    { source: "SPI 2022–23", adds: "Incomes for added copies of FRS households; landlords' mortgage interest" },
-    { source: "WAS round 8", adds: "Property, financial and pension wealth; debts" },
-    { source: "LCFS 2024–25", adds: "Spending by category, for indirect taxes and energy" },
-    { source: "NTS", adds: "Bus use" },
-    { source: "ETB; NHS tables", adds: "VAT; use of public services" },
-    { source: "HMRC rental statistics; HM Land Registry", adds: "Landlords' rental receipts; home values in England and Wales" },
-  ],
-};
 
 export const factAnatomy = {
   id: "usda_snap.fy2024.state_benefits.wro.ca.total_benefits",

@@ -26,11 +26,9 @@ import {
   countryDeclarations,
   dashboardFeatures,
   discussion,
-  donorRows,
   engineChecks,
   factAnatomy,
   harnessMetrics,
-  imputationEvidence,
   ladder,
   links,
   microcosmFacts,
@@ -194,12 +192,12 @@ export function TitleSlide() {
       event=""
       date="9 December 2026"
       speakers={[
+        { ...speakers["max-ghenis"], title: "CEO, PolicyEngine" },
         {
           ...speakers["maria-juaristi"],
           name: "María Juaristi",
           title: "Research Associate, PolicyEngine",
         },
-        { ...speakers["max-ghenis"], title: "CEO, PolicyEngine" },
       ]}
     />
   );
@@ -391,7 +389,7 @@ export function StrategiesSlide() {
                 Method
               </ExternalLink>
               <ExternalLink className={styles.link} href={strategy.paper.href}>
-                Paper
+                {strategy.paper.label}
               </ExternalLink>
             </div>
           </div>
@@ -533,8 +531,8 @@ export function SupportSlide() {
   return (
     <Frame
       kicker={step(2, "Build the support")}
-      title="A spine survey, added records and donor surveys"
-      subtitle="The spine survey's households form the file. Added records widen it; donor surveys supply, by imputation, what the spine survey does not ask"
+      title="A spine survey, added records and donor sources"
+      subtitle="The spine survey's households form the file. Added records widen it; donor sources supply, by imputation, what the spine survey does not ask"
       center
       sources={[links.usImputation, links.ukMethodology]}
     >
@@ -573,73 +571,6 @@ export function ImputationMethodSlide() {
           </p>
         </div>
       </div>
-    </Frame>
-  );
-}
-
-export function ImputationEvidenceSlide() {
-  return (
-    <Frame
-      kicker={step(2, "Build the support")}
-      title="What the imputation paper finds"
-      subtitle="The estimator against held-out records of two waves of the Survey of Consumer Finances (SCF) and of the CPS"
-      sources={[links.imputationPaper]}
-    >
-      <div className={styles.cards4}>
-        {imputationEvidence.map((item) => (
-          <div key={item.label} className={`${styles.stat} ${item.limit ? styles.statLimit : ""}`}>
-            <span className={styles.statLabel}>{item.label}</span>
-            <strong className={styles.statValue}>{item.value}</strong>
-            <p className={styles.statText}>{item.text}</p>
-          </div>
-        ))}
-      </div>
-      <p className={styles.takeaway}>
-        A hot deck, which copies values from a similar donor record, matches the forests on fit
-        within a survey when it draws donors in proportion to their weights, and hot decks score
-        within about one standard deviation of sampling noise of the forests on the joint
-        distribution. An unconditional draw does well on marginal metrics, but a classifier tells
-        it apart from held-out records: an AUC of 0.968, against 0.761 for the forests.
-      </p>
-      <p className={styles.note}>
-        Classifier AUC: how well a classifier tells imputed records from held-out survey records.
-        At 0.5 it cannot tell them apart.
-      </p>
-    </Frame>
-  );
-}
-
-function DonorTable({ title, rows }: { title: string; rows: { source: string; adds: string }[] }) {
-  return (
-    <div className={styles.donorTable}>
-      <div className={styles.donorHead}>{title}</div>
-      {rows.map((row) => (
-        <div key={row.source} className={styles.donorRow}>
-          <strong>{row.source}</strong>
-          <span>{row.adds}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function ImputationDonorsSlide() {
-  return (
-    <Frame
-      kicker={step(2, "Build the support")}
-      title="What each donor source adds"
-      subtitle="Mostly the same estimator, fitted to each donor survey with that survey's own weights"
-      sources={[links.usImputation, links.ukMethodology]}
-    >
-      <div className={styles.split}>
-        <DonorTable title="United States" rows={donorRows.us} />
-        <DonorTable title="United Kingdom" rows={donorRows.uk} />
-      </div>
-      <p className={styles.note}>
-        UK incomes from the SPI are not drawn at random: each copied adult takes the income at the
-        same rank among similar taxpayers that the adult&apos;s own income holds among similar FRS
-        respondents.
-      </p>
     </Frame>
   );
 }
@@ -950,7 +881,7 @@ export function BelgiumSectionSlide() {
     <SectionSlide
       part={5}
       title="Belgium: a transfer dataset"
-      text="Where we hold no household microdata, we reweight open US households to the country's published totals, and test the method where it can be scored."
+      text="Where we hold no household microdata, we reweight open US households to the country's published totals. The file uses no EU-SILC records, which leaves EU-SILC free to test it."
     />
   );
 }
@@ -1003,7 +934,7 @@ export function TransferBuildSlide() {
     <Frame
       kicker={sections.belgium}
       title="How the Belgian file is built"
-      subtitle="Release of 23 August 2026: a synthetic Belgian population for 2025. Surveys are used only to validate it"
+      subtitle="Release of 23 August 2026: a synthetic Belgian population for 2025. Surveys, EU-SILC included, are used only to check it"
       sources={[links.beBuild, links.concepts, links.pilotIssue]}
     >
       <div className={styles.steps}>

@@ -143,7 +143,7 @@ export function SupportLanes() {
       <span />
       <span className={styles.laneHead}>Spine survey</span>
       <span className={styles.laneHead}>Added records</span>
-      <span className={styles.laneHead}>Donor surveys, imputed</span>
+      <span className={styles.laneHead}>Donor sources, imputed</span>
       <span />
       <span className={styles.laneHead}>Output</span>
       {supportLanes.map((lane) => (
