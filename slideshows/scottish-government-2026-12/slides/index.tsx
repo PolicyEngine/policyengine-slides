@@ -421,7 +421,7 @@ export function PropertyFeedbackSlide() {
                   <>
                     <strong>Still open: the split by income.</strong>{" "}
                     No published table gives it for Scotland, so we haven&apos;t targeted
-                    or re-checked the bands you flagged
+                    the bands you flagged
                   </>
                 ),
               },
@@ -447,11 +447,11 @@ const propertySteps = [
   {
     Icon: IconScale,
     ref: "#1145",
-    title: "SPI property income binds unscaled",
+    title: "UK landlords: receipts, costs and profit",
     points: [
-      "HMRC's net property income by income band now a target: £33.6bn at 2025",
-      "No ×1.9 uplift of profit, unlike the Enhanced FRS we showed in October",
-      "Landlords' receipts and finance costs now separate inputs",
+      "Receipts from HMRC's rental statistics (PRIS)",
+      "Finance costs from HMRC's Survey of Personal Incomes (SPI)",
+      "Profit by income band now calibrated to the SPI's UK totals",
     ],
   },
   {
@@ -469,7 +469,7 @@ const propertySteps = [
     ref: "#1872",
     title: "A Scottish property income total",
     points: [
-      "Built from the shares in your factsheet of 3 December",
+      "The shares in your 3 December factsheet, applied to HMRC's SPI totals for Scotland",
       "Targets for 2025: about 144,000 taxpayers with about £1.5bn of property income",
       "Before this, our Scottish total was about 1.6 times the Commission's",
     ],
@@ -586,8 +586,8 @@ export function SampleSlide() {
           stat="About 5,400"
           statNote="Scottish households in three FRS years, against about 1,700"
           rows={[
-            "Open change, for the local-area line first (#1838)",
-            "The national line may follow with two or three years (#1765)",
+            "In progress: older years aged to 2024-25, then calibrated to current totals",
+            "About three times the sample for small groups such as under-ones",
             "The same three years your Budget distributional analysis pools",
           ]}
         />
@@ -595,9 +595,9 @@ export function SampleSlide() {
           Icon={IconTarget}
           label="New Scottish data"
           stat="£3.39bn"
-          statNote="Council tax bills levelled to your 2024-25 total (#1550)"
+          statNote="Council tax bills levelled to your 2024-25 total"
           rows={[
-            "Private rents in 18 Broad Rental Market Areas, on the local-area release (#1305)",
+            "Private rents in Scotland's 18 Broad Rental Market Areas",
             "HMRC's Scottish income tax outturn held out as a check",
             "Not yet: Adult Disability Payment and Carer Support Payment",
           ]}

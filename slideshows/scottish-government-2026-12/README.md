@@ -30,18 +30,26 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
   fixed the overestimate at £40k–£49,999 and £90k+ that Helen found, and we
   haven't re-run her comparison on the 3 December build. No work on the split
   is under way: #1327 is the October tool behind the tables she checked.
-- **#1872's targets:** they apply the factsheet's rounded shares (4.5% and
-  1.2%) to HMRC's Scottish totals, so quote them rounded.
+- **#1872's targets:** they apply the 2023-24 outturn shares in the Scottish
+  Government's [Scottish Income Tax 2027 to 2028: technical factsheet](https://www.gov.scot/publications/scottish-income-tax-2027-to-2028-technical-factsheet/)
+  (3 December 2026: about 4.5% of Scottish taxpayers have property income, and
+  it is about 1.2% of their total income) to SPI 2023-24 Table 3.11's Scottish
+  taxpayers and total income, uprated to 2025. The shares are rounded, so quote
+  the targets rounded.
 - **#1872 and the published dashboard:** the dashboard's build (3 December)
   predates #1872's merge (7 December). The dashboard's method note says its
   build is calibrated to the same factsheet figures, giving £1.62bn in 2027-28.
-- **The ×1.9:** it was the Enhanced FRS's uplift of SPI profit. Microcosm never
-  applied it; before #1145 it left the SPI property amounts out of calibration.
+- **#1145:** until it merged on 12 October, Microcosm left the SPI's UK property
+  income amounts by income band out of calibration; they are calibration
+  targets now. Receipts (PRIS 2024-25 Table 13) and finance costs (the SPI tape)
+  are built before calibration.
 - **Council tax (#1550):** Scottish bills are levelled to the official 2024-25
   total before calibration. It isn't a calibration target.
-- **Pooled FRS:** #1838 is open and covers the local-area line only. The
-  national release is still one FRS year. The pooled file isn't calibrated yet.
-  Its Scottish sample, about 5,400 households, is quoted rounded. Their
+- **Rents (#1305):** the Broad Rental Market Area rows bind in the local-area
+  build only.
+- **Pooled FRS:** #1838 is open and the pooled file isn't calibrated yet. Today's
+  releases are each one FRS year, so the published Budget figures don't use
+  pooling. Its Scottish sample, about 5,400 households, is quoted rounded. Their
   distributional analysis divides the weights by three; ours ages the older
   years and calibrates. Present that as what we do, not as a criticism.
 - **Calibration dashboard:** the embed opens on "Latest", the 22 November
