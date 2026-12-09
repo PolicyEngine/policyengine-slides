@@ -28,6 +28,7 @@ import { overhang2026BackupConfig } from "@/slideshows/overhang-2026-backup/conf
 import { overhang2026LightningConfig } from "@/slideshows/overhang-2026-lightning/config";
 import { blsTaxsim2026Config } from "@/slideshows/bls-taxsim-2026/config";
 import { scottishGovernment2026Config } from "@/slideshows/scottish-government-2026/config";
+import { scottishGovernment202612Config } from "@/slideshows/scottish-government-2026-12/config";
 import { goodGrowthFoundation2026Config } from "@/slideshows/good-growth-foundation-2026/config";
 import { bist2026Config } from "@/slideshows/bist-2026/config";
 import { fpsBerlin2026Config } from "@/slideshows/fps-berlin-2026/config";
@@ -37,6 +38,7 @@ import { appam2026Config } from "@/slideshows/appam-2026/config";
 import { studentDebt2026Config } from "@/slideshows/student-debt-2026/config";
 
 export const slideshows: SlideshowConfig[] = [
+  scottishGovernment202612Config,
   fpsBerlin2026Config,
   jrcSevilleHarness2026Config,
   bist2026Config,
