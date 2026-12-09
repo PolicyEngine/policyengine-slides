@@ -23,7 +23,7 @@ import {
 
 export const scottishGovernment202612Config: SlideshowConfig = {
   id: "scottish-government-2026-12",
-  title: "The Scottish Budget, property income and Council Tax Reduction",
+  title: "Scottish Budget analysis and recent developments in Scotland's data and model",
   description:
     "Follow-up to October: the Scottish Budget 2027-28 dashboard, Scottish property income in Microcosm, pooled FRS years, Council Tax Reduction and Axiom for benchmarking.",
   date: "2026-12-09",

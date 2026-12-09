@@ -179,7 +179,7 @@ function Card({
 export function TitleSlide() {
   return (
     <CoverSlide
-      title="The Scottish Budget, property income and Council Tax Reduction"
+      title="Scottish Budget analysis and recent developments in Scotland's data and model"
       subtitle="Presentation for Scottish Government"
       contentClassName={`pt-28 ${styles.titleCover}`}
       event=""
