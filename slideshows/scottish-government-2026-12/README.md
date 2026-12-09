@@ -65,5 +65,5 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
   runs the cases, and Axiom's citations help trace the gaps. Don't say every
   value carries its effective dates or cites its source either: 674 of the 1,500
   start dates in rulespec-uk's `uk/` (test files excluded) are the placeholder
-  0001-01-01 (rulespec-uk #548), and some generated constants have no source
-  citation (rulespec-uk `docs/ENCODING-GAPS.md`).
+  0001-01-01 (rulespec-uk #548), and some generated constants aren't grounded
+  in the source they cite (rulespec-uk `docs/ENCODING-GAPS.md`).
