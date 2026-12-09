@@ -9,7 +9,7 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
 | - | - | - | - |
 | 1 · The Scottish Budget 2027-28 | 3–6 | Vahid | The live dashboard (embedded), the four posts of 4 December, our estimates beside the official ones |
 | 2 · Property income in Scotland | 7–9 | Vahid, María | Helen's 16 November comparison with outturn; Microcosm #1145, #1535 and #1872 |
-| 3 · Scotland's microdata | 10–12 | María | 1,684 FRS households, pooling FRS years (#1838, #1765), new Scottish targets, the live calibration dashboard |
+| 3 · Scotland's microdata | 10–12 | María | 1,684 FRS households, pooling FRS years (#1838, #1765), new Scottish data, the live calibration dashboard |
 | 4 · Council Tax Reduction | 13–14 | Vahid | What policyengine-uk simulates in Scotland, Wales and England, and Axiom's rule files |
 | 5 · Axiom and benchmarking | 15–16 | Max | Axiom's rule files, and how a government can run its own model against them |
 | 6 · Next steps | 17 | All | Tools and access for benchmarking data, simulations and policy scoring |
@@ -27,15 +27,27 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
 
 - **Scottish property income by income band:** we calibrate a Scottish total
   only (#1872). No published table gives Scottish counts by band, so we haven't
-  fixed the overestimate at £40k–£49,999 and £90k+ that Helen found.
+  fixed the overestimate at £40k–£49,999 and £90k+ that Helen found, and we
+  haven't re-run her comparison on the 3 December build. No work on the split
+  is under way: #1327 is the October tool behind the tables she checked.
+- **#1872's targets:** they apply the factsheet's rounded shares (4.5% and
+  1.2%) to HMRC's Scottish totals, so quote them rounded.
 - **#1872 and the published dashboard:** the dashboard's build (3 December)
   predates #1872's merge (7 December). The dashboard's method note says its
   build is calibrated to the same factsheet figures, giving £1.62bn in 2027-28.
+- **The ×1.9:** it was the Enhanced FRS's uplift of SPI profit. Microcosm never
+  applied it; before #1145 it left the SPI property amounts out of calibration.
+- **Council tax (#1550):** Scottish bills are levelled to the official 2024-25
+  total before calibration. It isn't a calibration target.
 - **Pooled FRS:** #1838 is open and covers the local-area line only. The
-  national release is still one FRS year. There's no published Scottish sample
-  figure for the pooled data.
-- **Calibration dashboard:** a Scotland geography filter was agreed on 8 December
-  but isn't built yet.
+  national release is still one FRS year. The pooled file isn't calibrated yet.
+  Its Scottish sample, about 5,400 households, is quoted rounded. Their
+  distributional analysis divides the weights by three; ours ages the older
+  years and calibrates. Present that as what we do, not as a criticism.
+- **Calibration dashboard:** the embed opens on "Latest", the 22 November
+  release, which predates the Scottish property income targets. Pick the
+  3 December release (`6608c43f`) in its Release menu; the page has no link to a
+  release.
 - **Scottish CTR:** the band E to H relief (reg 79(2)) is not modelled. English working-age CTR is simulated for 5 councils only.
 - **Axiom:** 100 English councils' working-age schemes are encoded, out of 296.
   The Scottish award isn't assembled yet (rulespec-uk #442).

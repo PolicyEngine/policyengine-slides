@@ -60,7 +60,7 @@ const agenda = [
   },
   {
     title: "Scotland's microdata",
-    text: "Sample size, pooling FRS years, new Scottish targets and checking the fit",
+    text: "Sample size, pooling FRS years, new Scottish data and checking the fit",
   },
   {
     title: "Council Tax Reduction",
@@ -409,8 +409,9 @@ export function PropertyFeedbackSlide() {
                 Icon: IconTarget,
                 text: (
                   <>
-                    <strong>Fixed: the Scottish total.</strong> We now match your count of
-                    taxpayers with property income and the amount they have
+                    <strong>Fixed: the Scottish total.</strong>{" "}
+                    We now match your factsheet: 4.5% of taxpayers have property income,
+                    and it is 1.2% of their income
                   </>
                 ),
               },
@@ -418,8 +419,9 @@ export function PropertyFeedbackSlide() {
                 Icon: IconAlertTriangle,
                 text: (
                   <>
-                    <strong>Still open: the split by income.</strong> No published table
-                    gives it for Scotland, so the gaps you found remain
+                    <strong>Still open: the split by income.</strong>{" "}
+                    No published table gives it for Scotland, so we haven&apos;t targeted
+                    or re-checked the bands you flagged
                   </>
                 ),
               },
@@ -427,8 +429,9 @@ export function PropertyFeedbackSlide() {
                 Icon: IconTool,
                 text: (
                   <>
-                    <strong>In progress:</strong> a draft method to estimate Scotland&apos;s
-                    split by income band
+                    <strong>Next:</strong>{" "}
+                    the data behind your factsheet&apos;s Figure 2 would let us target
+                    Scotland&apos;s split by income
                   </>
                 ),
               },
@@ -446,8 +449,8 @@ const propertySteps = [
     ref: "#1145",
     title: "SPI property income binds unscaled",
     points: [
-      "HMRC's property income totals by income band now matched as published: £33.6bn for 2025",
-      "The old ×1.9 scaling of rents removed",
+      "HMRC's net property income by income band now a target: £33.6bn at 2025",
+      "No ×1.9 uplift of profit, unlike the Enhanced FRS we showed in October",
       "Landlords' receipts and finance costs now separate inputs",
     ],
   },
@@ -457,7 +460,7 @@ const propertySteps = [
     title: "Scottish rental statistics added as checks",
     points: [
       "HMRC's 2024-25 Scottish rental receipts and expenses added",
-      "Measured, but not used in calibration",
+      "Held out of calibration",
       "So they stay an independent check on the data",
     ],
   },
@@ -466,8 +469,8 @@ const propertySteps = [
     ref: "#1872",
     title: "A Scottish property income total",
     points: [
-      "Built from your factsheet of 3 December",
-      "Targets for 2025: 144,331 taxpayers with £1,524m of property income",
+      "Built from the shares in your factsheet of 3 December",
+      "Targets for 2025: about 144,000 taxpayers with about £1.5bn of property income",
       "Before this, our Scottish total was about 1.6 times the Commission's",
     ],
   },
@@ -580,21 +583,21 @@ export function SampleSlide() {
         <StatCard
           Icon={IconStack2}
           label="Pooling FRS years"
-          stat="58,087"
-          statNote="UK households from FRS 2022-23 to 2024-25, against 16,288"
+          stat="About 5,400"
+          statNote="Scottish households in three FRS years, against about 1,700"
           rows={[
             "Open change, for the local-area line first (#1838)",
             "The national line may follow with two or three years (#1765)",
-            "A three-year pool, as you use, makes comparisons like for like",
+            "The same three years your Budget distributional analysis pools",
           ]}
         />
         <StatCard
           Icon={IconTarget}
-          label="New Scottish targets"
+          label="New Scottish data"
           stat="£3.39bn"
-          statNote="Scottish council tax bills, now a target (#1550)"
+          statNote="Council tax bills levelled to your 2024-25 total (#1550)"
           rows={[
-            "Rents by Broad Rental Market Area (#1305)",
+            "Private rents in 18 Broad Rental Market Areas, on the local-area release (#1305)",
             "HMRC's Scottish income tax outturn held out as a check",
             "Not yet: Adult Disability Payment and Carer Support Payment",
           ]}
@@ -609,7 +612,7 @@ export function DiagnosticsSlide() {
     <Frame
       section={sections[2]}
       title="Checking the fit to official statistics"
-      subtitle="The live calibration dashboard: every target, the model's value and the gap. Next, a geography filter to show Scotland's targets within the UK view"
+      subtitle="The live calibration dashboard: every target, the model's value and the gap. On the 3 December release, Breakdown → Geography → Scotland shows Scotland's 74 targets"
     >
       <DashboardEmbed
         href={sources.diagnostics.href}
