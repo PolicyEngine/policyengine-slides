@@ -1,4 +1,5 @@
 import { SlideshowConfig, SlideshowMetadata, flattenSlides } from "./types";
+import { europeanCommission2026Config } from "@/slideshows/european-commission-2026/config";
 import { jrcSevilleHarness2026Config } from "@/slideshows/jrc-seville-harness-2026/config";
 import { aiWebinarConfig } from "@/slideshows/ai-webinar/config";
 import { abundanceDmvConfig } from "@/slideshows/abundance-dmv/config";
@@ -37,6 +38,7 @@ import { appam2026Config } from "@/slideshows/appam-2026/config";
 import { studentDebt2026Config } from "@/slideshows/student-debt-2026/config";
 
 export const slideshows: SlideshowConfig[] = [
+  europeanCommission2026Config,
   fpsBerlin2026Config,
   jrcSevilleHarness2026Config,
   bist2026Config,
