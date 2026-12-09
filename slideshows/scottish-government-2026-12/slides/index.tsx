@@ -748,7 +748,7 @@ const axiomVerbs = [
   {
     Icon: IconFileCode,
     verb: "Encode",
-    text: "Legislation into open rule files. Every value cites its provision and carries its effective dates.",
+    text: "Legislation into open rule files, each value tied to the text it comes from.",
   },
   {
     Icon: IconShieldCheck,
@@ -771,7 +771,7 @@ const benchmarkSteps = [
   {
     Icon: IconGitCompare,
     title: "Run both models",
-    text: "Your model and PolicyEngine or Axiom on the same cases, on a schedule or before each costing",
+    text: "Your model and PolicyEngine on the same cases, on a schedule or before each costing",
   },
   {
     Icon: IconListCheck,
@@ -792,7 +792,7 @@ export function AxiomSlide() {
       presenter="Max"
       title="Axiom: rules as code, for benchmarking any model"
       center
-      references={[sources.rulespecUk, sources.landfall]}
+      references={[sources.rulespecUk]}
     >
       <div className="grid grid-cols-3 gap-4">
         {axiomVerbs.map(({ Icon, verb, text }) => (

@@ -59,5 +59,9 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
 - **Scottish CTR:** the band E to H relief (reg 79(2)) is not modelled. English working-age CTR is simulated for 5 councils only.
 - **Axiom:** 100 English councils' working-age schemes are encoded, out of 296.
   The Scottish award isn't assembled yet (rulespec-uk #442).
-- **Landfall:** its figures (6,619 cases on 19 November, no unexplained
-  differences) are from its own methodology page.
+- **Benchmarking (slide 16):** don't say Axiom runs the Scottish benchmark
+  cases. Besides the CTR award, its Scottish income tax rules take one person's
+  earnings at 2026-27 rates only. PolicyEngine runs the cases, and Axiom's
+  citations trace the gaps. Don't say every value carries its effective dates
+  either: 674 of the 1,500 start dates in rulespec-uk's `uk/` are the
+  placeholder 0001-01-01 (rulespec-uk #548).
