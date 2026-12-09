@@ -9,6 +9,7 @@ import {
   pipelineStages,
   supportLanes,
   surveyGaps,
+  type AreaRow,
   type TargetRow,
 } from "../content";
 import styles from "./deck.module.css";
@@ -226,17 +227,19 @@ export function L0Bars() {
 export function TargetTable({
   rows,
   totalLabel,
+  heading = "Targets",
   compact = false,
 }: {
   rows: TargetRow[];
   totalLabel: string;
+  heading?: string;
   compact?: boolean;
 }) {
   const total = rows.reduce((sum, row) => sum + row.count, 0);
   return (
     <div className={`${styles.targetTable} ${compact ? styles.targetTableCompact : ""}`}>
       <div className={`${styles.targetRow} ${styles.targetHead}`}>
-        <span>Targets</span>
+        <span>{heading}</span>
         <span>Published by</span>
         <span className={styles.targetCount}>Count</span>
       </div>
@@ -253,6 +256,125 @@ export function TargetTable({
         <span className={styles.targetCount}>{numberFormat.format(total)}</span>
       </div>
     </div>
+  );
+}
+
+/** Targets in a local-area file, by geography level. */
+export function AreaTable({ rows, totalLabel }: { rows: AreaRow[]; totalLabel: string }) {
+  const total = rows.reduce((sum, row) => sum + row.count, 0);
+  return (
+    <div className={`${styles.targetTable} ${styles.targetTableCompact} ${styles.areaTable}`}>
+      <div className={`${styles.targetRow} ${styles.targetHead}`}>
+        <span>Level</span>
+        <span className={styles.targetCount}>Areas</span>
+        <span className={styles.targetCount}>Targets</span>
+      </div>
+      {rows.map((row) => (
+        <div key={row.level} className={styles.targetRow}>
+          <span>
+            <span className={styles.targetFamily}>{row.level}</span>
+            <span className={styles.areaDetail}>{row.detail}</span>
+          </span>
+          <span className={styles.targetCount}>{numberFormat.format(row.areas)}</span>
+          <span className={styles.targetCount}>{numberFormat.format(row.count)}</span>
+        </div>
+      ))}
+      <div className={`${styles.targetRow} ${styles.targetTotal}`}>
+        <span>{totalLabel}</span>
+        <span />
+        <span className={styles.targetCount}>{numberFormat.format(total)}</span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The population-view harness, after the imputation paper's figure: wealth
+ * imputed from the SCF onto the CPS, scored against an SCF holdout.
+ */
+export function HarnessSchematic() {
+  const arrow = "url(#harness-arrow)";
+  return (
+    <svg
+      className={styles.harness}
+      viewBox="0 0 640 328"
+      role="img"
+      aria-label="The population-view harness. One population is observed through two survey views, the SCF (demographics and wealth) and the CPS (demographics and income). The SCF is split into a donor split, 80%, and a holdout, 20%, which nothing upstream uses. The donor split imputes wealth onto CPS records to make a candidate file. The candidate, seen through the SCF view, is scored against the holdout on energy distance, coverage, classifier AUC and a tail block; the donor split is scored too, as the noise floor."
+    >
+      <defs>
+        <marker
+          id="harness-arrow"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" className={styles.hsHead} />
+        </marker>
+      </defs>
+
+      <rect x="190" y="2" width="260" height="46" rx="6" className={styles.hsBox} />
+      <text x="320" y="21" className={styles.hsTitle}>One population</text>
+      <text x="320" y="38" className={styles.hsText}>demographics, income, wealth, …</text>
+
+      <line x1="255" y1="48" x2="150" y2="82" className={styles.hsLine} markerEnd={arrow} />
+      <line x1="385" y1="48" x2="490" y2="82" className={styles.hsLine} markerEnd={arrow} />
+      <text x="320" y="70" className={styles.hsLabel}>observed through</text>
+
+      <rect x="1" y="82" width="290" height="48" rx="6" className={styles.hsBox} />
+      <text x="146" y="101" className={styles.hsTitle}>SCF view</text>
+      <text x="146" y="118" className={styles.hsText}>demographics and wealth, SCF weights</text>
+      <rect x="349" y="82" width="290" height="48" rx="6" className={styles.hsBox} />
+      <text x="494" y="101" className={styles.hsTitle}>CPS view</text>
+      <text x="494" y="118" className={styles.hsText}>demographics and income, CPS weights</text>
+
+      <line x1="110" y1="130" x2="66" y2="168" className={styles.hsLine} markerEnd={arrow} />
+      <line x1="182" y1="130" x2="208" y2="168" className={styles.hsLine} markerEnd={arrow} />
+      <text x="80" y="154" className={`${styles.hsLabel} ${styles.hsEnd}`}>20%</text>
+      <text x="203" y="154" className={`${styles.hsLabel} ${styles.hsStart}`}>80%</text>
+      <line x1="494" y1="130" x2="494" y2="168" className={styles.hsLine} markerEnd={arrow} />
+
+      <rect x="1" y="168" width="130" height="58" rx="6" className={styles.hsBox} />
+      <text x="66" y="188" className={styles.hsTitle}>Holdout</text>
+      <text x="66" y="204" className={styles.hsText}>20% of the SCF,</text>
+      <text x="66" y="218" className={styles.hsText}>never used upstream</text>
+      <rect x="146" y="168" width="130" height="58" rx="6" className={styles.hsBox} />
+      <text x="211" y="188" className={styles.hsTitle}>Donor split</text>
+      <text x="211" y="204" className={styles.hsText}>80% of the SCF</text>
+
+      <line x1="276" y1="197" x2="349" y2="197" className={styles.hsLine} markerEnd={arrow} />
+      <text x="312" y="190" className={styles.hsLabel}>imputes</text>
+      <text x="312" y="211" className={styles.hsLabel}>wealth</text>
+
+      <rect x="349" y="168" width="290" height="58" rx="6" className={`${styles.hsBox} ${styles.hsAccent}`} />
+      <text x="494" y="188" className={styles.hsTitle}>Candidate file</text>
+      <text x="494" y="204" className={styles.hsText}>real CPS demographics and weights,</text>
+      <text x="494" y="218" className={styles.hsText}>with wealth imputed from the donor split</text>
+
+      <line x1="66" y1="226" x2="66" y2="270" className={styles.hsLine} markerEnd={arrow} />
+      <line
+        x1="211"
+        y1="226"
+        x2="211"
+        y2="270"
+        className={`${styles.hsLine} ${styles.hsDashed}`}
+        markerEnd={arrow}
+      />
+      <text x="219" y="252" className={`${styles.hsLabel} ${styles.hsStart}`}>scored too: the noise floor</text>
+      <line x1="494" y1="226" x2="494" y2="270" className={styles.hsLine} markerEnd={arrow} />
+      <text x="502" y="245" className={`${styles.hsLabel} ${styles.hsStart}`}>seen through</text>
+      <text x="502" y="259" className={`${styles.hsLabel} ${styles.hsStart}`}>the SCF view</text>
+
+      <rect x="1" y="270" width="638" height="56" rx="6" className={`${styles.hsBox} ${styles.hsAccent}`} />
+      <text x="320" y="292" className={styles.hsTitle}>
+        Scored in the SCF view&apos;s own variables, against the holdout
+      </text>
+      <text x="320" y="313" className={styles.hsBlocks}>
+        energy distance · coverage · classifier AUC · tail block
+      </text>
+    </svg>
   );
 }
 

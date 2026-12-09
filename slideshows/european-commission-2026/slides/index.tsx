@@ -45,15 +45,19 @@ import {
   transferNext,
   transferSteps,
   ukFacts,
+  ukLocalTargets,
   ukTargets,
   usFacts,
+  usLocalTargets,
   usTargets,
   type Link,
 } from "../content";
 import styles from "./deck.module.css";
 import {
+  AreaTable,
   DistanceAxis,
   FrameDiagram,
+  HarnessSchematic,
   ImputationFlow,
   L0Bars,
   MathBlock,
@@ -66,8 +70,8 @@ import {
 const sections = {
   why: "Part 1 · Why we build our own microdata",
   stack: "Part 2 · Microcosm, the stack",
-  countries: "Part 4 · Microcosm in the US and the UK",
-  belgium: "Part 5 · Belgium: a transfer dataset",
+  countries: "Part 3 · The US and UK files",
+  belgium: "Part 4 · Belgium: a transfer dataset",
 };
 
 const step = (number: number, name: string) => `Part 3 · Step ${number} of 6 · ${name}`;
@@ -694,32 +698,49 @@ export function SelectSlide() {
   );
 }
 
-export function EvaluationSlide() {
+export function FitSlide() {
   return (
     <Frame
       kicker={step(6, "Check and release")}
-      title="Two kinds of evidence, never blended"
-      subtitle="Fit to official totals and fidelity to held-out survey records are scored and reported separately"
-      sources={[links.evaluation, links.popdgp, links.imputationPaper]}
+      title="Evidence 1: the fit to official totals"
+      subtitle="Scored apart from fidelity to survey records. Every target's error, for every release, is public on the dashboard"
+      sources={[links.dashboard]}
     >
-      <div className={styles.split}>
-        <div className={styles.panel}>
-          <p className={styles.panelTitle}>1 · Fit to official totals</p>
-          <p className={styles.panelText}>
-            Every target&apos;s error, for every release, on the calibration dashboard. The fit is
-            only to administrative and other permitted totals.
-          </p>
-          <p className={`${styles.panelTitle} ${styles.panelTitleNext}`}>
-            2 · Fidelity to held-out survey records
-          </p>
-          <p className={styles.panelText}>
-            The population-view harness projects the file onto the variables each survey observes
-            (a view) and scores it against that survey&apos;s held-out records, which the build
-            never used.
-          </p>
+      <div className={styles.dashGrid}>
+        <Screenshot
+          src="/images/european-commission-2026/dashboard-us.png"
+          alt="The calibration dashboard's overview of the US release of 15 September 2026"
+          width={2400}
+          height={1370}
+          href={links.dashboard.href}
+          className={styles.dashShot}
+          caption="US release of 15 September 2026"
+        />
+        <div className={styles.features}>
+          {dashboardFeatures.map((feature) => (
+            <div key={feature.title} className={styles.card}>
+              <h2 className={styles.cardTitle}>{feature.title}</h2>
+              <p className={styles.cardText}>{feature.text}</p>
+            </div>
+          ))}
         </div>
+      </div>
+    </Frame>
+  );
+}
+
+export function HarnessSlide() {
+  return (
+    <Frame
+      kicker={step(6, "Check and release")}
+      title="Evidence 2: fidelity to held-out survey records"
+      subtitle="The population-view harness scores a file against survey records the build never used. The imputation paper's example: wealth imputed from the SCF onto the CPS"
+      sources={[links.imputationPaper, links.evaluation, links.popdgp]}
+    >
+      <div className={`${styles.split} ${styles.harnessGrid}`}>
+        <HarnessSchematic />
         <div className={styles.panel}>
-          <p className={styles.panelTitle}>The harness scores four blocks</p>
+          <p className={styles.panelTitle}>Four blocks, each read against a noise floor</p>
           <div className={styles.metrics}>
             {harnessMetrics.map((metric) => (
               <div key={metric.name} className={styles.metric}>
@@ -729,8 +750,12 @@ export function EvaluationSlide() {
             ))}
           </div>
           <p className={styles.note}>
-            Each block has a sampling-noise floor: the survey&apos;s own other half, scored as if it
-            were a candidate. A gap is real only if it clears the floor.
+            The noise floor is the donor split, scored as if it were a candidate: a gap is real
+            only if it clears the floor.
+          </p>
+          <p className={styles.note}>
+            Any survey can serve as a view, and any file as a candidate, whether composed, donated
+            or generated.
           </p>
         </div>
       </div>
@@ -772,18 +797,6 @@ export function ReleaseSlide() {
   );
 }
 
-// Part 4 · US and UK
-
-export function CountriesSectionSlide() {
-  return (
-    <SectionSlide
-      part={4}
-      title="Microcosm in the US and the UK"
-      text="Two survey builds: their sources, the totals their weights are fitted to, and how we inspect the fit."
-    />
-  );
-}
-
 function BuildFacts({ facts }: { facts: { value: string; label: string }[] }) {
   return (
     <div className={styles.buildFacts}>
@@ -801,19 +814,23 @@ export function UsSlide() {
   return (
     <Frame
       kicker={sections.countries}
-      title="United States: what the national file is calibrated to"
-      subtitle="Release of 15 September 2026, the default in policyengine.py"
+      title="United States: what the files are calibrated to"
+      subtitle="National file: release of 15 September 2026, the policyengine.py default. Local-area file: release of 5 December 2026"
       sources={[links.dashboard, links.usReleases]}
     >
       <div className={styles.countryGrid}>
         <div>
+          <p className={styles.panelTitle}>National file</p>
           <BuildFacts facts={usFacts} />
-          <p className={styles.buildNote}>
-            <strong>Sources.</strong> CPS ASEC households, with tax detail from the IRS public use
-            file, and wealth, wages and premiums from the SCF, SIPP, CPS-ORG and MEPS-IC.
-          </p>
+          <p className={`${styles.panelTitle} ${styles.panelTitleNext}`}>Local-area file</p>
+          <AreaTable rows={usLocalTargets} totalLabel="All local-area targets" />
         </div>
-        <TargetTable rows={usTargets} totalLabel="All targets" compact />
+        <TargetTable
+          rows={usTargets}
+          heading="National file targets"
+          totalLabel="All national targets"
+          compact
+        />
       </div>
     </Frame>
   );
@@ -823,63 +840,34 @@ export function UkSlide() {
   return (
     <Frame
       kicker={sections.countries}
-      title="United Kingdom: what the national file is calibrated to"
-      subtitle="Release of 22 November 2026, built from FRS 2024–25"
+      title="United Kingdom: what the files are calibrated to"
+      subtitle="National file: release of 3 December 2026, the policyengine.py default. Local-area file: release of 23 November 2026"
       sources={[links.ukMethodology, links.dashboard]}
     >
       <div className={styles.countryGrid}>
         <div>
+          <p className={styles.panelTitle}>National file</p>
           <BuildFacts facts={ukFacts} />
-          <p className={styles.buildNote}>
-            <strong>Local-area file.</strong> 15 copies of each household, each placed in a census
-            Output Area in its region, then one weight per record fitted to UK, country, regional,
-            constituency and local-authority targets together; 150,000 households are selected and
-            refitted.
-          </p>
+          <p className={`${styles.panelTitle} ${styles.panelTitleNext}`}>Local-area file</p>
+          <AreaTable rows={ukLocalTargets} totalLabel="All local-area targets" />
         </div>
-        <TargetTable rows={ukTargets} totalLabel="All national targets" compact />
-      </div>
-    </Frame>
-  );
-}
-
-export function DashboardSlide() {
-  return (
-    <Frame
-      kicker={sections.countries}
-      title="The calibration dashboard: every target, every release"
-      subtitle="Public at microcosm.institute/calibration/dashboard"
-      sources={[links.dashboard]}
-    >
-      <div className={styles.dashGrid}>
-        <Screenshot
-          src="/images/european-commission-2026/dashboard-us.png"
-          alt="The calibration dashboard's overview of the US release of 15 September 2026"
-          width={2400}
-          height={1370}
-          href={links.dashboard.href}
-          className={styles.dashShot}
-          caption="US release of 15 September 2026"
+        <TargetTable
+          rows={ukTargets}
+          heading="National file targets"
+          totalLabel="All national targets"
+          compact
         />
-        <div className={styles.features}>
-          {dashboardFeatures.map((feature) => (
-            <div key={feature.title} className={styles.card}>
-              <h2 className={styles.cardTitle}>{feature.title}</h2>
-              <p className={styles.cardText}>{feature.text}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </Frame>
   );
 }
 
-// Part 5 · Belgium
+// Part 4 · Belgium
 
 export function BelgiumSectionSlide() {
   return (
     <SectionSlide
-      part={5}
+      part={4}
       title="Belgium: a transfer dataset"
       text="Where we hold no household microdata, we reweight open US households to the country's published totals. The file uses no EU-SILC records, which leaves EU-SILC free to test it."
     />

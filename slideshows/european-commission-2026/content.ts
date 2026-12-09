@@ -87,11 +87,7 @@ export const agenda = [
   },
   {
     title: "The pipeline, step by step",
-    text: "Sources, imputation, targets, calibration, selection, checks and release",
-  },
-  {
-    title: "Microcosm in the US and the UK",
-    text: "Sources, calibration targets and the calibration dashboard",
+    text: "Sources, imputation, targets, calibration, selection, checks and release, with what the US and UK files are calibrated to",
   },
   {
     title: "Belgium: a transfer dataset",
@@ -157,7 +153,7 @@ export const microcosmFacts = [
   },
   {
     label: "United Kingdom",
-    text: "The default for UK simulations since policyengine.py 6.10.0 (21 October 2026), with a national and a local-area file",
+    text: "The default for UK simulations since policyengine.py 6.10.0 (21 October 2026)",
   },
   {
     label: "Belgium",
@@ -479,10 +475,13 @@ export const l0Arms = [
 ];
 
 export const harnessMetrics = [
-  { name: "Energy distance", text: "how far apart the two joint distributions are" },
-  { name: "Coverage", text: "whether the file covers the survey's records, and only them" },
-  { name: "Classifier AUC", text: "whether a classifier tells the two apart; 0.5 means it cannot" },
-  { name: "Tail block", text: "upper quantiles, which the other three can miss" },
+  { name: "Energy distance", text: "The joint: how far apart the two joint distributions are" },
+  { name: "Coverage", text: "The support: whether the file covers the survey's records, and only them" },
+  {
+    name: "Classifier AUC",
+    text: "Omnibus: whether a classifier tells the two apart; 0.5 means it cannot",
+  },
+  { name: "Tail block", text: "Upper quantiles (q90, q99), which the other three can miss" },
 ];
 
 export const releaseGates = [
@@ -516,6 +515,7 @@ export const releaseOutputs = [
 ];
 
 export type TargetRow = { family: string; source: string; count: number };
+export type AreaRow = { level: string; detail: string; areas: number; count: number };
 
 // Counts from the public calibration dashboard's API, read 9 December 2026:
 // US release of 15 September 2026, 5,659 targets.
@@ -544,12 +544,13 @@ export const usTargets: TargetRow[] = [
   },
 ];
 
-// UK release of 22 November 2026 (the policyengine.py default), 1,536 national
-// targets: counts of published statistics by theme. UK figures stay at the
-// level of the whole file, which is built from UK Data Service surveys: any
-// new UK figure needs a statistical disclosure check before it goes in.
+// UK release of 3 December 2026 (the policyengine.py default since 6.22.0),
+// 1,538 national targets: counts of published statistics by theme. UK figures
+// stay at the level of the whole file, which is built from UK Data Service
+// surveys: any new UK figure needs a statistical disclosure check before it
+// goes in.
 export const ukTargets: TargetRow[] = [
-  { family: "Income and income tax", source: "HMRC: SPI tables, income tax liabilities", count: 652 },
+  { family: "Income and income tax", source: "HMRC: SPI tables, income tax liabilities", count: 654 },
   { family: "Population and households", source: "ONS", count: 201 },
   { family: "Employment", source: "ONS", count: 160 },
   {
@@ -576,17 +577,55 @@ export const ukTargets: TargetRow[] = [
 ];
 
 export const usFacts = [
-  { value: "57,240", label: "households in the national file; 48,096 with a non-zero weight" },
-  { value: "5,659", label: "calibration targets" },
+  { value: "57,240", label: "households; 48,096 with a non-zero weight" },
   { value: "95.7%", label: "of targets within 10% of their official value" },
   { value: "5×", label: "bound on each weight, relative to its starting weight" },
 ];
 
 export const ukFacts = [
-  { value: "78,450", label: "household records in the national file" },
-  { value: "1,536", label: "national calibration targets" },
+  { value: "78,450", label: "household records" },
   { value: "98.8%", label: "of targets within 10% of their official value" },
   { value: "10×", label: "bound on each weight, relative to its starting weight" },
+];
+
+// Local-area files, from the dashboard's API (targets by geography level), read
+// 9 December 2026. US release of 5 December 2026 (buildo-acs-local-5e8944bfa),
+// 16,440 targets; policyengine.py still ships the 17 October build (766b7c7),
+// which has state and district targets but no county ones.
+export const usLocalTargets: AreaRow[] = [
+  {
+    level: "States",
+    detail: "IRS income items and credits, SNAP, Medicaid, population",
+    areas: 51,
+    count: 4482,
+  },
+  { level: "Congressional districts", detail: "Population", areas: 436, count: 436 },
+  {
+    level: "Counties",
+    detail: "Population, households, IRS returns and AGI",
+    areas: 3144,
+    count: 11522,
+  },
+];
+
+// UK release of 23 November 2026 (uk-local-candidate-f100-s42-…-7081d968), the
+// local-area file policyengine.py ships: 28,725 targets. Counts of published
+// statistics only; no fit figure below the regional level goes in.
+export const ukLocalTargets: AreaRow[] = [
+  {
+    level: "Constituencies",
+    detail: "Population by age, households, income, Universal Credit, energy use",
+    areas: 650,
+    count: 15207,
+  },
+  {
+    level: "Local authorities",
+    detail: "The same, plus council tax bands, housing and high-value homes",
+    areas: 361,
+    count: 11932,
+  },
+  { level: "UK, nations and regions", detail: "National and regional totals", areas: 16, count: 1568 },
+  { level: "Scottish rental areas", detail: "Private rents, ONS", areas: 18, count: 18 },
 ];
 
 export const dashboardFeatures = [
