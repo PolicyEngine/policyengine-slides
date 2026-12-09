@@ -1,5 +1,32 @@
 import type { ReactNode } from "react";
 import {
+  IconAlertTriangle,
+  IconBabyCarriage,
+  IconBolt,
+  IconBuildingEstate,
+  IconBuildingCommunity,
+  IconCalculator,
+  IconChartBar,
+  IconChartHistogram,
+  IconCircleCheck,
+  IconDatabase,
+  IconFileCode,
+  IconFlag,
+  IconGitCompare,
+  IconListCheck,
+  IconNotes,
+  IconShieldCheck,
+  IconUsersGroup,
+  IconWorldShare,
+  IconClipboardCheck,
+  IconScale,
+  IconStack2,
+  IconUsers,
+  IconReceiptTax,
+  IconTarget,
+  IconTool,
+  IconTrendingDown,
+  IconTrendingUp,
   IconBrandGithub,
   IconBrandLinkedin,
   IconMail,
@@ -37,7 +64,7 @@ const agenda = [
   },
   {
     title: "Council Tax Reduction",
-    text: "What we simulate in Scotland, England and Wales, and what we found checking it",
+    text: "What we simulate in Scotland, England and Wales",
   },
   {
     title: "Axiom and benchmarking",
@@ -45,7 +72,7 @@ const agenda = [
   },
   {
     title: "Next steps",
-    text: "Where working together would help most",
+    text: "Tools for benchmarking data, simulations and policy scoring",
   },
 ];
 
@@ -72,25 +99,11 @@ function ExternalLink({
   );
 }
 
-function SourceLine({ items }: { items: Source[] }) {
-  return (
-    <div className="absolute bottom-24 left-16 right-16 flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-500">
-      <span>Sources</span>
-      {items.map((item) => (
-        <ExternalLink key={item.href} href={item.href}>
-          {item.label}
-        </ExternalLink>
-      ))}
-    </div>
-  );
-}
-
 function Frame({
   section,
   title,
   subtitle,
   children,
-  references = [],
   center = false,
   presenter,
 }: {
@@ -124,7 +137,6 @@ function Frame({
         </SlideHeader>
         {center ? <div className={styles.centerBody}>{children}</div> : children}
       </div>
-      {references.length > 0 && <SourceLine items={references} />}
     </Slide>
   );
 }
@@ -148,32 +160,6 @@ function SectionSlide({ part }: { part: number }) {
 }
 
 /** A card with a teal left border: a heading and a few short lines. */
-function Card({
-  title,
-  items,
-  tone = "teal",
-}: {
-  title: string;
-  items: ReactNode[];
-  tone?: "teal" | "gray";
-}) {
-  return (
-    <div
-      className={`border-l-4 bg-white p-6 shadow-sm ${tone === "teal" ? "border-pe-teal" : "border-gray-300"}`}
-    >
-      <h2 className="text-2xl font-semibold text-pe-dark">{title}</h2>
-      <ul className="mt-3 space-y-2 text-lg leading-snug text-gray-700">
-        {items.map((item, i) => (
-          <li key={i} className="flex gap-2">
-            <span className="text-pe-teal">•</span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 // ---------------------------------------------------------------- opening
 
 export function TitleSlide() {
@@ -281,6 +267,13 @@ export function PublicationsSlide() {
   );
 }
 
+const comparisonIcons = {
+  tax: IconReceiptTax,
+  property: IconBuildingEstate,
+  baby: IconBabyCarriage,
+  energy: IconBolt,
+} as const;
+
 export function ComparisonSlide() {
   return (
     <Frame
@@ -290,31 +283,51 @@ export function ComparisonSlide() {
       center
       references={[sources.dashboard, sources.method, sources.budgetPr]}
     >
-      <table className="w-full text-left text-xl">
-        <thead>
-          <tr className="border-b-2 border-pe-teal text-base uppercase tracking-wide text-gray-500">
-            <th className="py-3 pr-6 font-semibold">Measure</th>
-            <th className="py-3 pr-6 font-semibold">PolicyEngine</th>
-            <th className="py-3 pr-6 font-semibold">Official</th>
-            <th className="py-3 font-semibold">Source</th>
-          </tr>
-        </thead>
-        <tbody>
-          {comparisons.map((row) => (
-            <tr key={row.measure} className="border-b border-gray-200">
-              <td className="py-4 pr-6 text-pe-dark">{row.measure}</td>
-              <td className="py-4 pr-6 font-semibold text-pe-teal">{row.ours}</td>
-              <td className="py-4 pr-6 text-gray-700">{row.official}</td>
-              <td className="py-4 text-base text-gray-500">{row.officialSource}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className={styles.finePrint}>
-        policyengine 6.22.0 (policyengine-uk 2.179.2) on the certified Microcosm UK
-        release. The Budget&apos;s measures are applied as reforms: in policyengine-uk
-        they are switches that are off at baseline (#2984).
-      </p>
+      <div className="grid grid-cols-2 gap-6">
+        {comparisons.map((row) => {
+          const Icon = comparisonIcons[row.icon];
+          return (
+            <div
+              key={row.measure}
+              className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+            >
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-pe-teal/10 text-pe-teal">
+                  <Icon size={30} stroke={1.8} aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <h2 className="text-xl font-semibold leading-snug text-pe-dark">
+                    {row.measure}
+                  </h2>
+                  <span className="mt-1 inline-block rounded-full bg-gray-100 px-3 py-0.5 text-sm font-medium text-gray-600">
+                    {row.year}
+                  </span>
+                </div>
+              </div>
+              <div className="mt-5 grid grid-cols-2 gap-4">
+                <div className="rounded-xl bg-pe-teal/10 p-4">
+                  <p className="text-sm font-semibold uppercase tracking-wide text-pe-teal">
+                    PolicyEngine
+                  </p>
+                  <p className="mt-1 text-4xl font-bold text-pe-teal">{row.ours}</p>
+                  {row.oursDetail && (
+                    <p className="mt-1 text-base text-gray-600">{row.oursDetail}</p>
+                  )}
+                </div>
+                <div className="rounded-xl bg-gray-50 p-4">
+                  <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+                    {row.officialSource}
+                  </p>
+                  <p className="mt-1 text-4xl font-bold text-pe-dark">{row.official}</p>
+                  {row.officialDetail && (
+                    <p className="mt-1 text-base text-gray-600">{row.officialDetail}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </Frame>
   );
 }
@@ -323,37 +336,105 @@ export function ComparisonSlide() {
 
 export const PropertySectionSlide = () => <SectionSlide part={2} />;
 
+type IconRow = { Icon: typeof IconTarget; text: ReactNode };
+
+function IconList({ rows, tone }: { rows: IconRow[]; tone: "teal" | "gray" }) {
+  return (
+    <ul className="mt-5 space-y-4">
+      {rows.map(({ Icon, text }, i) => (
+        <li key={i} className="flex items-start gap-4">
+          <span
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${tone === "teal" ? "bg-pe-teal/10 text-pe-teal" : "bg-gray-100 text-gray-600"}`}
+          >
+            <Icon size={24} stroke={1.8} aria-hidden="true" />
+          </span>
+          <span className="pt-2 text-xl leading-snug text-gray-700">{text}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function PropertyFeedbackSlide() {
   return (
     <Frame
       section={sections[1]}
-      title="What you told us in November, and what we did"
+      title="Property income: what you found, and what we have changed"
       center
       references={[sources.mc1872, sources.mc1327, sources.method]}
     >
       <div className="grid grid-cols-2 gap-8">
-        <Card
-          tone="gray"
-          title="Your comparison with outturn (16 November)"
-          items={[
-            "Too many higher-income taxpayers with property income (£40k–£49,999 and £90k+)",
-            "Too few lower-income ones (£20k–£24,999 and £30k–£34,999)",
-            "The illustrative 1p costing looked about right",
-            "The SPI Public Use Tape distribution matches outturn reasonably well",
-          ]}
-        />
-        <Card
-          title="Since then"
-          items={[
-            "We now calibrate a Scottish total: taxpayers with property income and their amount (Microcosm #1872)",
-            <>
-              The Budget dashboard&apos;s build gives <strong>£1.62bn</strong> in 2027-28,
-              against the Fiscal Commission&apos;s <strong>£1,664m</strong>
-            </>,
-            "No published table gives Scottish counts by income band, so the banded shape is not yet fixed",
-            "A draft tool estimates the 2023-24 Scottish split by income band (#1327)",
-          ]}
-        />
+        <div className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm">
+          <p className="text-sm font-semibold uppercase tracking-wide text-gray-500">
+            What you found · 16 November
+          </p>
+          <IconList
+            tone="gray"
+            rows={[
+              {
+                Icon: IconTrendingUp,
+                text: "Too many higher earners with property income: £40k–£49,999 and over £90k",
+              },
+              {
+                Icon: IconTrendingDown,
+                text: "Too few lower earners: £20k–£24,999 and £30k–£34,999",
+              },
+              { Icon: IconCircleCheck, text: "Our costing of a 1p rate change looked about right" },
+              {
+                Icon: IconChartBar,
+                text: "HMRC's public survey file (SPI) matches your outturn reasonably well",
+              },
+            ]}
+          />
+        </div>
+        <div className="rounded-2xl border-l-4 border-pe-teal bg-white p-7 shadow-sm">
+          <p className="text-sm font-semibold uppercase tracking-wide text-pe-teal">
+            What we have changed
+          </p>
+          <p className="mt-3 text-base text-gray-600">Scottish net property income, 2027-28</p>
+          <div className="mt-2 grid grid-cols-2 gap-4">
+            <div className="rounded-xl bg-pe-teal/10 p-4">
+              <p className="text-sm text-gray-600">PolicyEngine</p>
+              <p className="text-4xl font-bold text-pe-teal">£1.62bn</p>
+            </div>
+            <div className="rounded-xl bg-gray-50 p-4">
+              <p className="text-sm text-gray-600">Scottish Fiscal Commission</p>
+              <p className="text-4xl font-bold text-pe-dark">£1.66bn</p>
+            </div>
+          </div>
+          <IconList
+            tone="teal"
+            rows={[
+              {
+                Icon: IconTarget,
+                text: (
+                  <>
+                    <strong>Fixed: the Scottish total.</strong> We now match your count of
+                    taxpayers with property income and the amount they have
+                  </>
+                ),
+              },
+              {
+                Icon: IconAlertTriangle,
+                text: (
+                  <>
+                    <strong>Still open: the split by income.</strong> No published table
+                    gives it for Scotland, so the gaps you found remain
+                  </>
+                ),
+              },
+              {
+                Icon: IconTool,
+                text: (
+                  <>
+                    <strong>In progress:</strong> a draft method to estimate Scotland&apos;s
+                    split by income band
+                  </>
+                ),
+              },
+            ]}
+          />
+        </div>
       </div>
     </Frame>
   );
@@ -361,22 +442,34 @@ export function PropertyFeedbackSlide() {
 
 const propertySteps = [
   {
-    date: "12 Oct",
+    Icon: IconScale,
     ref: "#1145",
     title: "SPI property income binds unscaled",
-    text: "The 13 SPI net property income rows by income band are matched as published (£33.6bn for 2025). The old ×1.9 scaling of rents is gone. Landlords' receipts and finance costs become separate inputs.",
+    points: [
+      "HMRC's property income totals by income band now matched as published: £33.6bn for 2025",
+      "The old ×1.9 scaling of rents removed",
+      "Landlords' receipts and finance costs now separate inputs",
+    ],
   },
   {
-    date: "7 Nov",
+    Icon: IconClipboardCheck,
     ref: "#1535",
     title: "Scottish rental statistics added as checks",
-    text: "HMRC's 2024-25 Scottish receipts and expenses are measured but held out of the fit, to stay independent checks.",
+    points: [
+      "HMRC's 2024-25 Scottish rental receipts and expenses added",
+      "Measured, but not used in calibration",
+      "So they stay an independent check on the data",
+    ],
   },
   {
-    date: "7 Dec",
+    Icon: IconTarget,
     ref: "#1872",
     title: "A Scottish property income total",
-    text: "From your factsheet of 3 December applied to SPI Table 3.11: 144,331 taxpayers and £1,524m for 2025, in their own target family. Before this, Scottish property income was about 1.6 times the Commission's figure.",
+    points: [
+      "Built from your factsheet of 3 December",
+      "Targets for 2025: 144,331 taxpayers with £1,524m of property income",
+      "Before this, our Scottish total was about 1.6 times the Commission's",
+    ],
   },
 ];
 
@@ -388,27 +481,37 @@ export function PropertyDataSlide() {
       center
       references={[sources.mc1145, sources.mc1535, sources.mc1872]}
     >
-      <div className="space-y-5">
-        {propertySteps.map((step) => (
+      <div className="grid grid-cols-3 gap-6">
+        {propertySteps.map(({ Icon, ref, title, points }, i) => (
           <div
-            key={step.ref}
-            className="grid grid-cols-[14%_1fr] gap-8 border-b border-gray-200 pb-4"
+            key={ref}
+            className="relative rounded-2xl border border-gray-200 bg-white p-7 shadow-sm"
           >
-            <div>
-              <p className="text-xl font-semibold text-pe-teal">{step.date}</p>
-              <p className="text-base text-gray-500">Microcosm {step.ref}</p>
+            <div className="flex items-center justify-between">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-pe-teal/10 text-pe-teal">
+                <Icon size={30} stroke={1.8} aria-hidden="true" />
+              </span>
+              <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-gray-600">
+                Step {i + 1} · Microcosm {ref}
+              </span>
             </div>
-            <div>
-              <h2 className="text-2xl font-semibold text-pe-dark">{step.title}</h2>
-              <p className="mt-1 text-xl leading-relaxed text-gray-600">{step.text}</p>
-            </div>
+            <h2 className="mt-5 text-2xl font-semibold leading-snug text-pe-dark">{title}</h2>
+            <ul className="mt-3 space-y-2 text-lg leading-snug text-gray-600">
+              {points.map((point) => (
+                <li key={point} className="flex gap-3">
+                  <IconCircleCheck
+                    size={20}
+                    stroke={1.8}
+                    aria-hidden="true"
+                    className="mt-1 shrink-0 text-pe-teal"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>
-      <p className={styles.status}>
-        Council maps stay hidden on the dashboard: the local-area file is not yet
-        calibrated to property income by council.
-      </p>
     </Frame>
   );
 }
@@ -416,6 +519,43 @@ export function PropertyDataSlide() {
 // ------------------------------------------------------ 3 · Microdata
 
 export const DataSectionSlide = () => <SectionSlide part={3} />;
+
+function StatCard({
+  Icon,
+  label,
+  stat,
+  statNote,
+  rows,
+}: {
+  Icon: typeof IconTarget;
+  label: string;
+  stat: string;
+  statNote: string;
+  rows: ReactNode[];
+}) {
+  return (
+    <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+      <div className="flex items-center gap-3">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-pe-teal/10 text-pe-teal">
+          <Icon size={26} stroke={1.8} aria-hidden="true" />
+        </span>
+        <h2 className="text-2xl font-semibold text-pe-dark">{label}</h2>
+      </div>
+      <div className="mt-4 rounded-xl bg-pe-teal/10 px-4 py-3">
+        <p className="text-4xl font-bold text-pe-teal">{stat}</p>
+        <p className="text-base text-gray-600">{statNote}</p>
+      </div>
+      <ul className="mt-4 space-y-2 text-lg leading-snug text-gray-700">
+        {rows.map((row, i) => (
+          <li key={i} className="flex gap-2">
+            <span className="text-pe-teal">•</span>
+            <span>{row}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function SampleSlide() {
   return (
@@ -426,39 +566,40 @@ export function SampleSlide() {
       references={[sources.mc1838, sources.mc1765, sources.mc1307, sources.mc1550, sources.mc1305]}
     >
       <div className="grid grid-cols-3 gap-6">
-        <Card
-          title="Today's national release"
-          items={[
-            <>
-              <strong>1,684</strong> Scottish FRS households (1,429 with an income
-              taxpayer), as 7,198 records
-            </>,
+        <StatCard
+          Icon={IconUsers}
+          label="Today's national release"
+          stat="1,684"
+          statNote="Scottish FRS households, as 7,198 records"
+          rows={[
+            "1,429 of them have an income taxpayer",
             "The UK: 16,288 households as 78,450 records",
-            "Fine for Scotland-wide totals; thin for small groups such as under-ones or pensioners near the Pension Credit line",
+            "Fine for Scotland-wide totals; thin for small groups such as under-ones",
           ]}
         />
-        <Card
-          title="Pooling FRS years"
-          items={[
-            "An open change pools FRS 2022-23 to 2024-25 for the local-area line: 58,087 households against 16,288 (#1838)",
-            "The national line may move to two or three years soon after (#1765)",
-            "A three-year pool, as you use, would make our comparisons like for like",
+        <StatCard
+          Icon={IconStack2}
+          label="Pooling FRS years"
+          stat="58,087"
+          statNote="UK households from FRS 2022-23 to 2024-25, against 16,288"
+          rows={[
+            "Open change, for the local-area line first (#1838)",
+            "The national line may follow with two or three years (#1765)",
+            "A three-year pool, as you use, makes comparisons like for like",
           ]}
         />
-        <Card
-          title="New Scottish targets"
-          items={[
+        <StatCard
+          Icon={IconTarget}
+          label="New Scottish targets"
+          stat="£3.39bn"
+          statNote="Scottish council tax bills, now a target (#1550)"
+          rows={[
             "Rents by Broad Rental Market Area (#1305)",
-            "Council tax bills levelled to £3.39bn; HMRC's Scottish income tax outturn held out as a check (#1550)",
-            "Not yet: Adult Disability Payment and Carer Support Payment, where the data hold about a third fewer recipients than the caseload",
+            "HMRC's Scottish income tax outturn held out as a check",
+            "Not yet: Adult Disability Payment and Carer Support Payment",
           ]}
         />
       </div>
-      <p className={styles.tableNote}>
-        The local-area build (150,000 households, with an Output Area, council and
-        constituency for each) is now certified for the bundle&apos;s regional route
-        (#1307).
-      </p>
     </Frame>
   );
 }
@@ -468,22 +609,11 @@ export function DiagnosticsSlide() {
     <Frame
       section={sections[2]}
       title="Checking the fit to official statistics"
-      subtitle="The live calibration dashboard. Next, a geography filter to show Scotland's targets within the UK view"
+      subtitle="The live calibration dashboard: every target, the model's value and the gap. Next, a geography filter to show Scotland's targets within the UK view"
     >
-      <div className="mb-3 flex items-center justify-between gap-6 text-base text-gray-600">
-        <p>Every target, the model&apos;s value and the gap.</p>
-        <ExternalLink
-          href={sources.diagnostics.href}
-          className="shrink-0 font-semibold text-pe-teal"
-        >
-          Open the live dashboard ↗
-        </ExternalLink>
-      </div>
-      <iframe
-        src={sources.diagnostics.href}
+      <DashboardEmbed
+        href={sources.diagnostics.href}
         title="Microcosm UK calibration diagnostics"
-        loading="lazy"
-        className={`${styles.diagnosticsEmbed} pointer-events-auto`}
       />
     </Frame>
   );
@@ -492,6 +622,55 @@ export function DiagnosticsSlide() {
 // ---------------------------------------------- 4 · Council Tax Reduction
 
 export const CtrSectionSlide = () => <SectionSlide part={4} />;
+
+type CoverageStatus = "full" | "partial" | "reference";
+
+const statusStyle: Record<CoverageStatus, { label: string; badge: string; border: string }> = {
+  full: { label: "Simulated", badge: "bg-pe-teal/10 text-pe-teal", border: "border-pe-teal" },
+  partial: { label: "Partly simulated", badge: "bg-amber-100 text-amber-800", border: "border-amber-400" },
+  reference: { label: "Rules encoded", badge: "bg-gray-100 text-gray-600", border: "border-gray-300" },
+};
+
+const ctrCoverage: {
+  Icon: typeof IconTarget;
+  title: string;
+  status: CoverageStatus;
+  rows: string[];
+  gap?: string;
+}[] = [
+  {
+    Icon: IconFlag,
+    title: "Scotland",
+    status: "full",
+    rows: [
+      "Working age under SSI 2021/249 and pension age under SSI 2012/319",
+      "Maximum support, the 20% taper, capital and tariff income, and allowances and premiums",
+      "Earnings and childcare disregards, non-dependant deductions and Universal Credit claimants",
+    ],
+    gap: "Not yet modelled: the band E to H relief in regulation 79(2)",
+  },
+  {
+    Icon: IconBuildingCommunity,
+    title: "Wales and England",
+    status: "partial",
+    rows: [
+      "Wales and English pensioners: national schemes, fully simulated",
+      "English working age: each council sets its own scheme",
+      "Five councils' schemes are simulated",
+    ],
+    gap: "Other English councils: we use the amount reported in the survey",
+  },
+  {
+    Icon: IconFileCode,
+    title: "Axiom's rule files",
+    status: "reference",
+    rows: [
+      "Working-age schemes encoded for 100 of England's 296 councils",
+      "Scottish regulations encoded section by section",
+    ],
+    gap: "The full Scottish award is still to be assembled (#442)",
+  },
+];
 
 export function CtrCoverageSlide() {
   return (
@@ -509,73 +688,49 @@ export function CtrCoverageSlide() {
       ]}
     >
       <div className="grid grid-cols-3 gap-6">
-        <Card
-          title="Scotland: simulated in full"
-          items={[
-            "Working age under SSI 2021/249; pension age under SSI 2012/319",
-            "Maximum support, the 20% taper, capital and tariff income, allowances and premiums, earnings and childcare disregards, non-dependant deductions, Universal Credit",
-            "Not yet: the band E to H relief in reg 79(2), and a second adult rebate",
-          ]}
-        />
-        <Card
-          title="Wales and England"
-          items={[
-            "Wales and English pension-age claimants: national schemes, simulated",
-            "English working age: each council sets its own scheme; 5 are simulated, the rest use the survey's reported amount",
-          ]}
-        />
-        <Card
-          tone="gray"
-          title="Axiom's rule files"
-          items={[
-            "100 English councils' working-age schemes encoded, of 296",
-            "Scottish regulations encoded section by section; the full Scottish award is still to be assembled (#442)",
-          ]}
-        />
-      </div>
-    </Frame>
-  );
-}
-
-export function CtrFindingSlide() {
-  return (
-    <Frame
-      section={sections[3]}
-      title="What checking turns up: the Pension Tax Allowance and pensioner CTR"
-      center
-      references={[sources.ptaIssue, sources.ptaFix]}
-    >
-      <div className="grid grid-cols-[1.3fr_1fr] gap-10">
-        <div className="space-y-4 text-xl leading-relaxed text-gray-700">
-          <p>
-            Pensioner CTR deducts a notional tax on counted income. Counted income
-            leaves out savings interest, so for someone on the full new State Pension
-            with a little interest, the notional tax got the full Pension Tax Allowance,
-            which they don&apos;t actually receive.
-          </p>
-          <p>
-            Their real income tax doesn&apos;t change, but CTR fell. The count of
-            households worse off under the allowance was inflated as a result.
-          </p>
-          <p className="text-lg text-gray-500">
-            We found it while re-running our Pension Tax Allowance analysis. The fix is open (#3013).
-          </p>
-        </div>
-        <div className="border-l-4 border-pe-teal bg-white p-6 shadow-sm">
-          <p className="text-base uppercase tracking-wide text-gray-500">
-            Example: aged 68, State Pension £13,036, interest £600, council tax £2,000
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-4">
-            <div>
-              <p className="text-base text-gray-500">CTR without the allowance</p>
-              <p className="text-4xl font-bold text-pe-dark">£1,983</p>
+        {ctrCoverage.map(({ Icon, title, status, rows, gap }) => {
+          const st = statusStyle[status];
+          return (
+            <div
+              key={title}
+              className={`rounded-2xl border-t-4 ${st.border} bg-white p-7 shadow-sm`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-pe-teal/10 text-pe-teal">
+                  <Icon size={30} stroke={1.8} aria-hidden="true" />
+                </span>
+                <span className={`rounded-full px-3 py-1 text-sm font-semibold ${st.badge}`}>
+                  {st.label}
+                </span>
+              </div>
+              <h2 className="mt-5 text-2xl font-semibold text-pe-dark">{title}</h2>
+              <ul className="mt-3 space-y-3 text-lg leading-snug text-gray-700">
+                {rows.map((row) => (
+                  <li key={row} className="flex gap-3">
+                    <IconCircleCheck
+                      size={22}
+                      stroke={1.8}
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-pe-teal"
+                    />
+                    <span>{row}</span>
+                  </li>
+                ))}
+                {gap && (
+                  <li className="flex gap-3 text-gray-600">
+                    <IconAlertTriangle
+                      size={22}
+                      stroke={1.8}
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-amber-600"
+                    />
+                    <span>{gap}</span>
+                  </li>
+                )}
+              </ul>
             </div>
-            <div>
-              <p className="text-base text-gray-500">CTR with it</p>
-              <p className="text-4xl font-bold text-pe-teal">£1,965</p>
-            </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
     </Frame>
   );
@@ -585,20 +740,43 @@ export function CtrFindingSlide() {
 
 export const AxiomSectionSlide = () => <SectionSlide part={5} />;
 
-const benchmarkSteps = [
+// Encode, verify, publish: Max's framing of Axiom (IARIW 2026 deck).
+const axiomVerbs = [
   {
-    title: "Agree the cases",
-    text: "A shared set of test households covering the rules you care about: Scottish income tax, CTR, Scottish Child Payment",
+    Icon: IconFileCode,
+    verb: "Encode",
+    text: "Legislation into open rule files. Every value cites its provision and carries its effective dates.",
   },
   {
+    Icon: IconShieldCheck,
+    verb: "Verify",
+    text: "Deterministic checks, then cross-checks against other engines such as PolicyEngine.",
+  },
+  {
+    Icon: IconWorldShare,
+    verb: "Publish",
+    text: "Source text, encoding and validation record in one place, for any model to use.",
+  },
+];
+
+const benchmarkSteps = [
+  {
+    Icon: IconUsersGroup,
+    title: "Agree the cases",
+    text: "Test households covering the rules you care about: Scottish income tax, CTR, Scottish Child Payment",
+  },
+  {
+    Icon: IconGitCompare,
     title: "Run both models",
     text: "Your model and PolicyEngine or Axiom on the same cases, on a schedule or before each costing",
   },
   {
+    Icon: IconListCheck,
     title: "Investigate every difference",
-    text: "A gap above a threshold (say £1) is traced to the provision that decides it, using Axiom's citations",
+    text: "A gap above a threshold is traced to the provision that decides it, using Axiom's citations",
   },
   {
+    Icon: IconNotes,
     title: "Record what's explained",
     text: "Known differences are written down with the law behind them, so a new gap stands out",
   },
@@ -609,38 +787,45 @@ export function AxiomSlide() {
     <Frame
       section={sections[4]}
       presenter="Max"
-      title="Axiom: rules from legislation, for checking any model"
+      title="Axiom: rules as code, for benchmarking any model"
       center
       references={[sources.rulespecUk, sources.landfall]}
     >
-      <div className="grid grid-cols-[1fr_1.6fr] gap-10">
-        <Card
-          title="What Axiom is"
-          items={[
-            "Tax and benefit rules encoded from legislation, each provision linked to its source",
-            "Open, in plain rule files (rulespec-uk for the UK)",
-            "PolicyEngine and other models can be tested against it",
-          ]}
-        />
-        <div>
-          <h2 className="mb-4 text-2xl font-semibold text-pe-dark">
-            How a government can build it into its own benchmarking
-          </h2>
-          <div className="grid grid-cols-2 gap-4">
-            {benchmarkSteps.map((step, i) => (
-              <div key={step.title} className="border border-gray-200 bg-white p-4">
-                <p className="text-base font-semibold text-pe-teal">Step {i + 1}</p>
-                <h3 className="text-xl font-semibold text-pe-dark">{step.title}</h3>
-                <p className="mt-1 text-lg leading-snug text-gray-600">{step.text}</p>
-              </div>
-            ))}
+      <div className="grid grid-cols-3 gap-4">
+        {axiomVerbs.map(({ Icon, verb, text }) => (
+          <div
+            key={verb}
+            className="flex items-start gap-4 rounded-2xl bg-pe-dark p-5 text-white"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/15">
+              <Icon size={26} stroke={1.8} aria-hidden="true" />
+            </span>
+            <div>
+              <p className="text-2xl font-semibold">{verb}</p>
+              <p className="mt-1 text-base leading-snug text-white/85">{text}</p>
+            </div>
           </div>
-          <p className="mt-4 text-lg text-gray-600">
-            Already done this way: Landfall, a UK personal finance tool, runs thousands
-            of cases against PolicyEngine UK every night. Its run on 19 November checked
-            6,619 cases with no unexplained differences.
-          </p>
-        </div>
+        ))}
+      </div>
+      <h2 className="mb-3 mt-7 text-2xl font-semibold text-pe-dark">
+        How a government can build it into its own benchmarking
+      </h2>
+      <div className="grid grid-cols-4 gap-4">
+        {benchmarkSteps.map(({ Icon, title, text }, i) => (
+          <div
+            key={title}
+            className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+          >
+            <div className="flex items-center justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pe-teal/10 text-pe-teal">
+                <Icon size={24} stroke={1.8} aria-hidden="true" />
+              </span>
+              <span className="text-sm font-semibold text-pe-teal">Step {i + 1}</span>
+            </div>
+            <h3 className="mt-3 text-xl font-semibold text-pe-dark">{title}</h3>
+            <p className="mt-1 text-base leading-snug text-gray-600">{text}</p>
+          </div>
+        ))}
       </div>
     </Frame>
   );
@@ -648,29 +833,72 @@ export function AxiomSlide() {
 
 // ------------------------------------------------------- 6 · Next steps
 
+const nextSteps = [
+  {
+    Icon: IconDatabase,
+    title: "Data",
+    text: "Check our microdata against yours",
+    rows: [
+      "Open calibration diagnostics",
+      "Your statistics as targets or checks",
+      "Compare distributions you can see",
+    ],
+  },
+  {
+    Icon: IconCalculator,
+    title: "Simulations",
+    text: "Run the same households in both models",
+    rows: [
+      "Our API and open Python package",
+      "Shared test households",
+      "Axiom to trace differences to the law",
+    ],
+  },
+  {
+    Icon: IconChartHistogram,
+    title: "Policy scoring",
+    text: "Score options beside your costings",
+    rows: [
+      "Revenue, distribution and poverty in one run",
+      "Dashboards for new measures",
+      "Side-by-side results",
+    ],
+  },
+];
+
 export function NextStepsSlide() {
   return (
     <Frame
       section={sections[5]}
-      title="Where working together would help most"
+      title="Next steps: tools for benchmarking together"
       center
     >
-      <div className="grid grid-cols-2 gap-8">
-        <Card
-          title="Data"
-          items={[
-            "The banded shape of Scottish property income: calibrating to the SPI Public Use Tape distribution, and outputs you could check with your FRS and SPI access",
-            "Moving to a three-year pooled FRS, as you use",
-          ]}
-        />
-        <Card
-          title="Rules and results"
-          items={[
-            "Comparing results with your model on the measures where our estimates differ",
-            "The band E to H relief in Scottish CTR, and childcare cliffs",
-            "A shared set of test households, run against both models",
-          ]}
-        />
+      <div className="grid grid-cols-3 gap-6">
+        {nextSteps.map(({ Icon, title, text, rows }) => (
+          <div
+            key={title}
+            className="rounded-2xl border border-gray-200 bg-white p-7 shadow-sm"
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-pe-teal/10 text-pe-teal">
+              <Icon size={30} stroke={1.8} aria-hidden="true" />
+            </span>
+            <h2 className="mt-4 text-2xl font-semibold text-pe-dark">{title}</h2>
+            <p className="mt-1 text-lg font-medium text-pe-teal">{text}</p>
+            <ul className="mt-4 space-y-3 text-lg leading-snug text-gray-700">
+              {rows.map((row) => (
+                <li key={row} className="flex gap-3">
+                  <IconCircleCheck
+                    size={22}
+                    stroke={1.8}
+                    aria-hidden="true"
+                    className="mt-0.5 shrink-0 text-pe-teal"
+                  />
+                  <span>{row}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </Frame>
   );

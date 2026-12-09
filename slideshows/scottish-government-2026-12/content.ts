@@ -43,14 +43,6 @@ export const sources = {
     label: "SSI 2012/319",
     href: "https://www.legislation.gov.uk/ssi/2012/319/contents",
   },
-  ptaIssue: {
-    label: "policyengine-uk #3011",
-    href: "https://github.com/PolicyEngine/policyengine-uk/issues/3011",
-  },
-  ptaFix: {
-    label: "policyengine-uk #3013 (open)",
-    href: "https://github.com/PolicyEngine/policyengine-uk/pull/3013",
-  },
   rulespecUk: {
     label: "Axiom rulespec-uk",
     href: "https://github.com/TheAxiomFoundation/rulespec-uk",
@@ -134,37 +126,55 @@ export const publications: Publication[] = [
   },
 ];
 
-// Our estimates set beside the official ones, as published in each post.
+// Our estimates beside the official ones, as published in each post.
 export type Comparison = {
+  icon: "tax" | "property" | "baby" | "energy";
   measure: string;
+  year: string;
   ours: string;
+  oursDetail?: string;
   official: string;
+  officialDetail?: string;
   officialSource: string;
 };
 
 export const comparisons: Comparison[] = [
   {
-    measure: "Taxpayers paying less income tax than in the rest of the UK, 2027-28",
+    icon: "tax",
+    measure: "Taxpayers paying less income tax than in the rest of the UK",
+    year: "2027-28",
     ours: "56.8%",
     official: "Over 52%",
     officialSource: "Scottish Government",
   },
   {
-    measure: "Property income rates, revenue in 2027-28",
-    ours: "£90m (static)",
-    official: "£83m static, £76m after behaviour",
+    icon: "property",
+    measure: "Revenue from the property income rates",
+    year: "2027-28",
+    ours: "£90m",
+    oursDetail: "before behavioural responses",
+    official: "£83m",
+    officialDetail: "£76m after behavioural responses",
     officialSource: "Scottish Fiscal Commission",
   },
   {
-    measure: "Scottish Child Payment for under-ones, 2027-28",
-    ours: "15,000 children, £4.3m",
-    official: "12,000 children, £3.5m",
+    icon: "baby",
+    measure: "Scottish Child Payment at £40 a week for under-ones",
+    year: "2027-28",
+    ours: "£4.3m",
+    oursDetail: "15,000 children",
+    official: "£3.5m",
+    officialDetail: "12,000 children",
     officialSource: "Scottish Government",
   },
   {
-    measure: "£100 energy payment, 2026-27",
-    ours: "1.86m households, £186m",
-    official: "About 1.9m households",
+    icon: "energy",
+    measure: "The £100 energy payment",
+    year: "2026-27",
+    ours: "1.86m",
+    oursDetail: "households, costing £186m",
+    official: "About 1.9m",
+    officialDetail: "households",
     officialSource: "Scottish Government",
   },
 ];

@@ -1,6 +1,6 @@
 # Scottish Government meeting, 9 December 2026
 
-19 slides at `/slides/scottish-government-2026-12`, a follow-up to the
+18 slides at `/slides/scottish-government-2026-12`, a follow-up to the
 [9 October deck](../scottish-government-2026). Helen Price asked to "catch up
 and compare modelling" after seeing the Scottish Budget 2027-28 dashboard.
 Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
@@ -10,9 +10,9 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
 | 1 · The Scottish Budget 2027-28 | 3–6 | Vahid | The live dashboard (embedded), the four posts of 4 December, our estimates beside the official ones |
 | 2 · Property income in Scotland | 7–9 | Vahid, María | Helen's 16 November comparison with outturn; Microcosm #1145, #1535 and #1872 |
 | 3 · Scotland's microdata | 10–12 | María | 1,684 FRS households, pooling FRS years (#1838, #1765), new Scottish targets, the live calibration dashboard |
-| 4 · Council Tax Reduction | 13–15 | Vahid | What policyengine-uk simulates; the Pension Tax Allowance and pensioner CTR finding (#3011, fix #3013) |
-| 5 · Axiom and benchmarking | 16–17 | Max | Axiom's rule files, and how a government can run its own model against them |
-| 6 · Next steps | 18 | All | Where working together would help |
+| 4 · Council Tax Reduction | 13–14 | Vahid | What policyengine-uk simulates in Scotland, Wales and England, and Axiom's rule files |
+| 5 · Axiom and benchmarking | 15–16 | Max | Axiom's rule files, and how a government can run its own model against them |
+| 6 · Next steps | 17 | All | Tools and access for benchmarking data, simulations and policy scoring |
 
 ## Sources, checked on 9 December 2026
 
@@ -36,8 +36,7 @@ Call: 14:15 to 15:00 UK time, with Vahid, Max and María.
   figure for the pooled data.
 - **Calibration dashboard:** a Scotland geography filter was agreed on 8 December
   but isn't built yet.
-- **Scottish CTR:** the band E to H relief (reg 79(2)) and a second adult rebate
-  are not modelled. English working-age CTR is simulated for 5 councils only.
+- **Scottish CTR:** the band E to H relief (reg 79(2)) is not modelled. English working-age CTR is simulated for 5 councils only.
 - **Axiom:** 100 English councils' working-age schemes are encoded, out of 296.
   The Scottish award isn't assembled yet (rulespec-uk #442).
 - **Landfall:** its figures (6,619 cases on 19 November, no unexplained
