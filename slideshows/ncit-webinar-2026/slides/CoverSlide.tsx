@@ -4,7 +4,7 @@ import { speakers } from '@/lib/speakers';
 export default function CoverSlide() {
   return (
     <CoverSlideTemplate
-      title="Modeling what works: using data to assess child tax credit, EITC, SNAP, and other child poverty policies"
+      title="Estimating how child tax credits, EITCs, SNAP, and other policies affect child poverty"
       subtitle="The Child Poverty Impact Dashboard, with policy scenarios run live"
       contentClassName="pt-28"
       // An empty event hides the template's title-cased event line; the host goes in the date line.
