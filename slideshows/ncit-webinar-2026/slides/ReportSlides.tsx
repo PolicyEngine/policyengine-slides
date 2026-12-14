@@ -19,18 +19,7 @@ function ReportSlide({ title, reportId }: { title: string; reportId: number }) {
   return (
     <Slide>
       <SlideHeader>
-        <div className="flex items-baseline justify-between gap-6">
-          <SlideTitle>{title}</SlideTitle>
-          <a
-            href={src}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="font-mono text-lg text-pe-teal whitespace-nowrap pointer-events-auto"
-          >
-            Open report {reportId}
-          </a>
-        </div>
+        <SlideTitle>{title}</SlideTitle>
       </SlideHeader>
 
       <div
@@ -44,15 +33,26 @@ function ReportSlide({ title, reportId }: { title: string; reportId: number }) {
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setExpanded(true);
-          }}
-          className="absolute top-3 right-3 z-10 bg-white/90 hover:bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm transition-colors"
-        >
-          Expand
-        </button>
+        <div className="absolute top-3 right-3 z-10 flex gap-2">
+          <a
+            href={src}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white/90 hover:bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm transition-colors"
+          >
+            Open
+          </a>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setExpanded(true);
+            }}
+            className="bg-white/90 hover:bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-gray-700 shadow-sm transition-colors"
+          >
+            Expand
+          </button>
+        </div>
       </div>
 
       {expanded && (
@@ -90,11 +90,11 @@ function ReportSlide({ title, reportId }: { title: string; reportId: number }) {
 }
 
 export function AlabamaAllowanceSlide() {
-  return <ReportSlide title="Alabama: a $1,000 allowance per child under 18" reportId={111} />;
+  return <ReportSlide title="Alabama: $1,000 per child under 18" reportId={111} />;
 }
 
 export function MississippiUnder4Slide() {
-  return <ReportSlide title="Mississippi: a $2,000 allowance per child under 4" reportId={112} />;
+  return <ReportSlide title="Mississippi: $2,000 per child under 4" reportId={112} />;
 }
 
 export function TexasCtcSlide() {
@@ -106,9 +106,9 @@ export function FloridaAfaSlide() {
 }
 
 export function TexasSnapSlide() {
-  return <ReportSlide title="Texas: SNAP's income limit from 165% to 200% of poverty" reportId={116} />;
+  return <ReportSlide title="Texas: a SNAP income limit of 200% of poverty" reportId={116} />;
 }
 
 export function ArkansasEitcSlide() {
-  return <ReportSlide title="Arkansas: a state EITC at 20% of the federal credit" reportId={113} />;
+  return <ReportSlide title="Arkansas: a state EITC worth 20% of the federal" reportId={113} />;
 }
