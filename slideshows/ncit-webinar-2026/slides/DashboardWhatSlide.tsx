@@ -5,8 +5,7 @@ import { IconAdjustments, IconChartBar, IconLink, type Icon } from '@tabler/icon
 
 /**
  * The launch deck's slide of the same name, with the reform list matched to
- * the dashboard's controls as of December 2026: state income tax levers
- * appear only where the state has an income tax.
+ * the dashboard's tabs as of December 2026.
  */
 const cards: { icon: Icon; title: string; items: string[] }[] = [
   {
@@ -15,7 +14,7 @@ const cards: { icon: Icon; title: string; items: string[] }[] = [
     items: [
       'A federal proposal, such as restoring the 2021 child tax credit or the American Family Act',
       'A child allowance, with age tiers and an optional income phase-out',
-      'A state EITC or dependent exemption, where the state has an income tax',
+      'A state EITC or dependent exemption',
       'SNAP income limits and benefit rules',
     ],
   },
