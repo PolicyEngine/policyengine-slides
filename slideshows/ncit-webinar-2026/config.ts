@@ -19,7 +19,8 @@ import EndSlide from './slides/EndSlide';
  */
 export const ncitWebinar2026Config: SlideshowConfig = {
   id: 'ncit-webinar-2026',
-  title: 'Modeling What Works: Using Data to Assess Child Tax Credit, EITC, SNAP, and Other Child Poverty Policies',
+  // The full webinar title is on the cover slide; the gallery card allows 80 characters.
+  title: 'Modeling what works: using data to assess child poverty policies',
   description:
     'Webinar for the National Collaborative for Infants & Toddlers: the Child Poverty Impact Dashboard, with policy scenarios run live.',
   date: '2026-12-15',
