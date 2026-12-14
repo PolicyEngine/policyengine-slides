@@ -5,7 +5,7 @@ import SlideTitle from '@/components/layout/SlideTitle';
 const items: { text: string; subtext?: string }[] = [
   {
     text: 'Child poverty follows the Supplemental Poverty Measure',
-    subtext: 'It counts taxes and benefits, such as SNAP and tax credits, as family resources.',
+    subtext: 'It counts taxes and benefits, such as SNAP and tax credits, as family resources, and its poverty line varies with local rents.',
   },
   { text: '“Ages 0 to 3” means children under 4' },
   {

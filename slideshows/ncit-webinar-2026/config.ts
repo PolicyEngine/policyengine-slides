@@ -1,13 +1,20 @@
 import { SlideshowConfig } from '@/lib/types';
 import { speakers } from '@/lib/speakers';
 import WhatIsPESlide from '@/slideshows/cpid-webinar-2026/slides/WhatIsPESlide';
-import SpmComponentsSlide from '@/slideshows/cpid-webinar-2026/slides/SpmComponentsSlide';
 import DashboardLiveSlide from '@/slideshows/cpid-webinar-2026/slides/DashboardLiveSlide';
 import CoverSlide from './slides/CoverSlide';
 import TodaySlide from './slides/TodaySlide';
 import DashboardWhatSlide from './slides/DashboardWhatSlide';
 import ReadingResultsSlide from './slides/ReadingResultsSlide';
 import QuestionsSlide from './slides/QuestionsSlide';
+import {
+  AlabamaAllowanceSlide,
+  MississippiUnder4Slide,
+  TexasCtcSlide,
+  FloridaAfaSlide,
+  TexasSnapSlide,
+  ArkansasEitcSlide,
+} from './slides/ReportSlides';
 import EndSlide from './slides/EndSlide';
 
 /**
@@ -34,10 +41,15 @@ export const ncitWebinar2026Config: SlideshowConfig = {
     CoverSlide,
     TodaySlide,
     WhatIsPESlide,
-    SpmComponentsSlide,
     DashboardWhatSlide,
-    DashboardLiveSlide,
     ReadingResultsSlide,
+    AlabamaAllowanceSlide,
+    MississippiUnder4Slide,
+    TexasCtcSlide,
+    FloridaAfaSlide,
+    TexasSnapSlide,
+    ArkansasEitcSlide,
+    DashboardLiveSlide,
     QuestionsSlide,
     EndSlide,
   ],
