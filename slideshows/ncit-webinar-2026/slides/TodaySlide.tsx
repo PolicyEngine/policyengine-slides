@@ -7,7 +7,7 @@ const steps: string[] = [
   'Reading the results',
   'Four reports: New York, Alabama, Florida and Texas',
   'Your states and policies, run live',
-  'Questions',
+  'Q&A',
 ];
 
 export default function TodaySlide() {
