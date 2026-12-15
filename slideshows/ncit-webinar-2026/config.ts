@@ -9,11 +9,9 @@ import ReadingResultsSlide from './slides/ReadingResultsSlide';
 import QuestionsSlide from './slides/QuestionsSlide';
 import {
   AlabamaAllowanceSlide,
-  MississippiUnder4Slide,
-  TexasCtcSlide,
-  FloridaAfaSlide,
+  NewYorkEitcSlide,
+  FloridaCtcSlide,
   TexasSnapSlide,
-  ArkansasEitcSlide,
 } from './slides/ReportSlides';
 import EndSlide from './slides/EndSlide';
 
@@ -44,13 +42,11 @@ export const ncitWebinar2026Config: SlideshowConfig = {
     DashboardWhatSlide,
     ReadingResultsSlide,
     AlabamaAllowanceSlide,
-    MississippiUnder4Slide,
-    TexasCtcSlide,
-    FloridaAfaSlide,
+    NewYorkEitcSlide,
+    FloridaCtcSlide,
     TexasSnapSlide,
-    ArkansasEitcSlide,
-    DashboardLiveSlide,
     QuestionsSlide,
+    DashboardLiveSlide,
     EndSlide,
   ],
 };

@@ -5,7 +5,7 @@ import Slide from '@/components/core/Slide';
 import SlideHeader from '@/components/layout/SlideHeader';
 import SlideTitle from '@/components/layout/SlideTitle';
 
-/** The six reports David ran before the webinar, each embedded live from the
+/** The four reports run before the webinar, each embedded live from the
  * dashboard so the presenters stay in the deck instead of switching to a
  * browser. Each slide shows the report's own results, so the deck carries no
  * numbers of its own. */
@@ -93,22 +93,14 @@ export function AlabamaAllowanceSlide() {
   return <ReportSlide title="Alabama: $1,000 per child under 18" reportId={111} />;
 }
 
-export function MississippiUnder4Slide() {
-  return <ReportSlide title="Mississippi: $2,000 per child under 4" reportId={112} />;
+export function NewYorkEitcSlide() {
+  return <ReportSlide title="New York: a state EITC worth 50% of the federal" reportId={122} />;
 }
 
-export function TexasCtcSlide() {
-  return <ReportSlide title="Texas: restoring the 2021 child tax credit" reportId={114} />;
-}
-
-export function FloridaAfaSlide() {
-  return <ReportSlide title="Florida: the American Family Act" reportId={115} />;
+export function FloridaCtcSlide() {
+  return <ReportSlide title="Florida: restoring the 2021 child tax credit" reportId={29} />;
 }
 
 export function TexasSnapSlide() {
   return <ReportSlide title="Texas: a SNAP income limit of 200% of poverty" reportId={116} />;
-}
-
-export function ArkansasEitcSlide() {
-  return <ReportSlide title="Arkansas: a state EITC worth 20% of the federal" reportId={113} />;
 }

@@ -5,7 +5,7 @@ import SlideTitle from '@/components/layout/SlideTitle';
 const steps: string[] = [
   'PolicyEngine and the Child Poverty Impact Dashboard',
   'Reading the results',
-  'Six reports run in advance: Alabama, Mississippi, Texas, Florida and Arkansas',
+  'Four reports run in advance: Alabama, New York, Florida and Texas',
   'Your states and policies, run live',
   'Questions',
 ];
