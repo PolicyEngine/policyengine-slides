@@ -12,7 +12,7 @@ const cards: { icon: Icon; title: string; items: string[] }[] = [
     icon: IconAdjustments,
     title: 'Pick a reform',
     items: [
-      'A federal proposal, such as restoring the 2021 child tax credit or the American Family Act',
+      'A federal proposal, such as restoring the 2021 Child Tax Credit or the American Family Act',
       'A child allowance, with age tiers and an optional income phase-out',
       'A state EITC or dependent exemption',
       'SNAP income limits and benefit rules',
