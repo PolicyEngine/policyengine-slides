@@ -98,7 +98,7 @@ export function NewYorkEitcSlide() {
 }
 
 export function FloridaCtcSlide() {
-  return <ReportSlide title="Florida: restoring the 2021 child tax credit" reportId={29} />;
+  return <ReportSlide title="Florida: restoring the 2021 Child Tax Credit" reportId={29} />;
 }
 
 export function TexasSnapSlide() {
