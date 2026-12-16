@@ -35,9 +35,9 @@ export const rf2026Config: SlideshowConfig = {
   title: "PolicyEngine UK and the Resolution Foundation's modelling",
   description:
     "PolicyEngine UK and its Microcosm data, and ways for the Resolution Foundation and PolicyEngine to work together.",
-  date: "2026-11-30",
+  date: "2027-01-04",
   location: "Resolution Foundation",
-  footerText: "Resolution Foundation · 30 November 2026",
+  footerText: "Resolution Foundation · 4 January 2027",
   countSlides: true,
   hideNavHint: true,
   slides: [

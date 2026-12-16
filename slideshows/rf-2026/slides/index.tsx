@@ -344,7 +344,7 @@ export function TitleSlide() {
           ))}
         </div>
         <div className="pt-2 text-center text-white opacity-70">
-          <p>Resolution Foundation · 30 November 2026</p>
+          <p>Resolution Foundation · 4 January 2027</p>
         </div>
       </div>
     </Slide>
@@ -505,7 +505,7 @@ export function RulesSlide() {
       section="model"
       title="How the rules are encoded"
       scale={1.05}
-      subtitle="Parameters with references, formulas and tests, in the open"
+      subtitle="Public parameters, formulas and tests"
     >
       <div className="grid grid-cols-[1.45fr_1fr] items-center gap-[calc(var(--u)*2)]">
         <Reveal step={1} className={styles.code}>
@@ -521,7 +521,7 @@ export function RulesSlide() {
         </Reveal>
         <div>
           <Reveal step={2} className={styles.vsteps}>
-            <p className={styles.rowLabel}>policyengine-uk 2.179.0</p>
+            <p className={styles.rowLabel}>policyengine-uk 3.6.9</p>
             {rulesFacts.map((fact) => (
               <div key={fact.label} className={`${styles.stat} ${styles.statMedium}`}>
                 <Badge icon={fact.icon} size="large" />
@@ -559,7 +559,7 @@ export function RulesSlide() {
 
 export function CoverageSlide() {
   return (
-    <Frame section="model" title="What the UK model covers" scale={1.08} subtitle="Complete, partial and in progress">
+    <Frame section="model" title="What the UK model covers" scale={1.08} subtitle="Programme coverage in policyengine-uk 3.6.9">
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={{ gridTemplateColumns: "1fr 1.25fr 1.15fr 0.75fr" }}>
         {coverage.map((group, index) => (
           <Reveal key={group.title} step={index + 1} className={`${styles.card} ${styles.cardCompact}`}>
@@ -614,7 +614,7 @@ export function MicrocosmBuildSlide() {
           );
         })}
       </div>
-      <FootItems step={microcosmFlow.length} items={microcosmFootItems} note="FRS-derived; UK Data Service licence" />
+      <FootItems step={microcosmFlow.length} items={microcosmFootItems} note="policyengine.py 6.28.3" />
     </Frame>
   );
 }
@@ -715,28 +715,18 @@ export function CalibrationDashboardSlide() {
   return (
     <Frame
       section="model"
-      title="The calibration dashboard, live"
+      title="The calibration dashboard"
       scale={1.1}
       fill
-      subtitle="Every target and its fit, for the certified build of 22 November 2026; in-sample"
+      subtitle="In-sample fit for the certified 11 December 2026 build"
     >
-      <Only when="live">
-        <Embed href={sources.dashboard.href} title={sources.dashboard.label} zoom={0.8} />
-      </Only>
-      <Only when="export">
-        <div className={styles.dashCard}>
-          <div className={styles.embedBar}>
-            <span className={styles.embedAddress}>
-              <IconWorld stroke={1.8} aria-hidden="true" />
-              {new URL(sources.dashboard.href).host}
-            </span>
-          </div>
-          <div className={styles.dashBody}>
-            <h2 className={styles.figureTitle}>On the live page</h2>
-            <Tiles items={calibrationPages} count={2} />
-          </div>
+      <div className={styles.dashCard}>
+        <div className={styles.dashBody}>
+          <h2 className={styles.figureTitle}>Microcosm UK 2024–25</h2>
+          <Tiles items={calibrationPages} count={2} />
+          <p className={styles.targetsFoot}>1,525 of 1,540 published fits are within 10% of target (99.0%).</p>
         </div>
-      </Only>
+      </div>
     </Frame>
   );
 }
@@ -748,7 +738,7 @@ export function BudgetDashboardSlide() {
       title="The Autumn Budget 2026 dashboard, by constituency"
       scale={1.1}
       fill
-      subtitle="Budget measures by constituency, age and income"
+      subtitle="Budget measures by constituency, age and income · 25 October 2026 build"
     >
       <Only when="live">
         <Embed href={sources.budgetDashboard.href} title={sources.budgetDashboard.label} views={budgetViews} />
@@ -932,7 +922,7 @@ export function DataCompareSlide() {
       section="compare"
       title="PolicyEngine, the IPPR model and UKMOD"
       scale={1.15}
-      subtitle="Six points of comparison, from published sources; please correct us on the IPPR model"
+      subtitle="Six comparisons, including UKMOD’s April 2026 report. Please correct us on the IPPR model."
     >
       <div className={styles.cmp}>
         <span />
@@ -975,7 +965,7 @@ export function RulesCompareSlide() {
 // ---------- 18. Calibration ----------
 
 export function CalibrationSlide() {
-  const { stats, beforeAfter, publishers, foot } = calibration;
+  const { stats, fits, publishers, foot } = calibration;
   const total = publishers.reduce((sum, row) => sum + row.count, 0);
   const max = Math.max(...publishers.map((row) => row.count));
   return (
@@ -983,7 +973,7 @@ export function CalibrationSlide() {
       section="model"
       title="Calibration: weights fitted to official statistics"
       scale={1.1}
-      subtitle="Certified build of 22 November 2026. In-sample fit"
+      subtitle="In-sample fit for the certified 11 December 2026 build"
     >
       <div className={styles.calib}>
         <Reveal step={1} className={styles.calibStats}>
@@ -1008,18 +998,16 @@ export function CalibrationSlide() {
           ))}
         </Reveal>
         <Reveal step={2}>
-          <p className={styles.rowLabel}>Within 10%: starting weights → fitted</p>
-          <div className={styles.beforeAfter}>
-            {beforeAfter.map((row) => (
+          <p className={styles.rowLabel}>Within 10% of target</p>
+          <div className={styles.beforeAfter} style={{ gridTemplateColumns: "1fr auto auto" }}>
+            {fits.map((row) => (
               <Fragment key={row.label}>
                 <span className={styles.baLabel}>{row.label}</span>
-                <span className={styles.baBefore}>{row.before}</span>
-                <IconArrowRight stroke={2.2} aria-hidden="true" />
-                <span className={styles.baAfter}>{row.after}</span>
+                <span className={styles.baBefore}>{row.count}</span>
+                <span className={styles.baAfter}>{row.share}</span>
               </Fragment>
             ))}
           </div>
-          <p className={styles.calibNote}>Starting weights already include the SPI copies</p>
         </Reveal>
         <Reveal step={3}>
           <p className={styles.rowLabel}>Targets by publisher ({total.toLocaleString("en-GB")})</p>
@@ -1039,11 +1027,7 @@ export function CalibrationSlide() {
       <Foot step={3}>
         {foot}
         <br />
-        <span className={styles.footMuted}>{calibration.footNote} </span>
-        <a href={sources.dashboard.href} target="_blank" rel="noopener noreferrer" className={`${styles.footLink} pointer-events-auto`} onClick={(event) => event.stopPropagation()}>
-          Calibration dashboard, pinned to the build
-          <IconExternalLink stroke={1.8} aria-hidden="true" />
-        </a>
+        <span className={styles.footMuted}>{calibration.footNote}</span>
       </Foot>
     </Frame>
   );
@@ -1193,7 +1177,7 @@ export function ClosingSlide() {
             target="_blank"
             rel="noreferrer"
             onClick={(event) => event.stopPropagation()}
-            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 transition-colors hover:bg-white/20"
+            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 transition-colors last:col-span-2 last:justify-center hover:bg-white/20"
           >
             <Badge icon={href.startsWith("mailto:") ? IconMail : IconWorld} size="small" />
             <span className="font-medium">{label}</span>

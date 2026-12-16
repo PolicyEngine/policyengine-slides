@@ -1,23 +1,8 @@
-// Content for PolicyEngine's slides for the Resolution Foundation,
-// 30 November 2026.
-//
-// Every figure and claim below carries a comment naming its source; the
-// links are in "sources", pinned to a commit or a publication date. Two
-// kinds of source appear:
-// - Figures about the Microcosm UK data come from one build only: the
-//   certified national build of 22 November 2026
-//   (microcosm-uk-2024-25-national/uk-frs-calibration-attempt-
-//   20261122T100732Z-b891aa69, certified in policyengine.py 6.20.3 on 24
-//   November; manifest at tag 6.20.3, commit 81bac43), as the public
-//   calibration dashboard reports it (its data routes, read 25 November
-//   2026; the method reproduces every 15 November figure the BIST deck
-//   cites). Results run on other builds carry a run label where they are
-//   shown (on the slide, or in the notes for the scorecard rows).
-// - Statements about what the code can do (the mapping tables on slide 14
-//   and 14, the routes on slide 18) were read on 25 November 2026 at
-//   policyengine-uk 5987eb3 (v2.180.0), microcosm cac12ab, policyengine.py
-//   81bac43 (v6.20.3) and policyengine-app-v2 d27867f. These are
-//   capabilities of the code, not figures from a build.
+// Resolution Foundation, 4 January 2027. Sources checked 16 December 2026.
+// policyengine.py 6.28.3 pins the 11 December national build e735f9c8
+// and 10 December local build d9b525cf. It certifies policyengine-uk 3.0.1.
+// Counts and coverage describe policyengine-uk 3.6.9. See README.md for
+// the public diagnostics, methods and dated comparisons on earlier builds.
 //
 // Descriptions of the IPPR tax-benefit model and of the Resolution
 // Foundation's method come only from published sources, each dated: the
@@ -26,7 +11,7 @@
 // CeMPA working paper 7/21. Where we found nothing published, the slides say
 // "Not found in published sources", which means only that.
 //
-// The six parts are "parts" below; the slide order is in config.ts.
+// The part tracker includes the backup. See config.ts for slide order.
 
 import {
   IconAdjustmentsHorizontal,
@@ -93,10 +78,10 @@ import {
   type Icon,
 } from "@tabler/icons-react";
 
-const ukCommit = "5987eb3";
-const microcosmCommit = "cac12ab";
-const pythonCommit = "81bac43";
-const appCommit = "d27867f";
+const ukCommit = "147c40b2";
+const microcosmCommit = "810055eb0";
+const pythonCommit = "118cd935";
+const appCommit = "f8a2bd2d";
 const scorecardCommit = "771c028d2647b36c6ced19504d9f772637dcaa3b";
 const ukRepo = `https://github.com/PolicyEngine/policyengine-uk/blob/${ukCommit}/policyengine_uk`;
 const ukTree = `https://github.com/PolicyEngine/policyengine-uk/tree/${ukCommit}/policyengine_uk`;
@@ -120,9 +105,7 @@ export const sources = {
   // policyengine.org/uk/donate, as quoted in the Autumn Budget 2026 deck
   // (slideshows/autumn-budget-2026/content.ts, "about").
   about: { label: "About PolicyEngine", href: "https://www.policyengine.org/uk/donate" },
-  // The BIST deck in this repository, commit ed87705 (21 November 2026): the
-  // source of the rule-base counts, the Microcosm build steps, the
-  // calibration fit, the breakdowns and the users.
+  // The BIST deck gives the counting method, examples and users.
   bist: {
     label: "BIST deck, 19 November 2026",
     href: "https://github.com/PolicyEngine/policyengine-slides/tree/ed87705/slideshows/bist-2026",
@@ -191,7 +174,7 @@ export const sources = {
     label: "Nuffield Foundation project page, grant 2",
     href: "https://www.nuffieldfoundation.org/project/advancing-evidence-based-policy-with-ai-tax-benefit-microsimulation",
   },
-  // ---- Code, pinned to the commits read on 25 November 2026 ----
+  // ---- Code references as of 16 December 2026 ----
   programs: { label: "policyengine-uk programme registry", href: `${ukRepo}/programs.yaml` },
   growth: {
     label: "Growth parameters (OBR October 2026)",
@@ -246,12 +229,6 @@ export const sources = {
   },
   appSearch: { label: "Web app parameter search", href: `${appRepo}/libs/parameterSearch.ts` },
   // ---- Dashboards and analyses ----
-  // The calibration dashboard, pinned to the certified build of 22 November
-  // 2026.
-  dashboard: {
-    label: "Calibration dashboard, pinned to the 22 November build",
-    href: "https://calibration-diagnostics.vercel.app/calibration/dashboard/microcosm?country=uk&release=microcosm-uk-2024-25-national/uk-frs-calibration-attempt-20261122T100732Z-b891aa69",
-  },
   // Untargeted checks against HBAI (HBAI is not a calibration target):
   // microcosm#1334 on the 19 October build (absolute poverty before housing
   // costs 12.2% against HBAI's 15.9%; median income about 6% high; the
@@ -291,10 +268,6 @@ export const sources = {
   // result from eight outside modellers (RF 489, UKMOD 152, IFS 86, IPPR 20,
   // JRF 4, CPAG 2, FAI 1, WBG 1). The case-level UKMOD comparison is listed
   // as pending. It has no TAXBEN lane.
-  scorecard: {
-    label: "PolicyEngine scorecard",
-    href: "https://policyengine-scorecard.vercel.app/scorecard",
-  },
   scorecardCode: {
     label: "policyengine-scorecard, commit 771c028",
     href: `https://github.com/PolicyEngine/policyengine-scorecard/tree/${scorecardCommit}/app/public/data`,
@@ -462,7 +435,7 @@ export const inBrief = [
   {
     label: "Main gaps",
     icon: IconPuzzle,
-    text: "Poverty below HBAI’s, future-year weights, take-up fixed at build, an earlier-policy baseline",
+    text: "Child poverty on the 22 November build, future-year weights, take-up fixed at build, an earlier-policy baseline",
   },
 ];
 
@@ -602,32 +575,26 @@ export const modelFootItems = [
 ];
 
 // ---------- Slide 6: how the rules are encoded ----------
-// The snippet is the BIST deck's (abridged from policyengine-uk 2.179.0,
-// variables/gov/hmrc/income_tax/allowances/personal_allowance.py). Counts at
-// 2.179.0 from the BIST deck: 1,086 parameter files under parameters/gov,
-// 998 with a reference; 1,513 variables; 6,782 YAML test cases. The registry
-// line is programs.yaml at 2.180.0 ("programs"): 58 programmes, 39 complete
-// and 19 partial.
+// Abridged from utils/income_tax.py, before the Marriage Allowance transfer.
+// Count YAML files in parameters/gov, Variable subclasses in variables,
+// named cases in tests/policy and entries in programs.yaml at UK 3.6.9.
 export const rulesCode = {
-  title: "The personal allowance, abridged",
-  code: `class personal_allowance(Variable):
-    value_type = float
-    entity = Person
-    definition_period = YEAR
-
-    def formula(person, period, parameters):
-        params = parameters(period)
-        PA = params.gov.hmrc.income_tax.allowances.personal_allowance
-        ANI = person("adjusted_net_income", period)
-        excess = max_(0, ANI - PA.maximum_ANI)
-        reduction = excess * PA.reduction_rate
-        return max_(0, np.ceil(PA.amount - reduction))`,
+  title: "Personal allowance before a Marriage Allowance election",
+  code: `def personal_allowance_before_election(
+    person, period, parameters
+):
+    params = parameters(period)
+    pa = params.gov.hmrc.income_tax.allowances.personal_allowance
+    ani = person("adjusted_net_income", period)
+    excess = max_(0, ani - pa.maximum_ANI)
+    reduction = excess * pa.reduction_rate
+    return max_(0, np.ceil(pa.amount - reduction))`,
 };
 
 export const rulesFacts = [
-  { icon: IconAdjustmentsHorizontal, value: "1,086", label: "parameter files", text: "998 with a reference" },
-  { icon: IconMathFunction, value: "1,513", label: "variables", text: "Inputs, and formulas over arrays" },
-  { icon: IconTestPipe, value: "6,782", label: "YAML test cases", text: "Inputs and the expected output" },
+  { icon: IconAdjustmentsHorizontal, value: "1,179", label: "parameter files", text: "1,091 with a reference" },
+  { icon: IconMathFunction, value: "1,612", label: "variables", text: "Inputs and formulas over arrays" },
+  { icon: IconTestPipe, value: "7,667", label: "YAML test cases", text: "Inputs and the expected output" },
 ];
 
 export const rulesEntities = [
@@ -637,17 +604,15 @@ export const rulesEntities = [
 ];
 
 export const rulesRegistry = {
-  text: "58 programmes in the registry: 39 complete, 19 partial",
-  label: "policyengine-uk 2.180.0, programs.yaml",
+  text: "64 programmes in the registry, 38 complete and 26 partial",
+  label: "policyengine-uk 3.6.9, programs.yaml",
 };
 
 // ---------- Slide 7: coverage ----------
-// policyengine-uk programs.yaml at 2.180.0 ("programs"), complete and
+// policyengine-uk programs.yaml at 3.6.9 ("programs"), complete and
 // partial, with the BIST deck's "outside the model" (corporation tax; firms
 // as entities). The registry lists alcohol, tobacco and gambling duties as
-// partial; the code models them on imputed spending (variables/gov/hmrc:
-// vat.py, fuel_duty, alcohol_duty, tobacco_duty, gambling_duty), and
-// the slide follows the registry. Council Tax Reduction: Scotland, Wales,
+// partial. The slide follows the registry. Council Tax Reduction: Scotland, Wales,
 // England's pensioner scheme and five English working-age schemes (Merton,
 // Kingston, Newham, Westminster, Oxford) are simulated ("ctr").
 export const coverage = [
@@ -656,7 +621,7 @@ export const coverage = [
     title: "Taxes",
     tag: tags.done,
     items: [
-      "Income tax, with Scottish rates; National Insurance; capital gains tax",
+      "Income tax with Scottish and Welsh rates, National Insurance and capital gains tax",
       "VAT; fuel duty",
       "SDLT and LBTT; council tax (Great Britain)",
     ],
@@ -668,7 +633,7 @@ export const coverage = [
     items: [
       "Universal Credit, Pension Credit, State Pension, Housing Benefit, legacy benefits and tax credits",
       "Child Benefit; PIP, DLA, Attendance Allowance, Carer’s Allowance; benefit cap",
-      "Winter Fuel Payment; Scottish Child Payment; Household Energy Payment",
+      "Winter Fuel Payment and Scottish Child Payment",
       "England childcare entitlements; Tax‑Free Childcare",
     ],
   },
@@ -677,9 +642,11 @@ export const coverage = [
     title: "Partial",
     tag: tags.partly,
     items: [
-      "Council Tax Reduction: Scotland, Wales, England’s pensioner scheme and five English working‑age schemes",
-      "Alcohol, tobacco and gambling duties; vehicle excise duty",
-      "Business rates, allocated by shareholding; Warm Home Discount",
+      "Council Tax Reduction for Scotland, Wales, English pensioners and five English working-age schemes",
+      "Household Energy Payment in England and Wales",
+      "Six Scottish disability, Best Start and heating benefits",
+      "Alcohol, tobacco and gambling duties, vehicle excise duty",
+      "Business rates by shareholding and Warm Home Discount",
     ],
   },
   {
@@ -701,41 +668,34 @@ export const coverageFoot =
   "In the code, not yet in the registry: Welsh LTT, LHA, the two-child limit, the council tax surcharge.";
 
 // ---------- Slide 8: the household file ----------
-// The Microcosm build (22 November build, microcosm 41053d9, whose
-// source_stages.json lists 57 stages; the BIST deck's 15 November build had
-// 56, without uc_new_claimant_draw): 57 source stages, each survey file pinned by SHA-256; FRS
-// 2024-25 base; copies of FRS households take incomes from the SPI 2022-23
-// public-use file, with more copies in the bands above £200k, £500k, £1m
-// and £2m; WAS round 8, LCF 2024-25, the Effects of Taxes and Benefits
-// (ETB) and the National Travel Survey (NTS); quantile-regression forests;
-// take-up drawn to DWP and HMRC rates or caseloads, reporters always claim;
-// calibration to 1,536 targets with each weight bounded at 10 times its
-// starting weight; 78,450 household records.
+// The released build's uk/source_stages.json lists 67 stages. See
+// uk_runtime/local_doctrine.py for the FRS counts and national_doctrine.py
+// for the weight ceiling. The diagnostics publish 1,540 fits for 2025.
 export const microcosmFlow = [
-  { icon: IconUsers, owner: "FRS 2024–25", title: "Base", text: "Family Resources Survey households" },
+  { icon: IconUsers, owner: "FRS 2024–25", title: "Base", text: "16,288 Family Resources Survey households" },
   {
     icon: IconReceiptTax,
     owner: "HMRC SPI 2022–23",
     title: "Top incomes",
-    text: "FRS copies take SPI incomes; more above £200k",
+    text: "The build places SPI income donors on FRS records",
   },
   {
     icon: IconWallet,
     owner: "WAS, LCF, ETB, NTS",
     title: "Wealth and spending",
-    text: "Imputed with quantile-regression forests",
+    text: "A regression forest draws the budget. One donor supplies the spending mix",
   },
   {
     icon: IconHeartHandshake,
     owner: "DWP and HMRC",
     title: "Take-up",
-    text: "Reported recipients always claim; others drawn to official rates or caseloads",
+    text: "Claim flags drawn to match official rates or caseloads",
   },
   {
     icon: IconTargetArrow,
     owner: "Official totals",
     title: "Calibration",
-    text: "1,536 targets; each weight at most 10 times its start",
+    text: "1,540 published fits. Weights can rise to 10 times their start",
   },
 ];
 
@@ -743,23 +703,21 @@ export const microcosmResult = {
   icon: IconDatabase,
   owner: "The result",
   title: "Microcosm UK 2024–⁠25",
-  text: "78,450 household records; certified build of 22 Nov 2026",
+  text: "79,266 household records in the certified 11 Dec 2026 build",
 };
 
 export const microcosmFootItems = [
-  { icon: IconPin, text: "57 source stages, each pinned" },
+  { icon: IconPin, text: "67 source stages, survey files pinned" },
   { icon: IconLockOpen, text: "Open code" },
   { icon: IconKey, text: "Records not public: access by token" },
 ];
 
 export const microcosmFoot =
-  "57 source stages, each pinned. Open code. Records are FRS-derived (UK Data Service licence): not public, access by token.";
+  "67 source stages. Open code. Access to FRS-derived records by token.";
 
 // ---------- Slide 11: breakdowns ----------
-// The BIST deck's breakdowns (policyengine.py 810a59e outputs). Vigintiles:
-// calculate_decile_impacts(..., quantiles=20) and decile_variable= in
-// policyengine.py 81bac43 ("deciles", "decileGrouping"); the web app shows
-// deciles only ("appReport").
+// policyengine.py 6.28.3 supports quantiles=20 and decile_variable=
+// ("deciles", "decileGrouping"). See docs/disclosure.md for local intervals.
 export type Breakdown = { text: string; tag?: Tag };
 
 export const breakdowns: { icon: Icon; title: string; items: Breakdown[] }[] = [
@@ -787,8 +745,8 @@ export const breakdowns: { icon: Icon; title: string; items: Breakdown[] }[] = [
     title: "By geography",
     items: [
       { text: "12 regions and nations" },
-      { text: "650 constituencies, 361 local authorities (separate file)" },
-      { text: "Published where 10+ survey households lie behind a number; 90% intervals" },
+      { text: "650 constituencies, 361 local authorities (three pooled FRS years)" },
+      { text: "At least 10 distinct survey households for local results, with 90% intervals" },
     ],
   },
   {
@@ -808,14 +766,11 @@ export const breakdowns: { icon: Icon; title: string; items: Breakdown[] }[] = [
 //   programmes report, 6 June 2025 (policyengine-app-v2 posts).
 // - Public services: variables for NHS, education and transport subsidy in
 //   policyengine-uk; Nuffield also names adult social care, which a search
-//   of policyengine-uk 5987eb3 did not find.
-// - Local areas: 650 constituencies and 361 local authorities, certified
-//   local-area file of 23 November 2026 (7081d968, certified in
-//   policyengine.py 6.20.3; the constituency and local authority lists are
-//   unchanged).
+//   of policyengine-uk 147c40b2 did not find.
+// - Local areas use d9b525cf (10 December 2026, policyengine.py 6.28.3).
 // - Comparison dashboard: Nuffield describes a dashboard validating against
 //   other microsimulation models at household level. What exists is the
-//   public scorecard ("scorecard", "scorecardCode"); its IPPR rows are the
+//   public scorecard ("scorecardCode"). Its IPPR rows are the
 //   think tank's publications (77 rows, one with a PolicyEngine value), not
 //   runs of the IPPR model; the case-level UKMOD comparison is pending.
 // - AI interface: the Claude Code plugin (PolicyEngine/policyengine-claude)
@@ -931,10 +886,10 @@ export const budgetTabs = [
 export const budgetRunLabel = "policyengine 6.11.1; Microcosm build of 25 Oct 2026; OBR October 2026 forecast";
 
 export const calibrationPages: TileItem[] = [
-  { icon: IconTargetArrow, title: "Targets", text: "All 1,536, with each fit" },
-  { icon: IconRoute, title: "Pipeline", text: "57 source stages" },
+  { icon: IconTargetArrow, title: "Targets", text: "1,540 published fits for 2025" },
+  { icon: IconRoute, title: "Pipeline", text: "67 source stages" },
   { icon: IconDatabase, title: "Datasets", text: "Each survey file, pinned" },
-  { icon: IconMathFunction, title: "Variables", text: "What the build holds" },
+  { icon: IconMathFunction, title: "Variables", text: "Including UC households by number of children" },
 ];
 
 export const budgetViews = [
@@ -1012,10 +967,7 @@ export const rfReportsFoot =
 // through the IPPR Tax Benefit Model" and lists the wage floor, spillovers,
 // earnings uprating and the RPI cap under that heading; the WAS savings
 // imputation is RF's. Rents follow ONS PIPR, then earnings with a 12-month
-// lag. Annex 1 names "DWP's Family Resources Survey and Households Below
-// Average Income statistics, 2023-24" (p.34) and does not mention the SPI;
-// that HBAI incomes carry DWP's SPI adjustment is our inference from HBAI's
-// published method, so the slide says so. Annex 1 also says benefit
+// lag. Annex 1 gives the FRS and HBAI survey years on p.34 and says
 // deductions (debt and advance repayments) are modelled and sanctions are
 // not (p.37).
 export const rfMethod = [
@@ -1023,7 +975,7 @@ export const rfMethod = [
     icon: IconDatabase,
     owner: "RF",
     title: "Base data",
-    text: "FRS and HBAI 2023–24 (2024–25 in the October 2026 work); HBAI’s SPI adjustment, our inference",
+    text: "FRS and HBAI 2023–24 in LSO 2026, then 2024–25 in the October 2026 work",
   },
   {
     icon: IconScale,
@@ -1122,7 +1074,7 @@ export const usesTable: MapRow[] = [
     icon: IconUsers,
     label: "Child poverty, with and without a policy",
     where: "LSO, Feb 2026",
-    today: "Runs on four HBAI measures; poor larger families under-weighted, so effects likely understated",
+    today: "Four HBAI measures. The 22 November build underweighted poor larger families",
     tags: [tags.partly],
     step: 2,
   },
@@ -1138,7 +1090,7 @@ export const usesTable: MapRow[] = [
     icon: IconHeartHandshake,
     label: "Non-take-up",
     where: "Billing me softly, Aug 2026",
-    today: "Entitlement run in Python for five benefits",
+    today: "Python claim overrides need separate UC housing and Child Benefit checks",
     tags: [tags.partly],
     step: 2,
   },
@@ -1188,8 +1140,8 @@ export const usesGroups: StatusGroup[] = [
     items: [
       { icon: IconScale, title: "Ranking income", text: "Default unequivalised; HBAI built in" },
       { icon: IconTrendingUp, title: "Projections", text: "OBR uprating; no future reweighting" },
-      { icon: IconUsers, title: "Child poverty", text: "Larger families under-weighted" },
-      { icon: IconHeartHandshake, title: "Non-take-up", text: "Five benefits, in Python" },
+      { icon: IconUsers, title: "Child poverty", text: "Gap on the 22 November build" },
+      { icon: IconHeartHandshake, title: "Non-take-up", text: "Separate claim and payment checks" },
       { icon: IconPigMoney, title: "Pensions costings", text: "Smoothed link not yet written" },
     ],
   },
@@ -1216,8 +1168,8 @@ export const stepsGroups: StatusGroup[] = [
   {
     tag: tags.partly,
     items: [
-      { icon: IconDatabase, title: "Latest FRS and HBAI", text: "Poverty below HBAI so far" },
-      { icon: IconHeartHandshake, title: "PIP caseloads", text: "Calibrated for 2025 only" },
+      { icon: IconDatabase, title: "Latest FRS and HBAI", text: "Child poverty gap on the 22 November build" },
+      { icon: IconHeartHandshake, title: "PIP caseloads", text: "England, fitted for 2025 only" },
       { icon: IconCoins, title: "Earnings and pensions", text: "No minimum-wage floor found" },
       { icon: IconHome, title: "Rents", text: "By region to 2025–26, then UK" },
       { icon: IconUsers, title: "Take-up", text: "Drawn at build, not per run" },
@@ -1236,7 +1188,7 @@ export const stepsGroups: StatusGroup[] = [
 
 export const usesFoot = [
   "In the baseline today: two-child limit abolished from 6 April 2026; the benefit cap; the Universal Credit rebalancing.",
-  "Checked against policyengine-uk 5987eb3, microcosm cac12ab and policyengine.py 81bac43, 25 November 2026.",
+  "16 December 2026. PolicyEngine UK 3.6.9, Microcosm 810055eb0 and policyengine.py 6.28.3.",
 ];
 
 // Table B. Sources by row:
@@ -1245,8 +1197,8 @@ export const usesFoot = [
 // "staticAging". B3 "targetReferences" (dwp.pip.*). B4 "growth",
 // "uprating"; Annex 1 puts earnings uprating, the wage floor and the RPI
 // cap under market incomes, projected "largely through the IPPR Tax Benefit
-// Model". B5 "growth" (obr.private_pension_index; no minimum-wage floor
-// found). B6 "sourcesSpec" (was_wealth, hmrc_spi_income_spine). B7
+// Model". B5 uses create_private_pension_uprating.py.
+// B6 uses data/savings_income_projection.py. B7
 // "uprating" (uprate_rent), "growth" (ons.private_rental_prices: regional
 // outturn to 2025, the OBR's UK forecast from 2026; obr.consumer_price_index_ahc,
 // the AHC deflator). B8 "takeUp",
@@ -1255,21 +1207,19 @@ export const usesFoot = [
 // pension_credit_take_up.py, child_benefit_take_up.py). B10 not in the
 // model. Also in RF's analysis: B9 "indirect", "sourcesSpec" (VAT and fuel
 // duty complete; alcohol, tobacco and gambling duties partial in
-// programs.yaml); B11 "ctr"; B12 policyengine-uk docs/book/usage/
-// simulations.md: UKSingleYearDataset and UKMultiYearDataset load entity
-// tables, the multi-year class "loaded as-is" year by year; take-up flags
-// default to claiming (would_claim_uc default_value True).
+// programs.yaml). B11 uses "ctr". For B12 see data/entity_contract.py.
+// UKMultiYearDataset checks identities and memberships and aligns rows by ID.
 export const stepsTable: MapRow[] = [
   {
     icon: IconDatabase,
     label: "Latest FRS and HBAI",
     where: "RF",
-    today: "FRS 2024–25; HBAI income computed; poverty below HBAI in checks so far",
+    today: "FRS 2024–25 and HBAI income. The 22 November build fell short on child poverty",
     tags: [tags.partly],
     step: 1,
   },
   { icon: IconScale, label: "Reweight to future populations", where: "RF", today: "One dataset, fitted to 2025", tags: [tags.notYet], step: 1 },
-  { icon: IconHeartHandshake, label: "PIP caseloads", where: "RF", today: "Calibrated for 2025 only", tags: [tags.partly], step: 1 },
+  { icon: IconHeartHandshake, label: "PIP caseloads", where: "RF", today: "England, fitted for 2025 only", tags: [tags.partly], step: 1 },
   {
     icon: IconTrendingUp,
     label: "OBR uprating",
@@ -1282,11 +1232,11 @@ export const stepsTable: MapRow[] = [
     icon: IconCoins,
     label: "Minimum-wage floor; private-pension RPI cap",
     where: "Model RF uses (largely)",
-    today: "OBR private-pension index; no wage floor found",
+    today: "Private pensions use prior-year RPI capped at 5%. No wage floor found",
     tags: [tags.partly],
     step: 1,
   },
-  { icon: IconWallet, label: "Savings income", where: "RF", today: "WAS wealth; interest from FRS and SPI", tags: [tags.different], step: 1 },
+  { icon: IconWallet, label: "Savings income", where: "RF", today: "OBR savings income per head for 2022–23 to 2025–26, then GDP per head", tags: [tags.different], step: 1 },
   { icon: IconHome, label: "Rents", where: "Not stated in Annex 1", today: "ONS rents by region to 2025–26, then the OBR’s UK forecast; AHC deflator built in", tags: [tags.partly], step: 1 },
   {
     icon: IconUsers,
@@ -1319,7 +1269,7 @@ export const stepsTable: MapRow[] = [
     icon: IconArrowsSplit,
     label: "PolicyEngine’s rules on RF’s own file",
     where: "In place of step 4",
-    today: "Possible in Python, not yet tried; variables to map, take-up flags to supply",
+    today: "Python needs consistent IDs and memberships across years. Untested on RF’s file",
     tags: [tags.notYet],
     step: 2,
     also: true,
@@ -1330,7 +1280,7 @@ export const stepsAlsoLabel = "Also in RF’s analysis, outside the five steps";
 
 // The known gap makes slide 8's point (one calibrated year; take-up drawn
 // at build). Behaviour, managed migration and sanctions are in NOTES.md
-// (sanctions: none found by a search of policyengine-uk 5987eb3).
+// (no sanctions found in policyengine-uk 147c40b2).
 export const stepsCaution =
   "Known gap: calibrated to one year (2025), on FRS 2024–25 data; take-up drawn at build; RF projects to 2029–30.";
 
@@ -1367,7 +1317,7 @@ export const energy = {
 
 // ---------- Slide 16: comparison tables ----------
 // Columns: PolicyEngine UK | IPPR model, as RF uses it | UKMOD.
-// PolicyEngine cells from the BIST deck and the code read on 25 November;
+// PolicyEngine cells use the December releases above.
 // IPPR cells only from published notes, each dated (LSO 2026, Spread thin,
 // the Scottish Government's 2018 description, the MMU staff page); UKMOD
 // cells from CeMPA's 2026 country report (UKMOD Country Report 2023-2030,
@@ -1379,8 +1329,8 @@ export const energy = {
 // wave of the FRS (2024-25 in CeMPA's naming), single-year and three-year
 // pooled. HBAI extension: recommended for cross-sectional analysis with
 // data from 2018 (p.101), used in the validation (p.83), off by default
-// (p.31), with "adjustments that account for high income tax payers" (p.85;
-// the report does not name the SPI). Take-up: on by default (p.79), by
+// (p.31), with "adjustments that account for high income tax payers" (p.85).
+// Take-up is on by default (p.79), by
 // claimant type (Table 3.4), reported recipients first (p.31), editable;
 // only tax credits vary by area. Region of residence is in the data; LHA
 // uses the 12 regions (p.47); UKMOD Explore covers the UK, the nations and
@@ -1407,7 +1357,7 @@ export const dataCompare: CompareRow[] = [
     label: "Base survey",
     cells: [
       "FRS 2024–25",
-      "FRS and HBAI 2024–25 (2023–24 in LSO 2026)",
+      "FRS and HBAI 2024–25 in October 2026 (2023–24 in LSO 2026)",
       "FRS 2024–25 since June 2026; the 2026 report documents 2023–24 (16,754 households)",
     ],
     step: 1,
@@ -1416,7 +1366,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconReceiptTax,
     label: "Top incomes",
     cells: [
-      "Copies of FRS households take SPI 2022–23 incomes; more above £200k",
+      "The released build places 2022–23 SPI income donors on FRS records",
       "HBAI incomes; treatment in the model not found published",
       "HBAI extension, adjusted for high-income taxpayers; off by default, recommended for cross-sections",
     ],
@@ -1426,7 +1376,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconWallet,
     label: "Wealth",
     cells: [
-      "WAS round 8, imputed; savings interest from FRS and SPI",
+      "Wealth imputed from WAS round 8",
       "Savings income modelled in WAS, imputed by RF (LSO 2026)",
       // WP 8/26: financial capital ($f_afc, printed p.108) used for capital limits
       // and tariff income in the means tests (printed p.14).
@@ -1444,7 +1394,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconHeartHandshake,
     label: "Benefit take-up",
     cells: [
-      "Reported recipients claim; others drawn at build to DWP and HMRC rates or caseloads",
+      "Claim flags drawn at build against DWP and HMRC rates or caseloads",
       "Take-up model calibrated to DWP and HMRC (2018); in LSO 2026, UC 80%, Pension Credit 65% to 70%",
       "Official rates by claimant type, on by default; reported recipients first; editable",
     ],
@@ -1454,7 +1404,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconScale,
     label: "Weights and effective sample",
     cells: [
-      "1,536 official targets; 78,450 records, effective about 7,500; poverty below HBAI’s (slide 9)",
+      "1,540 published fits for 2025 across 79,266 household records",
       "Base weights not found published; RF reweights projection years",
       "FRS grossing weights; a three-year pooled option; no other reweighting",
     ],
@@ -1464,7 +1414,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconMap,
     label: "Geography",
     cells: [
-      "12 regions and nations; 650 constituencies, 361 local authorities (separate file, same survey)",
+      "12 regions and nations, with three pooled FRS years for 650 constituencies and 361 local authorities",
       "12 regions and nations (IPPR, June 2024)",
       "Region in the data; nation and London extensions; UKMOD Explore",
     ],
@@ -1513,7 +1463,7 @@ export const rulesCompare: CompareRow[] = [
     icon: IconCoins,
     label: "Direct taxes and benefits",
     cells: [
-      "Income tax incl. Scottish rates, NI, CGT; UC, legacy, pensions, disability",
+      "Income tax incl. Scottish and Welsh rates, NI, CGT, UC, legacy, pensions, disability",
       "On the FRS (Scottish Government, 2018)",
       "Income tax incl. Scottish and Welsh rates, NI, UC, legacy, Scottish benefits",
     ],
@@ -1549,7 +1499,7 @@ export const rulesCompare: CompareRow[] = [
     icon: IconCircleCheck,
     label: "Validation, tests, documentation",
     cells: [
-      "Calibration dashboard (in-sample); OBR comparisons; 6,782 tests",
+      "In-sample fit, seven HMRC reform checks, October 2026 OBR comparisons and 7,667 YAML tests",
       notFound,
       "Annual country report against administrative data and HBAI",
     ],
@@ -1570,10 +1520,10 @@ export const rulesCompare: CompareRow[] = [
 // cells, with their sources, are dataCompare and rulesCompare above.
 const byLabel = (rows: CompareRow[], label: string) => rows.find((row) => row.label === label)!.icon;
 export const compareRows: CompareRow[] = [
-  { icon: byLabel(dataCompare, "Base survey"), label: "Base survey", cells: ["FRS 2024–25", "FRS and HBAI 2024–25", "FRS 2024–25, since June 2026"], step: 1 },
-  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI incomes on copies of FRS households", "HBAI incomes (DWP adjusts the richest to the SPI)", "HBAI incomes in an optional extension, recommended for cross-sections"], step: 1 },
-  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Drawn at build, to DWP and HMRC; not set per run", "Take-up model calibrated to DWP and HMRC (2018); in LSO 2026, UC 80%, Pension Credit 65% to 70%", "Official rates by claimant type, editable"], step: 1 },
-  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Fitted to 1,536 official targets; effective sample about 7,500", "RF reweights projection years (LSO 2026)", "FRS grossing weights; HBAI weights in the HBAI extension"], step: 1 },
+  { icon: byLabel(dataCompare, "Base survey"), label: "Base survey", cells: ["FRS 2024–25", "FRS and HBAI 2024–25 (Oct 2026)", "FRS 2024–25, since June 2026"], step: 1 },
+  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI income donors on FRS records", "HBAI incomes (Oct 2026)", "HBAI incomes in an optional extension, recommended for cross-sections"], step: 1 },
+  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Claim flags drawn at build to DWP and HMRC figures", "Calibrated to DWP and HMRC (2018). LSO 2026 uses UC 80%, Pension Credit 65% to 70%", "Official rates by claimant type, editable"], step: 1 },
+  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["1,540 published fits for 2025 (11 Dec 2026)", "RF reweights projection years (LSO 2026)", "FRS grossing weights or HBAI weights in the extension"], step: 1 },
   { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Free, open source (AGPL, MIT)", "Licensed for a fee (CeMPA WP 7/21, 2021)", "Free, open source (EUPL); model CC BY-NC-ND"], step: 1 },
   { icon: byLabel(rulesCompare, "Behaviour"), label: "Behaviour", cells: ["Two responses on by default", "Static (Fraser of Allander, 2025)", "Static; add-on available"], step: 1 },
 ];
@@ -1581,36 +1531,32 @@ export const compareShortHeads = ["PolicyEngine UK", "IPPR model, as RF uses it"
 
 
 // ---------- Slide 9: calibration ----------
-// The certified build of 22 November 2026, from the public calibration
-// dashboard's data routes ("dashboard"), read 25 November 2026: 1,536
-// targets; 1,517 within 10% (98.8%, in-sample); 78,450 household records;
-// effective sample size 7,471 (shown as about 7,500). Starting weights
-// (already including the SPI copies): 679 of 1,536 within 10% (44%);
-// Universal Credit 19 of 107 (18%) to 104 (97%), Pension Credit 1 of 13 (8%)
-// to 13 (100%), PIP 3 of 18 (17%) to 18 (100%). By publisher: HMRC 776, ONS
-// 366, DWP 234, MHCLG 82, others 78. Still no out-of-sample page for the UK.
+// The public calibration-targets API returned 1,540 distinct fits for
+// e735f9c8 across 16 geographies on 16 December. Count |relativeError|
+// <= 0.10 by variable and group the rows by source. See README.md.
+// microcosm#1710 uses the fixed HBAI line on the earlier 22 November build.
 export const calibration = {
   stats: [
-    { value: "1,536", label: "official targets", icon: IconTargetArrow },
-    { value: "98.8%", label: "within 10% of the official figure", icon: IconCircleCheck },
-    { value: "78,450", label: "household records, incl. SPI copies of FRS households", icon: IconDatabase },
-    { value: "about 7,500", label: "effective sample size", icon: IconUsers },
+    { value: "1,540", label: "published fits for 2025", icon: IconTargetArrow },
+    { value: "99.0%", label: "within 10% of target", icon: IconCircleCheck },
+    { value: "79,266", label: "household records in Microcosm", icon: IconDatabase },
+    { value: "16,288", label: "households in the 2024–25 FRS", icon: IconUsers },
   ],
-  beforeAfter: [
-    { label: "All targets", before: "44%", after: "98.8%" },
-    { label: "Universal Credit", before: "18%", after: "97%" },
-    { label: "Pension Credit", before: "8%", after: "100%" },
-    { label: "PIP", before: "17%", after: "100%" },
+  fits: [
+    { label: "All targets", count: "1,525/1,540", share: "99.0%" },
+    { label: "Universal Credit", count: "107/107", share: "100%" },
+    { label: "Pension Credit", count: "13/13", share: "100%" },
+    { label: "PIP", count: "18/18", share: "100%" },
   ],
   publishers: [
-    { name: "HMRC", count: 776 },
-    { name: "ONS", count: 366 },
+    { name: "HMRC", count: 777 },
+    { name: "ONS", count: 364 },
     { name: "DWP", count: 234 },
     { name: "MHCLG", count: 82 },
-    { name: "Others", count: 78 },
+    { name: "Others", count: 83 },
   ],
-  foot: "Untargeted check (2024–25, HBAI’s latest year): 3.40m children below HBAI’s AHC line, against HBAI’s 3.97m; 4.02m before calibration.",
-  footNote: "microcosm#1710. Targets are for 2025.",
+  foot: "On the 22 November build, calibration cut the count of children below HBAI’s fixed AHC line from 4.02m to 3.40m, against HBAI’s 3.97m.",
+  footNote: "Separate child poverty check for 2024–25 (microcosm#1710).",
 };
 
 // ---------- Slide 15: Autumn Budget 2026 against the OBR ----------
@@ -1727,7 +1673,7 @@ export const budgetBehaviour = "Most official costings include behaviour; the br
 export const budgetLabel = "As published, 31 Oct 2026: policyengine 6.11.1; Microcosm build of 25 Oct 2026";
 
 // ---------- Slide 17: what we do not claim ----------
-// Not claimed: "scorecard", "scorecardCode"; "hbaiCheck" (untargeted
+// Not claimed: "scorecardCode" and "hbaiCheck" (untargeted
 // checks against HBAI, case by case); "hmt".
 // Known limits, only those no other slide states (behaviour is on slide 5,
 // 17 and 19; take-up at build on 14; restricted data on 9 and 21; CTR on 8
@@ -1737,16 +1683,15 @@ export const budgetLabel = "As published, 31 Oct 2026: policyengine 6.11.1; Micr
 // forecast, data year and baseline, so they are not like-for-like.
 export const notClaimed = [
   { icon: IconGitCompare, text: "No reconciled model comparison yet; a scorecard is in progress" },
-  { icon: IconTargetArrow, text: "Calibration fit is in-sample; untargeted checks case by case" },
+  { icon: IconTargetArrow, text: "Calibration fit is in sample. Seven HMRC reforms test results out of sample" },
   { icon: IconBuildingBank, text: "HM Treasury pilot (record of Dec 2024): NI close, income tax “less promising”; not deployed" },
 ];
 
 export const knownLimits = [
-  { icon: IconUsers, text: "Poverty below HBAI’s: 3.40m children (AHC) against 3.97m (slide 9)" },
+  { icon: IconUsers, text: "22 November build, children below the AHC line, 3.40m against HBAI’s 3.97m" },
   { icon: IconBuildingFactory2, text: "Firms and corporation tax: in progress" },
   { icon: IconCalendarStats, text: "One set of weights, fitted to 2025" },
-  { icon: IconChartBar, text: "Effective sample about 7,500; areas need 10+ households" },
-  { icon: IconCopy, text: "SPI copies’ industry is imputed" },
+  { icon: IconChartBar, text: "Local results need at least 10 distinct survey households" },
 ];
 
 // Source for the scorecard rows now in NOTES.md (slide 17): policyengine-scorecard
@@ -1847,7 +1792,7 @@ export const adaptGroups: StatusGroup[] = [
       { icon: IconScale, title: "Future-year weights", text: "Today one year, 2025" },
       { icon: IconHeartHandshake, title: "Take-up per run", text: "Today drawn at build" },
       { icon: IconCalendarStats, title: "Earlier-policy baseline", text: "For a Parliament’s impact" },
-      { icon: IconUsers, title: "Poverty closer to HBAI", text: "Below HBAI after calibration (slide 9)" },
+      { icon: IconUsers, title: "Poverty closer to HBAI", text: "Child poverty gap on the 22 November build" },
     ],
   },
   {
@@ -1952,7 +1897,6 @@ export const questions = [
 // dark background, linking to the grant 1 project page.
 export const closingLinks: { label: string; href: string }[] = [
   { label: "policyengine.org/uk", href: sources.home.href },
-  { label: "Calibration dashboard (22 Nov 2026 build)", href: sources.dashboard.href },
   { label: "policyengine.org/uk/budgets/autumn-2026", href: sources.budgetDashboard.href },
   { label: "policyengine.org/uk/targeted-energy-discount", href: sources.energyDiscount.href },
   { label: "doi.org/10.21105/joss.11115", href: sources.joss.href },
