@@ -1,4 +1,5 @@
 import { SlideshowConfig, SlideshowMetadata, flattenSlides } from "./types";
+import { jrcSevilleHarness2026Config } from "@/slideshows/jrc-seville-harness-2026/config";
 import { aiWebinarConfig } from "@/slideshows/ai-webinar/config";
 import { abundanceDmvConfig } from "@/slideshows/abundance-dmv/config";
 import { vanderbilt2025Config } from "@/slideshows/vanderbilt-2025/config";
@@ -21,23 +22,29 @@ import { aspenBenefits2026Config } from "@/slideshows/aspen-benefits-2026/config
 import { l0Ima2026Config } from "@/slideshows/l0-ima-2026/config";
 import { iariw2026Config } from "@/slideshows/iariw-2026/config";
 import { gettsim2026Config } from "@/slideshows/gettsim-2026/config";
-import { arnold2026Config } from "@/slideshows/arnold-2026/config";
 import { cpidWebinar2026Config } from "@/slideshows/cpid-webinar-2026/config";
 import { overhang2026Config } from "@/slideshows/overhang-2026/config";
 import { overhang2026BackupConfig } from "@/slideshows/overhang-2026-backup/config";
 import { overhang2026LightningConfig } from "@/slideshows/overhang-2026-lightning/config";
 import { blsTaxsim2026Config } from "@/slideshows/bls-taxsim-2026/config";
 import { scottishGovernment2026Config } from "@/slideshows/scottish-government-2026/config";
+import { scottishGovernment202612Config } from "@/slideshows/scottish-government-2026-12/config";
 import { goodGrowthFoundation2026Config } from "@/slideshows/good-growth-foundation-2026/config";
 import { bist2026Config } from "@/slideshows/bist-2026/config";
 import { rf2026Config } from "@/slideshows/rf-2026/config";
+import { fpsBerlin2026Config } from "@/slideshows/fps-berlin-2026/config";
 import { autumnBudget2026Config } from "@/slideshows/autumn-budget-2026/config";
 import { prop40Webinar2026Config } from "@/slideshows/prop40-webinar-2026/config";
 import { appam2026Config } from "@/slideshows/appam-2026/config";
 import { studentDebt2026Config } from "@/slideshows/student-debt-2026/config";
+import { ncitWebinar2026Config } from "@/slideshows/ncit-webinar-2026/config";
 
 export const slideshows: SlideshowConfig[] = [
   rf2026Config,
+  ncitWebinar2026Config,
+  scottishGovernment202612Config,
+  fpsBerlin2026Config,
+  jrcSevilleHarness2026Config,
   bist2026Config,
   appam2026Config,
   prop40Webinar2026Config,
@@ -50,7 +57,6 @@ export const slideshows: SlideshowConfig[] = [
   overhang2026BackupConfig,
   cpidWebinar2026Config,
   gettsim2026Config,
-  arnold2026Config,
   iariw2026Config,
   l0Ima2026Config,
   aspenBenefits2026Config,

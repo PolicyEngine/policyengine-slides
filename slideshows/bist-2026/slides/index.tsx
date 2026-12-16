@@ -1175,6 +1175,21 @@ export function ClosingSlide() {
           </a>
         ))}
       </div>
+      {/* The Nuffield Foundation's shorter acknowledgement, word for word
+          (Guide for grant-holders, July 2025, section 3.4). */}
+      <p className={`${styles.closingFunding} max-w-5xl self-center text-center text-white`}>
+        This project has been funded by the Nuffield Foundation, but the views expressed are those
+        of the authors and not necessarily the Foundation. Visit{" "}
+        <a
+          href="https://www.nuffieldfoundation.org/"
+          target="_blank"
+          rel="noreferrer"
+          onClick={(event) => event.stopPropagation()}
+          className="underline"
+        >
+          nuffieldfoundation.org
+        </a>
+      </p>
     </Slide>
   );
 }
