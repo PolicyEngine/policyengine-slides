@@ -715,7 +715,7 @@ export function CalibrationDashboardSlide() {
   return (
     <Frame
       section="model"
-      title="The calibration dashboard"
+      title="Calibration diagnostics"
       scale={1.1}
       fill
       subtitle="In-sample fit for the certified 11 December 2026 build"

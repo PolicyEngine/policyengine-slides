@@ -146,8 +146,9 @@ The formula then deducts any allowance the taxpayer gives up.
   Scottish benefits covering disability, Best Start and heating.
 - Council Tax Reduction covers Scotland, Wales, English pensioners and
   five English working-age schemes (Merton, Kingston, Newham, Westminster
-  and Oxford). Other English working-age awards can be capped at the
-  claimant's share of the bill.
+  and Oxford). Other English working-age claimants keep their reported
+  award, limited to their share of the bill where another claim in the
+  household is simulated.
 - Local Housing Allowance is in the code, by BRMA, though not yet a
   registry entry.
 - The registry lists alcohol, tobacco and gambling duties as partial.
@@ -226,7 +227,7 @@ Do not argue that RF's anchoring to outturn makes the level gap harmless:
 the two-child limit check in the notes to slide 15 shows policy effects are
 affected too.
 
-### 10. The calibration dashboard (reference, optional 30 to 60 seconds)
+### 10. Calibration diagnostics (reference, optional 30 to 60 seconds)
 
 The slide and PDF show the same four cards for the 11 December build.
 In 30 seconds, contrast one close fit with one miss. For example, the UC
@@ -408,8 +409,9 @@ Partly:
   separate payment opt-out.
 - **B11. Council Tax Support.** RF's LSO 2026 omits local variation.
   We model Scotland, Wales, English pensioners and five English
-  working-age schemes. Other English awards can be capped at the
-  claimant's share of the bill. RF calls Council Tax Reduction "Support".
+  working-age schemes. Other English working-age claimants keep their
+  reported award, limited to their share of the bill where another claim
+  in the household is simulated. RF calls Council Tax Reduction "Support".
 
 Not yet:
 
@@ -679,8 +681,9 @@ policyengine-uk 2.132.6 on the Microcosm UK 2024–25 build of 19 October
 | Three-child limit instead, fewer children in relative AHC poverty | 350,000 | 318,000 | −9% |
 
 The scorecard counts two things. The 24 September 2026 harvest in
-`lanes.json` lists 2,649 Autumn Budget 2025 claims from UKMOD, IPPR, RF
-and the IFS, 628 with a PolicyEngine counterpart. The 30 October 2026
+`lanes.json` lists 2,649 Autumn Budget 2025 claims from eight modellers,
+among them UKMOD, IPPR, RF and the IFS, 628 with a PolicyEngine
+counterpart. The 30 October 2026
 scorecard also lists 758 UKMOD statistics.
 
 The 30 October 2026 `populations.json` has 755 Autumn Budget 2025 rows
@@ -762,13 +765,14 @@ effects do not add up to the full gap.
 
 ### Q2. How many of the 79,266 are real FRS households, and how precise is a decile or vigintile?
 
-The 2024–25 FRS contains 16,288 households. The released build places
-SPI income donors on FRS records. Each weight has a ceiling of 10 times
+All 79,266 records come from the 16,288 households in the 2024–25 FRS.
+The other 62,978 are copies of FRS households: SPI income donors and
+capital-gains support rows. Say we will follow up on the split. Each weight has a ceiling of 10 times
 its start. On the 19 October build, calibration roughly halved the
 effective sample compared with FRS weights (#1334).
 
 We have no effective sample by decile or vigintile for RF's grouping.
-The 90% intervals cover local areas only. Say we will follow up on
+The 90% intervals cover results below national level only. Say we will follow up on
 national precision.
 
 ### Q3. Which benefits are simulated and which taken as reported, and what take-up rate does the file imply?
@@ -781,7 +785,7 @@ Council Tax Reduction awards can be capped at a share of the bill.
 For PIP, DLA, Attendance Allowance, Carer's Allowance and the State
 Pension, say we will follow up with a simulated-or-reported list.
 
-There is no single take-up rate. The build uses DWP's 2025 UC caseloads
+Reported recipients always claim. There is no single take-up rate. The build uses DWP's 2025 UC caseloads
 by family type and award band, 2023–24 Pension Credit rates and HMRC
 Child Benefit rates. A run cannot set UC take-up to 80%. Overriding
 the UC claim alone can leave housing costs unpaid. Child Benefit has
@@ -799,7 +803,8 @@ checks. We have yet to reconcile a result with another model (slide 17).
 
 The 10 December local build pools three FRS years, 2022–23 to 2024–25,
 with five geographic copies per household. The file has 150,000 records,
-98.9% of targets within 10% and an effective sample share of 0.681.
+98.9% of its local targets within 10% (in sample) and an effective
+sample share of 0.681.
 Publication needs at least 10 distinct survey households. Copies count
 once. The 90% intervals use 1,000 Poisson bootstrap replicates with
 calibration weights fixed. Follow up on local out-of-sample checks.

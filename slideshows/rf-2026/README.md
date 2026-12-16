@@ -25,7 +25,7 @@ notes, with the full wording and source behind every tile, are in
 7. What the UK model covers
 8. Microcosm UK 2024–25: how the household file is built
 9. Calibration: weights fitted to official statistics
-10. The calibration dashboard (four summary cards in the talk and PDF)
+10. Calibration diagnostics (four summary cards in the talk and PDF)
 11. How far results break down
 12. The Autumn Budget 2026 dashboard, by constituency (live page; a
     summary card in a PDF export)

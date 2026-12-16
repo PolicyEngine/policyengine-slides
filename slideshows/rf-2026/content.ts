@@ -261,8 +261,9 @@ export const sources = {
   },
   // The public scorecard (policyengine-scorecard 771c028): app/public/data/
   // lanes.json lists 25 UK lanes, including UKMOD statistics (758 claims)
-  // and an Autumn Budget 2025 harvest of published results from UKMOD, IPPR
-  // (the think tank's publications), the Resolution Foundation and the IFS
+  // and an Autumn Budget 2025 harvest of published results from eight
+  // modellers, among them UKMOD, IPPR (the think tank's publications), the
+  // Resolution Foundation and the IFS
   // (2,649 claims, 628 with a PolicyEngine counterpart, harvested 24
   // September 2026). populations.json, a different count: 755 rows with a
   // result from eight outside modellers (RF 489, UKMOD 152, IFS 86, IPPR 20,
@@ -677,13 +678,13 @@ export const microcosmFlow = [
     icon: IconReceiptTax,
     owner: "HMRC SPI 2022–23",
     title: "Top incomes",
-    text: "The build places SPI income donors on FRS records",
+    text: "The build adds SPI income donors as copies of FRS households",
   },
   {
     icon: IconWallet,
     owner: "WAS, LCF, ETB, NTS",
     title: "Wealth and spending",
-    text: "A regression forest draws the budget. One donor supplies the spending mix",
+    text: "Forests impute wealth and total spending; one LCF donor sets the mix",
   },
   {
     icon: IconHeartHandshake,
@@ -1366,7 +1367,7 @@ export const dataCompare: CompareRow[] = [
     icon: IconReceiptTax,
     label: "Top incomes",
     cells: [
-      "The released build places 2022–23 SPI income donors on FRS records",
+      "The released build adds 2022–23 SPI income donors as copies of FRS households",
       "HBAI incomes; treatment in the model not found published",
       "HBAI extension, adjusted for high-income taxpayers; off by default, recommended for cross-sections",
     ],
@@ -1521,9 +1522,9 @@ export const rulesCompare: CompareRow[] = [
 const byLabel = (rows: CompareRow[], label: string) => rows.find((row) => row.label === label)!.icon;
 export const compareRows: CompareRow[] = [
   { icon: byLabel(dataCompare, "Base survey"), label: "Base survey", cells: ["FRS 2024–25", "FRS and HBAI 2024–25 (Oct 2026)", "FRS 2024–25, since June 2026"], step: 1 },
-  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI income donors on FRS records", "HBAI incomes (Oct 2026)", "HBAI incomes in an optional extension, recommended for cross-sections"], step: 1 },
-  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Claim flags drawn at build to DWP and HMRC figures", "Calibrated to DWP and HMRC (2018). LSO 2026 uses UC 80%, Pension Credit 65% to 70%", "Official rates by claimant type, editable"], step: 1 },
-  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["1,540 published fits for 2025 (11 Dec 2026)", "RF reweights projection years (LSO 2026)", "FRS grossing weights or HBAI weights in the extension"], step: 1 },
+  { icon: byLabel(dataCompare, "Top incomes"), label: "Top incomes", cells: ["SPI income donors: copies of FRS households", "HBAI incomes (Oct 2026)", "HBAI incomes in an optional extension, recommended for cross-sections"], step: 1 },
+  { icon: byLabel(dataCompare, "Benefit take-up"), label: "Take-up", cells: ["Reporters claim; others drawn at build to DWP and HMRC figures", "Calibrated to DWP and HMRC (2018). LSO 2026 uses UC 80%, Pension Credit 65% to 70%", "Official rates by claimant type, editable"], step: 1 },
+  { icon: byLabel(dataCompare, "Weights and effective sample"), label: "Weights", cells: ["Calibrated to 1,540 published targets for 2025 (11 Dec 2026 build)", "RF reweights projection years (LSO 2026)", "FRS grossing weights or HBAI weights in the extension"], step: 1 },
   { icon: byLabel(rulesCompare, "Licence and maintainer"), label: "Licence", cells: ["Free, open source (AGPL, MIT)", "Licensed for a fee (CeMPA WP 7/21, 2021)", "Free, open source (EUPL); model CC BY-NC-ND"], step: 1 },
   { icon: byLabel(rulesCompare, "Behaviour"), label: "Behaviour", cells: ["Two responses on by default", "Static (Fraser of Allander, 2025)", "Static; add-on available"], step: 1 },
 ];
@@ -1539,7 +1540,7 @@ export const calibration = {
   stats: [
     { value: "1,540", label: "published fits for 2025", icon: IconTargetArrow },
     { value: "99.0%", label: "within 10% of target", icon: IconCircleCheck },
-    { value: "79,266", label: "household records in Microcosm", icon: IconDatabase },
+    { value: "79,266", label: "household records, including copies of FRS households", icon: IconDatabase },
     { value: "16,288", label: "households in the 2024–25 FRS", icon: IconUsers },
   ],
   fits: [
