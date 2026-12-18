@@ -15,7 +15,7 @@ const words = (slide: ReactElement) =>
     .replace(/&#x27;|&apos;/g, '’')
     .replace(/\s+/g, ' ');
 
-// The deck is a snapshot of 23 November 2026. Each slide whose figures come from a PolicyEngine model or dataset build
+// The deck is a snapshot of the talk of 23 November 2026. Each slide whose figures come from a PolicyEngine model or dataset build
 // prints one line with the date of those figures and the policyengine-us version behind them.
 const lines = [
   { name: 'PolicyBench', asOf: pbNonzero.asOf, versions: ['2.41.0'] },
@@ -50,7 +50,7 @@ describe('as-of lines', () => {
 });
 
 describe('the snapshot', () => {
-  it('keeps the PolicyBench scores Max presented on 23 November 2026', () => {
+  it('keeps the PolicyBench scores of the 23 November 2026 deck', () => {
     expect(pbNonzero.rows).toEqual([
       { model: 'GPT-6 Sol', alone: '67.4%', withTool: '96.8%' },
       { model: 'Claude Opus 5.5', alone: '70.1%', withTool: '98.9%' },
