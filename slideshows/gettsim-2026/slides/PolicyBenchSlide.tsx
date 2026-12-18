@@ -25,10 +25,10 @@ export default function PolicyBenchSlide() {
 
       <div className="grid grid-cols-[0.8fr_1.2fr] gap-7 mt-3 h-[calc(100vh-340px)]">
         <div className="relative flex flex-col gap-3 min-h-0">
-          {/* From 1024px wide, the line sits in the gap between the title's accent bar and the column, so it adds no
-              height to a column that is already full at laptop sizes. On narrower screens it would wrap past that gap,
-              so it flows as the column's first row. It heads the left column only: the pane at right is the live
-              board. */}
+          {/* From the lg breakpoint (1200px wide), the line sits in the gap between the title's accent bar and the
+              column, so it adds no height to a column that is already full at laptop sizes. On narrower screens it
+              could wrap past that gap, so it flows as the column's first row. It heads the left column only: the pane
+              at right is the live board. */}
           <p className="text-xs leading-snug text-gray-500 lg:absolute lg:bottom-full lg:left-1 lg:right-0 lg:mb-1">
             {AS_OF}
           </p>
