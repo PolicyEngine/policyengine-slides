@@ -15,8 +15,8 @@ const words = (slide: ReactElement) =>
     .replace(/&#x27;|&apos;/g, '’')
     .replace(/\s+/g, ' ');
 
-// The deck is a snapshot of the talk of 23 November 2026. Each slide whose figures come from a PolicyEngine model or dataset build
-// prints one line with the date of those figures and the policyengine-us version behind them.
+// The deck is a snapshot of the talk of 23 November 2026. Each slide whose figures come from a PolicyEngine model or
+// dataset build prints one line with the date of those figures and the policyengine-us version behind them.
 const lines = [
   { name: 'PolicyBench', asOf: pbNonzero.asOf, versions: ['2.41.0'] },
   { name: 'calibration dashboard', asOf: dashboard.asOf, versions: ['2.2.1', '1.764.6'] },
