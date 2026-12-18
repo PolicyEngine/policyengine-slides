@@ -1,5 +1,5 @@
 import Frame from './Frame';
-import { modelAnswers, policyBench, usd } from '../content';
+import { longDate, modelAnswers, policyBench, usd } from '../content';
 import styles from './deck.module.css';
 
 function range(low: number, high: number) {
@@ -7,7 +7,7 @@ function range(low: number, high: number) {
 }
 
 export default function EveryProgramSlide() {
-  const { cards, households, models } = policyBench;
+  const { cards, households, models, referenceVersion, snapshot } = policyBench;
   return (
     <Frame title="On PolicyBench, most SNAP and state credit answers land more than 10% from PolicyEngine’s">
       <div className={`flex h-full items-center gap-[4vh] ${styles.flow}`}>
@@ -62,6 +62,7 @@ export default function EveryProgramSlide() {
             ))}
           </ul>
           <p className="mt-[1.4vh] text-gray-700" style={{ fontSize: '0.74em' }}>
+            PolicyBench board, {longDate(snapshot)} ({models} models; references from policyengine-us {referenceVersion}).
             PolicyBench grades against PolicyEngine, on public households it samples with household weights from an eligible
             subset of our data.{' '}
             <a className="pointer-events-auto" style={{ textDecoration: 'underline' }} href="https://policybench.org">

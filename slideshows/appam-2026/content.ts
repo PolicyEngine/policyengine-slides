@@ -99,6 +99,7 @@ export const policyBench = {
   snapshot: policyBenchRun.snapshot,
   models: policyBenchRun.models,
   households: policyBenchRun.households,
+  referenceVersion: policyBenchRun.reference_model_version,
   cards: policyBenchRun.cards,
   topTwoSnap: policyBenchRun.top_two_snap,
   bestScore: policyBenchRun.best_score,
@@ -247,6 +248,15 @@ export const axiomRuns = {
   deduction: axiomDeduction(0),
   beforeEffectiveDate: axiomRun.results[1],
 };
+
+export function longDate(isoDate: string) {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 export function usd(value: number) {
   const sign = value < 0 ? '−' : '';

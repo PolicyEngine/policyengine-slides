@@ -4,6 +4,7 @@
   "models": 51,
   "households": 100,
   "outputs": 18,
+  "reference_model_version": "2.60.0",
   "cards": [
     {
       "key": "state_refundable_credits",

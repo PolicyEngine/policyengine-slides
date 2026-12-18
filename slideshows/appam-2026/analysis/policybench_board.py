@@ -2,8 +2,8 @@
 
 Usage: python3 policybench_board.py <saved policybench.org page> <board copy> <modelMeta.ts>
 
-The saved page gives the snapshot, the model and household counts, and each dollar output's
-share of positive-amount cases within 10%. The board copy, PolicyBench's dashboard-data.json of
+The saved page gives the snapshot, the model and household counts, the policyengine-us version
+behind its scored references, and each dollar output's share of positive-amount cases within 10%. The board copy, PolicyBench's dashboard-data.json of
 October 23, 2026, gives each model's exact score, and modelMeta.ts its release date. Writes
 data/policybench_board.json. PolicyBench grades against PolicyEngine.
 """
@@ -89,6 +89,9 @@ def main(page, board, meta):
     counts = re.search(r"(\d+) Models / (\d+) Households / (\d+) Outputs Snapshot ([\d-]+)", text)
     if not counts:
         raise ValueError("No counts line on the saved page")
+    reference = re.search(r"PolicyEngine-US \(policyengine-us ([\d.]+)\) computes each scored", text)
+    if not reference:
+        raise ValueError("No reference model version on the saved page")
     us = json.loads(Path(board).read_text())["countries"]["us"]
     stats = us["modelStats"]
     dates = release_dates(meta)
@@ -111,6 +114,7 @@ def main(page, board, meta):
         "models": int(counts.group(1)),
         "households": int(counts.group(2)),
         "outputs": int(counts.group(3)),
+        "reference_model_version": reference.group(1),
         "cards": cards(text),
         "scores_source": "PolicyBench dashboard-data.json, October 23, 2026 copy",
         "scores_models": len(scores),
