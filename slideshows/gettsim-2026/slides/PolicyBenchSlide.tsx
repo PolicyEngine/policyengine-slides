@@ -7,6 +7,13 @@ import SlideTitle from '@/components/layout/SlideTitle';
 
 const IFRAME_URL = 'https://policybench.org';
 
+// The left column is a snapshot of PolicyBench's board of 22 August 2026 (v1.1); the pane at right loads the live
+// board, which can show a later release. AS_OF gives the date of the left column's figures and the policyengine-us
+// version behind their reference answers. PolicyBench's own files at the commit that published that board
+// (github.com/PolicyEngine/policybench at 9fa402b67) record it: the reference answers' metadata, the snapshot manifest
+// and app/src/data.versions.json. The deck keeps these figures when PolicyBench publishes a later board.
+const AS_OF = 'As of 22 August 2026: reference answers from policyengine-us 1.755.4.';
+
 export default function PolicyBenchSlide() {
   const [expanded, setExpanded] = useState(false);
 
@@ -17,7 +24,14 @@ export default function PolicyBenchSlide() {
       </SlideHeader>
 
       <div className="grid grid-cols-[0.8fr_1.2fr] gap-7 mt-3 h-[calc(100vh-340px)]">
-        <div className="flex flex-col gap-3 min-h-0">
+        <div className="relative flex flex-col gap-3 min-h-0">
+          {/* From 1024px wide, the line sits in the gap between the title's accent bar and the column, so it adds no
+              height to a column that is already full at laptop sizes. On narrower screens it would wrap past that gap,
+              so it flows as the column's first row. It heads the left column only: the pane at right is the live
+              board. */}
+          <p className="text-xs leading-snug text-gray-500 lg:absolute lg:bottom-full lg:left-1 lg:right-0 lg:mb-1">
+            {AS_OF}
+          </p>
           <div className="content-card p-4">
             <div className="slide-tag mb-2">PolicyBench.org &middot; v1.1 &middot; 2026-08-22</div>
             <p className="text-sm text-gray-800 leading-relaxed">

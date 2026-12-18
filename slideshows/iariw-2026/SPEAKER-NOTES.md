@@ -103,7 +103,8 @@ on that apparatus at scale. The rest of the talk is the apparatus.
 ### 10 · PolicyBench: AI alone can't do it (2m)
 Ask a frontier model a basic tax-benefit question, check against the computed answer:
 best model 88.7% exact ≈ 1 in 9 wrong; weakest of 32 more than 1 in 3. On SNAP cases where a
-family is owed benefits, no model gets more than 1 in 20 right [policybench.org, v1.1].
+family is owed benefits, no model gets more than 1 in 20 right [policybench.org, v1.1, board of
+22 August 2026; reference answers from policyengine-us 1.755.4].
 Landing: AI is impressive at code, search, summarization. It is not a substitute for a model.
 "So what would the AI need? What do we arm it with?"
 
