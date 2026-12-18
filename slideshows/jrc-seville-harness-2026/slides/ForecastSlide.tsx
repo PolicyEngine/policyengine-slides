@@ -1,4 +1,4 @@
-// The forecast chart and its title alone. Row names and values are read out of the chart's alt text (text.forecast.alt);
+// The forecast chart and its title, with the as-of line under the chart (text.forecast.asOf). Row names and values are read out of the chart's alt text (text.forecast.alt);
 // the legend and axis title come from text.forecast; the ticks are numbers only. text.forecastLesson is not rendered.
 import { Frame } from '../deck';
 import { forecast } from '../text';
@@ -106,7 +106,7 @@ function ForecastChart() {
 
 export default function ForecastSlide() {
   return (
-    <Frame title={forecast.title}>
+    <Frame title={forecast.title} sources={<p>{forecast.asOf}</p>}>
       <div className="h-full">
         <ForecastChart />
       </div>

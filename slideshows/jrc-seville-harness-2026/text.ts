@@ -1,5 +1,8 @@
 // The words of this deck: what the slides print, their alt text, and the sources behind them.
 // An entry's `footnotes` name its sources. No slide renders footnotes; they record where the numbers come from.
+// An entry's `asOf` is one line of small type that its slide prints under the figure: the date of the figures and the
+// PolicyEngine package and version behind them, each read from the source its footnotes name. The deck keeps its
+// figures as Max Ghenis presented them on 23 November 2026.
 // Slides quote these strings; do not paraphrase them in components.
 
 export const cover = {
@@ -39,10 +42,10 @@ export const harness = {
 
 // PolicyBench on its nonzero dollar amounts, alone and then with a tool that runs PolicyEngine, as two builds of one
 // slide. Every rate comes from PolicyBench's pilot note of 20 October 2026 (see `footnotes`).
-// The slide renders the title and the chart only. Build 1 already reserves the space for the tool's dots, so nothing
-// moves when build 2 adds them. `lead`, `overall` and `footnotes` are not rendered; they hold the detail and the
-// sources behind the chart. The axis names PolicyBench and the legend marks the tool run as a pilot, so the chart
-// keeps its source and scope on screen.
+// The slide renders the title, the chart and, under it, the `asOf` line on both builds. Build 1 already reserves the
+// space for the tool's dots, so nothing moves when build 2 adds them. `lead[0]`, `overall` and `footnotes` are not
+// rendered; they hold the detail and the sources behind the chart. The axis names PolicyBench and the legend marks the
+// tool run as a pilot, so the chart keeps its source and scope on screen.
 export const pbNonzero = {
   title: 'How often do AI models get nonzero dollar amounts right?',
   lead: [
@@ -56,6 +59,7 @@ export const pbNonzero = {
   ],
   legend: { alone: 'alone', withTool: 'with a tool that runs PolicyEngine (pilot)' },
   axis: 'Share of PolicyBench’s 187 nonzero dollar amounts within $1 of the reference answer',
+  asOf: 'As of 14 and 15 October 2026: reference answers and the pilot’s tool from policyengine-us 2.41.0.',
   overall: [
     'Weighting every answer by household impact, PolicyBench scores the three models 89% to 95% overall.',
     'With the tool, they scored above 99%.',
@@ -66,7 +70,8 @@ export const pbNonzero = {
   },
   footnotes: [
     'In a pilot on 100 US households on 14 and 15 October 2026, PolicyBench gave three models a tool that runs PolicyEngine; the scores without the tool come from PolicyBench’s 14 October release. A dollar answer counts as right within $1 of the reference answer, and an eligibility answer when it matches. PolicyEngine computes the reference answers. Scores compare model answers with those references. In the nonzero rates, PolicyBench gives each of the 187 nonzero amounts the same weight. Overall scores, alone and with the tool: GPT-6 Sol 95.2% and 99.2%; Claude Opus 5.5 94.1% and 99.8%; Gemini 4 Argon 88.7% and 99.9%.',
-    'Source: policybench.org/notes/2026-10-20-given-a-policyengine-tool-three-models-score-above-99',
+    'Model version: PolicyBench’s 14 October release (dashboard-data-20261014) takes its scored reference answers from policyengine-us 2.41.0, and the pilot’s tool ran policyengine-us 2.41.0 under the conventions PolicyBench uses for its references.',
+    'Sources: policybench.org/notes/2026-10-20-given-a-policyengine-tool-three-models-score-above-99; github.com/PolicyEngine/policybench, notes/data/tool_pilot_20261015.meta.json, and app/src/data.versions.json at commit bf845cbe4.',
   ],
 };
 
@@ -270,7 +275,7 @@ export const targets = {
     { value: '254', label: 'in a Belgian prototype' },
   ],
   footnotes: [
-    'Concepts: github.com/PolicyEngine/chronicle; github.com/PolicyEngine/microcosm, docs/us-fact-to-target.md. Targets: microcosm.institute/calibration/dashboard, read 22 November 2026: experimental US local-area file built 17 October 2026; UK local-area candidate dated 16 November 2026; Belgian prototype of 23 August 2026, which reweights US survey households. We use neither local-area file by default: the US default release of 15 September 2026 fits 5,659 targets, and the UK default 1,534. We have not yet declared a concept match for most targets in either US file.',
+    'Concepts: github.com/PolicyEngine/chronicle; github.com/PolicyEngine/microcosm, docs/us-fact-to-target.md. Targets: microcosm.institute/calibration/dashboard, read 22 November 2026: experimental US local-area file built 17 October 2026; UK local-area candidate dated 16 November 2026; Belgian prototype of 23 August 2026, which reweights US survey households. We use neither local-area file by default: the US default release of 15 September 2026 fits 5,659 targets, and the UK default 1,534. We have not yet declared a concept match for most targets in either US file. Model versions: the US default release records policyengine-us 2.2.1; for the other files, model version not recorded.',
   ],
 };
 
@@ -288,9 +293,10 @@ export const dashboard = {
   ],
   agents: '569 of the dashboard’s 898 non-merge commits name Claude as co-author. We publish procedures for AI agents to investigate discrepancies.',
   mapCaption: 'The calibration map groups official totals into boxes, sizes each box by its share of the weighted target error and colors it by its weighted mean error.',
+  asOf: 'As of 22 November 2026: the US release of 15 September 2026, built with policyengine-us 2.2.1, with calibration from a 28 July 2026 build on policyengine-us 1.764.6.',
   mapAlt: 'Screenshot of the program view of the calibration map on microcosm.institute/calibration/dashboard for the US default release of 15 September 2026. The map sizes each box by its share of the weighted target error and colors it by weighted mean error, from green at 0% to red at 40% or more. It colors most IRS Statistics of Income boxes green, such as the EITC (781 targets) and taxable interest income (1,008); JCT revenue loss (11) and tip income (2) red; BEA wages (1) and state income tax collections (44) orange; and SSA recipients amber.',
   footnotes: [
-    'Figures: PolicyEngine’s public calibration dashboard, microcosm.institute/calibration/dashboard, US release of 15 September 2026, read 22 November 2026. They show how the release fits its calibration targets. The map shows the Program breakdown, sizes each box by weighted target error (its share of the calibration loss) and colors it by weighted mean error; the page notes that the release inherits its calibration from a parent build of 28 July 2026. The screenshot hides that one line of the page, which names the build by an internal id. Weighted target error is the dashboard’s calibration loss, an importance-weighted mean of capped, scaled target errors. Households with nonzero weight: 48,096 of the file’s 57,240 records (the dashboard’s “weighted synthetic households”). The US build pipeline also runs checks against figures we left out of calibration (the dashboard’s Pipeline page), and their results do not block publication.',
+    'Figures: PolicyEngine’s public calibration dashboard, microcosm.institute/calibration/dashboard, US release of 15 September 2026, read 22 November 2026. They show how the release fits its calibration targets. The map shows the Program breakdown, sizes each box by weighted target error (its share of the calibration loss) and colors it by weighted mean error; the page notes that the release inherits its calibration from a parent build of 28 July 2026. The screenshot hides that one line of the page, which names the build by an internal id. Weighted target error is the dashboard’s calibration loss, an importance-weighted mean of capped, scaled target errors. Households with nonzero weight: 48,096 of the file’s 57,240 records (the dashboard’s “weighted synthetic households”). The US build pipeline also runs checks against figures we left out of calibration (the dashboard’s Pipeline page), and their results do not block publication. Model versions: the release manifest on huggingface.co/datasets/policyengine/populace-us (releases/microcosm-us-2024-national/populace-us-2024-spm-20260915) records policyengine-us 2.2.1 for the release and 1.764.6 for the parent build.',
     'Commits: github.com/PolicyEngine/calibration-diagnostics, non-merge commits that name Claude as co-author, read 22 November 2026. Procedures: docs/ai/README.md in the same repository.',
   ],
 };
@@ -378,12 +384,17 @@ export const predict = {
 };
 
 // The graded forecast: the chart reads its three rows out of `alt`, so the picture and its description cannot differ.
+// The slide prints `asOf` under the chart; `footnotes` are not rendered.
 export const forecast = {
   title: 'We registered a 2025 US poverty forecast, then graded it against Census Bureau data',
   alt: 'Chart of the change in the US Supplemental Poverty Measure rate from 2024 to 2025, in percentage points: the change PolicyEngine registered and the change the Census Bureau reported. All people: plus 0.22 registered, plus 0.07 reported. Children: plus 0.86 and minus 0.06. People 65 and over: minus 0.52 and plus 0.24.',
   registered: 'we registered',
   reported: 'the Census Bureau reported',
   axis: 'Change in the US Supplemental Poverty Measure rate, 2024 to 2025 (percentage points)',
+  asOf: 'As of 11 September 2026, when we registered the forecast: a candidate build of policyengine-us 2.0.0.',
+  footnotes: [
+    'Source: policyengine.org/us/research/2025-spm-poverty-prediction (29 September 2026); Census Bureau changes from P60-290, Table 5. Model version: the registered file, data/predictions/2025-spm-poverty-rates-2026-09-11.json in github.com/PolicyEngine/spm-threshold-paper, records a policyengine-us 2.0.0 candidate with policyengine-core 3.30.1 and spm-calculator 1.0.0. The post reports that a rerun on policyengine-us 2.2.1 reproduced all three changes.',
+  ],
 };
 
 // The lesson from PolicyEngine's published postmortem of its 2025 poverty forecast, in the postmortem's terms: wages
@@ -398,8 +409,9 @@ export const forecastLesson = {
 // Three forecast slides, checked against the live app on 22 November 2026. No child SPM forecast on the app is
 // unconditional (both are badged Conditional), so the unconditional example is SNAP participation. No public record
 // shows a person reviewing the forecasts: the S. 3596 arms went live through the publisher bot after an AI
-// pre-submit review, so `bill.points` says that. Each slide renders its title, its images and their alt text;
-// `points` and `footnotes` are not rendered.
+// pre-submit review, so `bill.points` says that. Each slide renders its title, its images and their alt text, and the
+// two slides whose forecasts use a PolicyEngine estimate print `asOf` under the images; `points` and `footnotes` are
+// not rendered.
 export const thesisSlides = {
   unconditional: {
     title: 'An unconditional forecast: how many people received SNAP in September 2026?',
@@ -423,12 +435,13 @@ export const thesisSlides = {
       { src: '/images/jrc-seville-harness-2026/thesis-spm-conditional-pe-call.png', width: 1490, height: 260 },
       { src: '/images/jrc-seville-harness-2026/thesis-spm-conditional-arithmetic.png', width: 1490, height: 192 },
     ],
+    asOf: 'As of 6 August 2026, when GPT-5.6 Sol made the forecast: PolicyEngine’s 2026 effect comes from policyengine-us 1.764.6.',
     alts: [
       'Screenshot of the forecast page “2027 child SPM poverty rate if ACTC threshold falls to $1”: conditional on legislation that sets the earned-income threshold at no more than $1 for tax year 2027; forecast 13.2%, 80% prediction interval 6.8% to 19.6%.',
       'Excerpt from the same page’s analysis: a reported tool call, policyengine.economy, that posts the threshold-zero reform to PolicyEngine and compares it with current law.',
       'Excerpt from the same page’s analysis: persistence prior 13.4%; PolicyEngine’s model input gives a 0.1966-point fall, rounded to 0.2, and because the live 2027 run was unfinished it is not treated as a 2027 estimate; point = 13.4 − 0.2 = 13.2%.',
     ],
-    footnotes: ['app.thesisinstitute.org/spm-child-poverty-rate-cy2027-threshold-one-dollar and spm-child-poverty-rate-cy2027-current-law, read 22 November 2026; both forecasts by GPT-5.6 Sol on 6 August 2026, resolution date 31 December 2028. The page’s Tool evidence section says it captured no tool responses; the run record’s event log shows the PolicyEngine calls.'],
+    footnotes: ['app.thesisinstitute.org/spm-child-poverty-rate-cy2027-threshold-one-dollar and spm-child-poverty-rate-cy2027-current-law, read 22 November 2026; both forecasts by GPT-5.6 Sol on 6 August 2026, resolution date 31 December 2028. The page’s Tool evidence section says it captured no tool responses; the run record’s event log shows the PolicyEngine calls. Model version: the page’s analysis takes the 0.1966-point fall from policyengine-us 1.764.6.'],
   },
   bill: {
     title: 'For a bill before Congress, AI agents forecast outcomes with and without it',
@@ -438,9 +451,10 @@ export const thesisSlides = {
       'Another AI model reviewed these forecasts before they went live, and each resolves against official data if its condition holds.',
     ],
     image: { src: '/images/jrc-seville-harness-2026/thesis-stronger-start-spm.png', width: 2120, height: 1230 },
+    asOf: 'As of 6 August 2026, when GPT-5.6 Sol made both forecasts: the 0.2-point gap rests on policyengine-us 1.764.6.',
     // The page's child SPM tab, captured 22 November 2026.
     alt: 'Screenshot of the bill page for the Stronger Start for Working Families Act, on its child poverty tab: the child poverty rate on the Supplemental Poverty Measure in calendar year 2027, 13.4% under current law and 13.2% with the bill enacted, with both 80% intervals on one scale. The page labels the 0.2-point gap the bill’s forecasted effect.',
-    footnotes: ['app.thesisinstitute.org/bills/s3596-119, read 22 November 2026. The page marks its PolicyEngine impact “uncertified pairing”. The bill-analysis workflow runs when someone starts it and produces proposals for review.'],
+    footnotes: ['app.thesisinstitute.org/bills/s3596-119, read 22 November 2026. The page marks its PolicyEngine impact “uncertified pairing”. The bill-analysis workflow runs when someone starts it and produces proposals for review. Model version: the page’s two arms link to the forecasts on the previous slide, whose analysis takes the 0.1966-point fall from policyengine-us 1.764.6.'],
   },
 };
 
