@@ -60,7 +60,7 @@ We dropped county and finer geography from the fixed-sample CSV and defined the 
 
 ## PolicyBench
 
-`analysis/policybench_board.py` → `data/policybench_board.json` reads the live page at policybench.org (fetched November 5, 2026, board snapshot 2026-10-27), the board's `dashboard-data.json` from October 23, 2026, and `modelMeta.ts` at policybench commit 8180cde1.
+`analysis/policybench_board.py` → `data/policybench_board.json` reads the live page at policybench.org (fetched November 5, 2026, board snapshot 2026-10-27, whose scored references come from policyengine-us 2.60.0), the board's `dashboard-data.json` from October 23, 2026, and `modelMeta.ts` at policybench commit 8180cde1.
 
 - Slide 4's bars come from the page's "Where models still break": 51 models and 100 public households, sampled with household weights from an eligible subset of Microcosm, which that page calls the PolicyEngine populace dataset. These unweighted rates pool parsed predictions on positive scored reference amounts and leave out missing or unparseable predictions. They describe that sample.
 - The exact-match score counts an amount right within $1 and an eligibility flag right on a match, and weights each answer by household impact. On the October 23 copy, GPT-5.5 scores highest among models released by April 30, at 87.9, and GPT-6 Sol highest overall, at 95.2. That compares release cohorts on one snapshot, and no one measured the board in April at this scoring. GPT-6.1 Sol scores 90.1 and Claude Opus 5.5 94.1. No slide prints these scores, because the bars come from a later snapshot.

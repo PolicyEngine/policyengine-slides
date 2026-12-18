@@ -1331,6 +1331,16 @@ describe('PolicyBench’s figures', () => {
     expect(ledger).toContain(`${sol.wrong} of ${sol.of} (GPT-6 Sol) and ${opus.wrong} of ${opus.of} (Claude Opus 5.5)`);
   });
 
+  it('dates the board on slide 4 and in the notes', () => {
+    expect(policyBench.snapshot).toBe('2026-10-27');
+    expect(policyBench.referenceVersion).toBe('2.60.0');
+    expect(render(3)).toContain(
+      `PolicyBench board, October 27, 2026 (${policyBench.models} models; references from policyengine-us ${policyBench.referenceVersion}).`,
+    );
+    expect(notes).toContain(`PolicyBench's board of October 27, 2026 asked ${policyBench.models} models`);
+    expect(notes).toContain(`took its references from policyengine-us ${policyBench.referenceVersion}`);
+  });
+
   it('says on slides 3 and 4 that PolicyBench grades against PolicyEngine', () => {
     for (const index of [2, 3]) expect(render(index)).toContain('PolicyBench grades against PolicyEngine');
   });

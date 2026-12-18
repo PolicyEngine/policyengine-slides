@@ -39,7 +39,7 @@ We assumed the subsidy for all twelve months to get that $3,663. Massachusetts k
 
 Now take the family's other lines. Of the 35 answers, 34 landed within 10% on payroll tax, 23 on state credits and 8 on SNAP.
 
-For a broader comparison than one family, PolicyBench asks 51 models about 100 public households, which it samples with household weights from an eligible subset of our data. Among households with a positive amount, 65.1% of SNAP answers and 82.3% of state refundable credit answers land more than 10% from PolicyEngine's, against 11.3% of payroll tax answers. These rates describe that sample, and PolicyBench grades against PolicyEngine.
+For a broader comparison than one family, PolicyBench's board of October 27, 2026 asked 51 models about 100 public households, which it samples with household weights from an eligible subset of our data, and took its references from policyengine-us 2.60.0. Among households with a positive amount, 65.1% of SNAP answers and 82.3% of state refundable credit answers landed more than 10% from PolicyEngine's, against 11.3% of payroll tax answers. These rates describe that sample, and PolicyBench grades against PolicyEngine.
 
 ## 5. This family ends up with $49,127 once we compute every line together (2:55, 1 minute)
 
