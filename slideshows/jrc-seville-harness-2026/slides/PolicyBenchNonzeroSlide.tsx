@@ -10,7 +10,8 @@ import { pbNonzero } from '../text';
  * PolicyBench on the 187 nonzero dollar amounts, as one slide in two builds: the three models alone (rings), then with a
  * tool that runs PolicyEngine (filled dots joined to the rings). The slide stays mounted between the builds, and build 1
  * already lays out everything build 2 shows, hidden, so nothing moves: live, the tool's dots fade in and each bar
- * grows out of its ring. Under the chart, build 2 prints two lines of small type: the lead's second sentence (the pilot
+ * grows out of its ring. Under the chart, both builds print the as-of line (the dates of the scores and the
+ * policyengine-us version behind them), and build 2 adds two lines of small type: the lead's second sentence (the pilot
  * gave the models a tool that runs PolicyEngine, which also computes the reference answers) and a link to the pilot's
  * note. The lead's first sentence, the overall scores and the footnotes in text.pbNonzero are not rendered.
  */
@@ -113,26 +114,25 @@ export default function PolicyBenchNonzeroSlide({ buildStep }: { buildStep?: num
         <div className="flex min-h-0 flex-1 items-center justify-center">
           <Chart withTool={withTool} />
         </div>
-        <p
-          className="pt-[1vh] text-center leading-snug text-gray-500"
-          style={{ fontSize: 'clamp(11px, 1.7vh, 19px)', ...reveal(withTool) }}
-          aria-hidden={!withTool}
-          inert={!withTool}
-        >
-          <span className="block">{pbNonzero.lead[1]}</span>
-          <span className="block">
-            Source:{' '}
-            {/* pointer-events-auto keeps a click on the link from also advancing the deck. On build 1 the paragraph is
-                inert, so the hidden link takes no click, focus or key. */}
-            <a
-              href={pbNonzero.source.href}
-              className={`underline ${withTool ? 'pointer-events-auto' : 'pointer-events-none'}`}
-              tabIndex={withTool ? undefined : -1}
-            >
-              {pbNonzero.source.label}
-            </a>
-          </span>
-        </p>
+        <div className="pt-[1vh] text-center leading-snug text-gray-500" style={{ fontSize: 'clamp(11px, 1.7vh, 19px)' }}>
+          {/* The as-of line stays on both builds: the scores without the tool carry the same date and version. */}
+          <p>{pbNonzero.asOf}</p>
+          <p style={reveal(withTool)} aria-hidden={!withTool} inert={!withTool}>
+            <span className="block">{pbNonzero.lead[1]}</span>
+            <span className="block">
+              Source:{' '}
+              {/* pointer-events-auto keeps a click on the link from also advancing the deck. On build 1 the paragraph
+                  is inert, so the hidden link takes no click, focus or key. */}
+              <a
+                href={pbNonzero.source.href}
+                className={`underline ${withTool ? 'pointer-events-auto' : 'pointer-events-none'}`}
+                tabIndex={withTool ? undefined : -1}
+              >
+                {pbNonzero.source.label}
+              </a>
+            </span>
+          </p>
+        </div>
       </div>
     </Frame>
   );

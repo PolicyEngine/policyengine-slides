@@ -8,7 +8,8 @@ import FittedShot from './Shot';
 /**
  * Three forecast slides in the Predictions section: an unconditional forecast, a conditional one that calls
  * PolicyEngine, and a bill page with both arms. Screenshots of the live app only, taken headless on 22 November 2026;
- * the points and footnotes in text.thesisSlides are not rendered.
+ * the points and footnotes in text.thesisSlides are not rendered. The conditional and bill slides print an as-of line
+ * under the images: the date of the forecasts and the policyengine-us version behind the PolicyEngine estimate they use.
  */
 type Shot = { src: string; width: number; height: number };
 
@@ -43,7 +44,7 @@ export function ThesisUnconditional() {
 export function ThesisConditional() {
   const s = thesisSlides.conditional;
   return (
-    <Frame title={s.title}>
+    <Frame title={s.title} sources={<p>{s.asOf}</p>}>
       <div className="grid h-full grid-cols-[52fr_48fr] items-center gap-[1.6vw]">
         <Screenshot shot={s.images[0]} alt={s.alts[0]} maxH="56vh" />
         <div className="flex flex-col gap-[2vh]">
@@ -58,7 +59,7 @@ export function ThesisConditional() {
 export function ThesisBill() {
   const s = thesisSlides.bill;
   return (
-    <Frame title={s.title}>
+    <Frame title={s.title} sources={<p>{s.asOf}</p>}>
       <FittedShot src={s.image.src} width={s.image.width} height={s.image.height} alt={s.alt} />
     </Frame>
   );
