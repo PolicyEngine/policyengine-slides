@@ -1,6 +1,7 @@
 import EarningsChart from './EarningsChart';
 import Frame from './Frame';
 import {
+  asOf,
   cliffs,
   enrolledExit,
   largestCliff,
@@ -14,7 +15,7 @@ import styles from './deck.module.css';
 
 export default function CliffsSlide() {
   return (
-    <Frame title={`This family’s net resources fall up to ${usd(largestCliff.drop)} at a benefit cliff, at earnings that vary by state`}>
+    <Frame title={`This family’s net resources fall up to ${usd(largestCliff.drop)} at a benefit cliff, at earnings that vary by state`} asOf={asOf.model}>
       <div className={`flex h-full gap-[4vh] ${styles.flow}`}>
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="mb-[0.5vh] text-gray-700" style={{ fontSize: '0.85em' }}>

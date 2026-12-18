@@ -3,7 +3,7 @@
 import { isExportMode } from '@/lib/slide-url';
 import AnswersChart from './AnswersChart';
 import Frame from './Frame';
-import { countWord, familyLines, modelAnswers, snapPath, usd } from '../content';
+import { asOf, countWord, familyLines, modelAnswers, snapPath, usd } from '../content';
 import styles from './deck.module.css';
 
 export default function AnswersSlide({ buildStep }: { buildStep?: number }) {
@@ -13,7 +13,7 @@ export default function AnswersSlide({ buildStep }: { buildStep?: number }) {
   const { detail, without_subsidy: without } = familyLines;
   const { answers, within_ten_percent: withinTen, within_one_dollar: withinOne } = modelAnswers.snap.shown;
   return (
-    <Frame title="We didn’t survey experts. We surveyed AI models.">
+    <Frame title="We didn’t survey experts. We surveyed AI models." asOf={asOf.model}>
       <div className={`flex h-full flex-col ${styles.flow}`}>
         <div className={`min-h-0 flex-1 py-[0.6vh] ${styles.chart} ${styles.answersChart}`}>
           <AnswersChart reveal={reveal} />

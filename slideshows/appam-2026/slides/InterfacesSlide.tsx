@@ -1,5 +1,5 @@
 import CodeBlock from '@/components/content/CodeBlock';
-import { instrument, percent } from '../content';
+import { asOf, instrument, percent } from '../content';
 import Frame from './Frame';
 import styles from './deck.module.css';
 
@@ -59,7 +59,7 @@ export default function InterfacesSlide() {
   const tied = snap.filter((entry) => entry.value === low.value);
   const high = snap[snap.length - 1];
   return (
-    <Frame title="You can reach the same PolicyEngine model through Python, TAXSIM, web apps and AI tools">
+    <Frame title="You can reach the same PolicyEngine model through Python, TAXSIM, web apps and AI tools" asOf={asOf.instrument}>
       <div className={`flex h-full items-center gap-[4vh] ${styles.flow}`}>
         <div className="min-w-0 flex-[5] space-y-[2vh]">
           <h2 className="font-semibold text-pe-dark" style={{ fontSize: '1.05em' }}>

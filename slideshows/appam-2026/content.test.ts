@@ -8,6 +8,8 @@ import { getSlideComponent } from '@/lib/types';
 import { appam2026Config } from './config';
 import {
   alaska,
+  appVersions,
+  asOf,
   axiomRuns,
   childCareBill,
   cliffRanking,
@@ -1343,6 +1345,68 @@ describe('PolicyBench’s figures', () => {
 
   it('says on slides 3 and 4 that PolicyBench grades against PolicyEngine', () => {
     for (const index of [2, 3]) expect(render(index)).toContain('PolicyBench grades against PolicyEngine');
+  });
+});
+
+describe('as-of lines', () => {
+  const modelAnswersRun = JSON.parse(read('data/model_answers.json'));
+  const enrolledRun = JSON.parse(read('data/enrolled_cliffs.json'));
+  const instrumentRun = JSON.parse(read('data/simulated_instrument.json'));
+  const coverageRun = JSON.parse(read('data/coverage.json'));
+  const charts = JSON.parse(read('data/charts.json'));
+  const lines = [
+    { index: 2, name: 'slide 3', line: asOf.model },
+    { index: 3, name: 'slide 4', line: asOf.model },
+    { index: 4, name: 'slide 5', line: asOf.model },
+    { index: 5, name: 'slide 6', line: asOf.model },
+    { index: 6, name: 'slide 7', line: asOf.model },
+    { index: 7, name: 'slide 8', line: asOf.model },
+    { index: 8, name: 'slide 9', line: asOf.reform },
+    { index: 9, name: 'slide 10', line: asOf.instrument },
+    { index: 10, name: 'slide 11', line: asOf.webApps },
+    { index: 11, name: 'slide 12', line: asOf.rules },
+    { index: 12, name: 'slide 13', line: asOf.data },
+    { index: 14, name: 'slide 15', line: asOf.axiom },
+  ];
+
+  it.each(lines)('prints a dated line on $name', ({ index, line }) => {
+    expect(line).toMatch(/^As of November (?:5|4 and 5), 2026[,:] /);
+    expect(render(index).replace(/&rsquo;/g, '’')).toContain(line);
+  });
+
+  it('prints none on the slides without figures', () => {
+    for (const index of [0, 1, 13, 15]) expect(render(index)).not.toContain('As of ');
+  });
+
+  it('names the policyengine-us version each slide’s figure files record', () => {
+    expect(asOf.model).toBe(`As of November 5, 2026, policyengine-us ${modelVersion}.`);
+    for (const run of [charts, familyLines, modelAnswersRun, enrolledRun]) {
+      expect(run.policyengine_us_version).toBe(modelVersion);
+    }
+    expect(asOf.reform).toContain(`policyengine-us ${reformRun.policyengine_us_version} on Microcosm’s local-area file`);
+    expect(asOf.reform).toContain('build 766b7c7 of October 17, 2026');
+    expect(reformRun.dataset).toContain('@populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z');
+    expect(asOf.instrument).toContain(`policyengine-us ${instrumentRun.policyengine_us_version}.`);
+    expect(coverageRun.policyengine_us_version).toBeUndefined();
+    expect(asOf.rules).toContain('model version not recorded for the counts');
+    expect(asOf.axiom).toBe(`As of November 5, 2026, Axiom Rules Engine ${JSON.parse(read('data/axiom_ga_3612.json')).engine.engine_version}.`);
+  });
+
+  it('takes the apps’ versions from the ledger and says what we didn’t record', () => {
+    expect(ledger).toContain(`CliffWatch reported ${appVersions.cliffWatch} on November 4, and Build ran ${appVersions.build} on November 5`);
+    expect(asOf.webApps).toContain(`CliffWatch ran policyengine-us ${appVersions.cliffWatch} and Build ran ${appVersions.build}.`);
+    expect(asOf.webApps).toContain('We don’t know which file Build’s report read.');
+    expect(ledger).toContain('We haven\'t resolved which file the run read');
+    expect(asOf.instrument).toContain('We didn’t record which Microcosm build we drew the sample from.');
+  });
+
+  it('leaves the tracker image its own stamp and dates both Microcosm files from their names', () => {
+    expect(asOf.rules).not.toContain('2.72.3');
+    expect(render(11)).toContain('reflecting policyengine-us 2.72.3');
+    expect(coverageRun.default_file.revision).toBe('populace-us-2024-spm-20260915');
+    expect(asOf.data).toBe(
+      'As of November 5, 2026: Microcosm’s national file, build of September 15, 2026, and its local-area file, build 766b7c7 of October 17, 2026.',
+    );
   });
 });
 

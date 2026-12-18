@@ -1,6 +1,7 @@
 import Image from '@/components/core/BasePathImage';
 import Frame from './Frame';
 import Walkthrough from './Walkthrough';
+import { asOf } from '../content';
 import styles from './deck.module.css';
 
 const apps = [
@@ -23,13 +24,13 @@ const apps = [
     height: 640,
     alt: 'Build’s report on doubling the Massachusetts child and family tax credit amount from $440 to $880 from January 1, 2026: $657.4m annual state revenue loss, 45.7% of people gaining income and a 2.3% decrease in child poverty',
     caption:
-      'Find a parameter by name, set a new value and run a report. For example, we doubled the Massachusetts child and family credit. Build runs PolicyEngine US 2.2.1, and we ran slide 9 on 2.90.2.',
+      'Find a parameter by name, set a new value and run a report. For example, we doubled the Massachusetts child and family credit.',
   },
 ];
 
 export default function WebAppsSlide({ buildStep }: { buildStep?: number }) {
   return (
-    <Frame title="You can find a family’s cliffs and build a reform without writing code">
+    <Frame title="You can find a family’s cliffs and build a reform without writing code" asOf={asOf.webApps}>
       <div className={`flex h-full items-center ${styles.flow}`}>
         {/* Columns in proportion to each screenshot's width, so both print at one scale. */}
         <div

@@ -1,6 +1,6 @@
 import CoverageEmbed from './CoverageEmbed';
 import Frame from './Frame';
-import { coverage } from '../content';
+import { asOf, coverage } from '../content';
 import styles from './deck.module.css';
 
 export default function RulesSlide() {
@@ -11,7 +11,7 @@ export default function RulesSlide() {
     'We also model Medicaid and CHIP eligibility, and local taxes such as New York City’s income tax and Philadelphia’s wage tax.',
   ];
   return (
-    <Frame title="We model federal, state and local tax and benefit rules">
+    <Frame title="We model federal, state and local tax and benefit rules" asOf={asOf.rules}>
       <div className={`flex h-full flex-col justify-center gap-[3vh] ${styles.flow}`}>
         <ul className="space-y-[1.2vh]">
           {rules.map((rule) => (

@@ -1,5 +1,5 @@
 import Frame from './Frame';
-import { coverage } from '../content';
+import { asOf, coverage } from '../content';
 import styles from './deck.module.css';
 
 const millionsRounded = (value: number) => (value / 1_000_000).toFixed(1);
@@ -25,7 +25,7 @@ export default function DataSlide() {
     },
   ];
   return (
-    <Frame title="We build Microcosm, our microdata, from surveys and official totals">
+    <Frame title="We build Microcosm, our microdata, from surveys and official totals" asOf={asOf.data}>
       <div className={`flex h-full items-center ${styles.flow}`}>
         <dl className={`grid grid-cols-2 gap-x-[5vh] gap-y-[3vh] ${styles.flow}`}>
           {data.map((entry) => (

@@ -258,6 +258,36 @@ export function longDate(isoDate: string) {
   });
 }
 
+/** A Microcosm build's commit, if its name carries one, and the date it was built. */
+export function microcosmBuild(revision: string) {
+  const match = revision.match(/(?:-([0-9a-f]{7}))?-(\d{4})(\d{2})(\d{2})(?:T\d{6}Z)?$/);
+  if (!match) throw new Error(`No build date in ${revision}`);
+  const [, commit, year, month, day] = match;
+  return { commit, date: longDate(`${year}-${month}-${day}`) };
+}
+
+// The deck stays a snapshot of the talk on November 5, 2026. Each slide with figures prints one of
+// these lines: the date and the policyengine-us version behind its figures, and its data build where
+// one applies. Every figure file the lines cover last changed on or before that date.
+const TALK = longDate('2026-11-05');
+const reformBuild = microcosmBuild(reformRun.dataset.split('@')[1]);
+const nationalBuild = microcosmBuild(coverageRun.default_file.revision);
+const localBuild = microcosmBuild(coverageRun.local_area_file.revision);
+// EVIDENCE.md, "Computed results": CliffWatch reported 1.755.5 on November 4, and Build ran 2.2.1 on November 5.
+export const appVersions = { cliffWatch: '1.755.5', build: '2.2.1' };
+
+export const asOf = {
+  model: `As of ${TALK}, policyengine-us ${modelVersion}.`,
+  reform: `As of ${TALK}, policyengine-us ${reformRun.policyengine_us_version} on Microcosm’s local-area file, build ${reformBuild.commit} of ${reformBuild.date}.`,
+  instrument: `As of ${TALK}, policyengine-us ${instrumentRun.policyengine_us_version}. We didn’t record which Microcosm build we drew the sample from.`,
+  webApps: `As of November 4 and 5, 2026: CliffWatch ran policyengine-us ${appVersions.cliffWatch} and Build ran ${appVersions.build}. We don’t know which file Build’s report read.`,
+  // coverage.json records no version for its counts. A December 18 recount matched 2.90.2, 2.90.3 and 2.90.4,
+  // and not 2.90.1; the tracker still prints its own snapshot line.
+  rules: `As of ${TALK}: model version not recorded for the counts, which match policyengine-us 2.90.2 to 2.90.4.`,
+  data: `As of ${TALK}: Microcosm’s national file, build of ${nationalBuild.date}, and its local-area file, build ${localBuild.commit} of ${localBuild.date}.`,
+  axiom: `As of ${TALK}, Axiom Rules Engine ${axiomRun.engine.engine_version}.`,
+};
+
 export function usd(value: number) {
   const sign = value < 0 ? '−' : '';
   return `${sign}$${Math.abs(Math.round(value)).toLocaleString('en-US')}`;

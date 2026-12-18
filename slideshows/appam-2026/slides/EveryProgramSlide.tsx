@@ -1,5 +1,5 @@
-import Frame from './Frame';
-import { longDate, modelAnswers, policyBench, usd } from '../content';
+import Frame, { AsOf } from './Frame';
+import { asOf, longDate, modelAnswers, policyBench, usd } from '../content';
 import styles from './deck.module.css';
 
 function range(low: number, high: number) {
@@ -35,6 +35,7 @@ export default function EveryProgramSlide() {
               ))}
             </tbody>
           </table>
+          <AsOf className="mt-[1vh]">{asOf.model}</AsOf>
         </div>
         <div className="min-w-0 flex-[4]">
           <h2 className="mb-[1vh] font-semibold text-pe-dark">
