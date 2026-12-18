@@ -33,7 +33,7 @@ export const studentDebt2026Config: SlideshowConfig = {
   description: 'Preliminary household results and a borrower profile for a student debt pilot: the Repayment Assistance Plan against IBR, SAVE and the standard plan.',
   date: '2026-10-07',
   location: 'Check-in',
-  footerText: 'Student debt in PolicyEngine · preliminary',
+  footerText: 'Student debt in PolicyEngine · preliminary results as of October 7, 2026',
   speakers: [
     { ...speakers['max-ghenis'], title: 'CEO, PolicyEngine' },
     { ...speakers['david-trimmer'], title: 'Research Analyst, PolicyEngine' },
