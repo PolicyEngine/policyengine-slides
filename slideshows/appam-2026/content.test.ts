@@ -1387,8 +1387,8 @@ describe('as-of lines', () => {
     expect(asOf.reform).toContain('build 766b7c7 of October 17, 2026');
     expect(reformRun.dataset).toContain('@populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z');
     expect(asOf.instrument).toContain(`policyengine-us ${instrumentRun.policyengine_us_version}.`);
-    expect(asOf.rules).toContain(`policyengine-us ${coverageRun.policyengine_us_version}.`);
-    expect(coverageRun.policyengine_us_version).toBe(modelVersion);
+    expect(coverageRun.policyengine_us_version).toBeUndefined();
+    expect(asOf.rules).toContain('model version not recorded for the counts');
     expect(asOf.axiom).toBe(`As of November 5, 2026, Axiom Rules Engine ${JSON.parse(read('data/axiom_ga_3612.json')).engine.engine_version}.`);
   });
 
@@ -1400,8 +1400,8 @@ describe('as-of lines', () => {
     expect(asOf.instrument).toContain('We didn’t record which Microcosm build we drew the sample from.');
   });
 
-  it('dates the tracker image and both Microcosm files from their names', () => {
-    expect(asOf.rules).toContain('The tracker reflects policyengine-us 2.72.3, as of October 27, 2026.');
+  it('leaves the tracker image its own stamp and dates both Microcosm files from their names', () => {
+    expect(asOf.rules).not.toContain('2.72.3');
     expect(render(11)).toContain('reflecting policyengine-us 2.72.3');
     expect(coverageRun.default_file.revision).toBe('populace-us-2024-spm-20260915');
     expect(asOf.data).toBe(

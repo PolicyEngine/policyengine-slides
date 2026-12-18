@@ -281,7 +281,9 @@ export const asOf = {
   reform: `As of ${TALK}, policyengine-us ${reformRun.policyengine_us_version} on Microcosm’s local-area file, build ${reformBuild.commit} of ${reformBuild.date}.`,
   instrument: `As of ${TALK}, policyengine-us ${instrumentRun.policyengine_us_version}. We didn’t record which Microcosm build we drew the sample from.`,
   webApps: `As of November 4 and 5, 2026: CliffWatch ran policyengine-us ${appVersions.cliffWatch} and Build ran ${appVersions.build}. We don’t know which file Build’s report read.`,
-  rules: `As of ${TALK}, policyengine-us ${coverageRun.policyengine_us_version}. The tracker reflects policyengine-us 2.72.3, as of October 27, 2026.`,
+  // coverage.json records no version for its counts. A December 18 recount matched 2.90.2, 2.90.3 and 2.90.4,
+  // and not 2.90.1; the tracker still prints its own snapshot line.
+  rules: `As of ${TALK}: model version not recorded for the counts, which match policyengine-us 2.90.2 to 2.90.4.`,
   data: `As of ${TALK}: Microcosm’s national file, build of ${nationalBuild.date}, and its local-area file, build ${localBuild.commit} of ${localBuild.date}.`,
   axiom: `As of ${TALK}, Axiom Rules Engine ${axiomRun.engine.engine_version}.`,
 };
