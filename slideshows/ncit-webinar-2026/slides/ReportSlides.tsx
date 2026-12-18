@@ -8,7 +8,12 @@ import SlideTitle from '@/components/layout/SlideTitle';
 /** The four reports run before the webinar, each embedded live from the
  * dashboard so the presenters stay in the deck instead of switching to a
  * browser. Each slide shows the report's own results, so the deck carries no
- * numbers of its own. */
+ * numbers of its own. The caption under each report gives the model version and
+ * data build the dashboard ran at the webinar, since the live report follows
+ * the dashboard's current version. */
+const AS_OF =
+  'The dashboard serves this report live; on December 15, 2026, it ran PolicyEngine-US 1.825.2 on Microcosm local-area data build 592ae5d6.';
+
 const REPORT_BASE =
   'https://www.policyengine.org/us/child-poverty-impact-dashboard/report/results';
 
@@ -23,7 +28,7 @@ function ReportSlide({ title, reportId }: { title: string; reportId: number }) {
       </SlideHeader>
 
       <div
-        className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-white pointer-events-auto mt-4 h-[calc(100vh-300px)]"
+        className="relative rounded-2xl overflow-hidden shadow-2xl border border-gray-200 bg-white pointer-events-auto mt-4 h-[calc(100vh-344px)]"
         onClick={(e) => e.stopPropagation()}
       >
         <iframe
@@ -54,6 +59,7 @@ function ReportSlide({ title, reportId }: { title: string; reportId: number }) {
           </button>
         </div>
       </div>
+      <p className="mt-2 text-sm text-gray-500">{AS_OF}</p>
 
       {expanded && (
         <div
