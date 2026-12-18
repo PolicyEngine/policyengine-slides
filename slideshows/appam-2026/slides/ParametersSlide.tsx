@@ -1,6 +1,6 @@
 import CodeBlock from '@/components/content/CodeBlock';
 import Frame from './Frame';
-import { familyLines, massachusetts, usd } from '../content';
+import { asOf, familyLines, massachusetts, usd } from '../content';
 import styles from './deck.module.css';
 
 const YAML = `description: Massachusetts provides this amount for each
@@ -27,7 +27,7 @@ export default function ParametersSlide() {
     { label: 'Net resources with the doubled credit', value: usd(doubled.lines.net_resources) },
   ];
   return (
-    <Frame title={`Doubling the Massachusetts child and family credit would give this family ${usd(doubled.lines.net_resources - lines.net_resources)} more`}>
+    <Frame title={`Doubling the Massachusetts child and family credit would give this family ${usd(doubled.lines.net_resources - lines.net_resources)} more`} asOf={asOf.model}>
       <div className={`flex h-full items-center gap-[4vh] ${styles.flow}`}>
         <CodeBlock title="gov/states/ma/tax/income/credits/child_and_family/amount.yaml (excerpt)" className="min-w-0 flex-[3]">
           <pre className="overflow-hidden" style={{ fontSize: 'clamp(12px, 1.95vh, 24px)' }}>

@@ -1,4 +1,5 @@
 {
+  "policyengine_us_version": "2.90.2",
   "policyengine_us": {
     "variable_files": 7078,
     "parameter_files": 7242,

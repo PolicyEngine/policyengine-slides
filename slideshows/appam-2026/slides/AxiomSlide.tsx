@@ -1,6 +1,6 @@
 import Image from '@/components/core/BasePathImage';
 import Frame from './Frame';
-import { axiomEngineVersion, axiomRuns, usdCents } from '../content';
+import { asOf, axiomEngineVersion, axiomRuns, usdCents } from '../content';
 import styles from './deck.module.css';
 
 const runs = [
@@ -13,7 +13,7 @@ const runs = [
 
 export default function AxiomSlide() {
   return (
-    <Frame title="The Axiom Foundation encodes rules with source text and dates">
+    <Frame title="The Axiom Foundation encodes rules with source text and dates" asOf={asOf.axiom}>
       <div className={`flex h-full flex-col justify-center gap-[2.2vh] ${styles.flow}`}>
         {/* Leaves room under the graph for the rule and the engine's runs. */}
         <figure className="m-0" style={{ maxWidth: '120vh' }}>

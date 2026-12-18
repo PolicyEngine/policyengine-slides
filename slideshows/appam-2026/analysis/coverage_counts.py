@@ -25,6 +25,17 @@ DONOR_COMMIT = "766b7c792"
 DONORS = "packages/microcosm-build/src/microcosm/build/us_runtime/__init__.py"
 
 
+def package_version(package):
+    """The version in the installed package's metadata, beside the package folder."""
+    metadata = sorted(Path(package).parent.glob("policyengine_us-*.dist-info/METADATA"))
+    if len(metadata) != 1:
+        raise ValueError(f"Expected one policyengine_us dist-info beside {package}")
+    for line in metadata[0].read_text().splitlines():
+        if line.startswith("Version: "):
+            return line.removeprefix("Version: ")
+    raise ValueError(f"No version in {metadata[0]}")
+
+
 def model_counts(package):
     package = Path(package)
     with_income_tax = [
@@ -96,6 +107,7 @@ def donors(clone):
 
 def main(package, manifests, clone):
     result = {
+        "policyengine_us_version": package_version(package),
         "policyengine_us": model_counts(package),
         "local_area_file": local_file(manifests),
         "default_file": default_file(manifests),

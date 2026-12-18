@@ -77,6 +77,18 @@ main:has(button[aria-label='Next slide']) .deck pre {
     font-size: 1.0625rem !important;
   }
 
+  /* The as-of line follows the body in the scrolling column. */
+  .asOfSlot {
+    height: auto !important;
+  }
+
+  .asOf {
+    position: static !important;
+    margin-top: 1.25rem;
+    line-height: 1.4 !important;
+    text-align: left !important;
+  }
+
   /* Any row, grid or full-height column stacks. */
   .flow {
     display: flex;
@@ -307,6 +319,11 @@ main:has(button[aria-label='Next slide']) .deck pre {
 
   .frame > div:first-child {
     margin-bottom: 1rem;
+  }
+
+  /* The gap above the footer shrinks to 1rem, and the as-of line keeps 2px clear of the footer. */
+  .asOf {
+    bottom: calc(2px - 1rem) !important;
   }
 
   .deck :global(.code-block-header) {

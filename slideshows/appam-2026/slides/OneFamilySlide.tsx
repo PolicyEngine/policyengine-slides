@@ -3,20 +3,20 @@ import Frame from './Frame';
 import styles from './deck.module.css';
 import {
   alaska,
+  asOf,
   childCareBill,
   family,
   headlineEarnings,
   highest,
   idahoPostedLimit,
   lowest,
-  modelVersion,
   spreadAt,
   usd,
 } from '../content';
 
 export default function OneFamilySlide() {
   return (
-    <Frame title={`One family ends up with ${usd(lowest.net_resources)} in ${lowest.name} and ${usd(highest.net_resources)} in ${highest.name}`}>
+    <Frame title={`One family ends up with ${usd(lowest.net_resources)} in ${lowest.name} and ${usd(highest.net_resources)} in ${highest.name}`} asOf={asOf.model}>
       <div className={`flex h-full flex-col ${styles.flow}`}>
         <div className="flex flex-wrap gap-x-[3vh] gap-y-[0.4vh]" style={{ fontSize: '1em' }}>
           {SERIES.map((series) => (
@@ -43,7 +43,6 @@ export default function OneFamilySlide() {
             ({usd(idahoPostedLimit)}{' '}
             a month), Alabama and Missouri ($3,331) post, hold Indiana to the
             same $3,331 before its April limit, and add Ohio&rsquo;s Child Care Choice Voucher.
-            PolicyEngine US {modelVersion}.
           </p>
           <p>
             We add earnings and benefits, then subtract taxes net of credits and the{' '}

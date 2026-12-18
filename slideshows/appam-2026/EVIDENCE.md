@@ -75,9 +75,21 @@ The model carries no Massachusetts waiting list: a search for "waitlist" under `
 
 We checked each address on slide 10 on November 5, 2026. The page at policyengine.org/us/taxsim offers policyengine-taxsim as a drop-in replacement for TAXSIM35, and it routes 2021 onward to PolicyEngine and earlier years to TAXSIM35. The deck pins PolicyEngine US 2.90.2. PyPI carried 2.95.0 that morning, CliffWatch reported 1.755.5 on November 4, and Build ran 2.2.1 on November 5. The plugin's repository, PolicyEngine/policyengine-claude, describes its contents as "agents, commands, and skills for tax/benefit microsimulation".
 
+## As-of lines
+
+The deck stays a snapshot of the talk on November 5, 2026. Every slide with figures prints a line with that date and the policyengine-us version behind its figures, plus the data build where one applies (`asOf` in `content.ts`). Every figure file those lines cover last changed on or before November 5. Slide 4's PolicyBench panel carries its own board date.
+
+- **Slides 3 to 8:** policyengine-us 2.90.2, from `charts.json`, `family_lines.json`, `model_answers.json` and `enrolled_cliffs.json`.
+- **Slide 9:** policyengine-us 2.90.2 on the local-area file `populace-us-2024-buildo-acs-local-766b7c7-20261017T030317Z`, from `massachusetts_reform.json`.
+- **Slide 10:** policyengine-us 2.90.2, from `simulated_instrument.json`. No file records which Microcosm build `sample_families.py` drew from, and the line says so.
+- **Slide 11:** CliffWatch's 1.755.5 and Build's 2.2.1, from the address check above. Report 4940's record names the national file, but its figures match our run on the local-area file, so the line says we don't know which file it read.
+- **Slide 12:** policyengine-us 2.90.2 for the counts (see Coverage), and 2.72.3 for the tracker image, as of its October 27 snapshot.
+- **Slide 13:** the two Microcosm revisions in `coverage.json`.
+- **Slide 15:** Axiom Rules Engine 0.2.2, from `axiom_ga_3612.json`.
+
 ## Coverage
 
-`analysis/coverage_counts.py` → `data/coverage.json` counts the PolicyEngine US package and reads the manifests we publish for Microcosm, our microdata, on Hugging Face under `policyengine/populace-us`. Build labels the national file Microcosm in `api.policyengine.org/us/metadata`.
+`analysis/coverage_counts.py` → `data/coverage.json` counts the PolicyEngine US package and reads the manifests we publish for Microcosm, our microdata, on Hugging Face under `policyengine/populace-us`. On December 18, 2026, we recounted the policyengine-us 2.90.2 wheel from PyPI with `model_counts` and matched every count, 7,078 variable files and 7,242 parameter files included, so `coverage.json` now records 2.90.2. The script reads that version from the installed package's metadata. Build labels the national file Microcosm in `api.policyengine.org/us/metadata`.
 
 - **Model:** income tax parameters for 44 jurisdictions and none for Alaska, Florida, Nevada, South Dakota, Tennessee, Texas and Wyoming, 51 entries in `STATE_TANF_VARIABLES`, and 51 programs in `child_care_subsidy_programs`. `local_income_tax_before_refundable_credits` adds New York City's income tax and Philadelphia's wage tax, among others.
 - **National file** (`populace-us-2024-spm-20260915`): 57,240 households and 5,659 targets, including IRS SOI and Census population totals. We fit 95.69% within 10% in sample, with an effective sample of 9,174. We rescale four Social Security benefit inputs to SSA payment totals, impute 65 tax-detail variables from IRS PUF records into copies of CPS ASEC households, and add inputs from SCF 2022, SIPP 2023 and CPS ORG 2024. These describe how we build the file and don't establish its accuracy.

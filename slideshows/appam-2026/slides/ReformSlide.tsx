@@ -1,5 +1,5 @@
 import CodeBlock from '@/components/content/CodeBlock';
-import { massachusetts, millions, modelVersion, percent } from '../content';
+import { asOf, massachusetts, millions, percent } from '../content';
 import Frame from './Frame';
 import styles from './deck.module.css';
 
@@ -20,7 +20,7 @@ const results = [
 
 export default function ReformSlide() {
   return (
-    <Frame title={`We estimate Massachusetts would forgo ${millions(massachusetts.cost)} if lawmakers doubled its child and family credit`}>
+    <Frame title={`We estimate Massachusetts would forgo ${millions(massachusetts.cost)} if lawmakers doubled its child and family credit`} asOf={asOf.reform}>
       <div className={`flex h-full flex-col justify-center gap-[2vh] ${styles.flow}`}>
         <div className={`flex items-stretch gap-[4vh] ${styles.flow}`}>
           <div className="min-w-0 flex-[5]">
@@ -43,7 +43,7 @@ export default function ReformSlide() {
           </div>
         </div>
         <p className="text-gray-600" style={{ fontSize: '0.74em' }}>
-          We use Microcosm’s local-area file with PolicyEngine US {modelVersion} for 2026 state estimates, assuming no
+          We use Microcosm’s local-area file for 2026 state estimates, assuming no
           behavioral responses. The file holds {massachusetts.records.toLocaleString('en-US')} Massachusetts household
           records, an effective sample of about {massachusetts.effectiveHouseholds} households, or{' '}
           {massachusetts.effectiveHouseholdsWithChildren} among those with children.
