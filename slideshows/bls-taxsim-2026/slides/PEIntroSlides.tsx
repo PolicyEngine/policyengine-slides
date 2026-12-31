@@ -119,7 +119,6 @@ const funders: { name: string; logo: string; maxWidth: number; className?: strin
   { name: 'National Science Foundation', logo: '/logos/funders/nsf.webp', maxWidth: 70 },
   { name: 'Nuffield Foundation', logo: '/logos/funders/nuffield.webp', maxWidth: 190 },
   { name: 'NEO Philanthropy', logo: '/logos/funders/neo-philanthropy.png', maxWidth: 140 },
-  { name: 'Pritzker Children’s Initiative', logo: '/logos/funders/pritzker-childrens-initiative.webp', maxWidth: 190, className: '[filter:brightness(0)_saturate(100%)] opacity-80' },
 ];
 
 function LogoCell({ name, logo, maxWidth, className, height }: { name: string; logo: string; maxWidth: number; className?: string; height: number }) {
@@ -154,7 +153,7 @@ export function WhoUsesPolicyEngineSlide() {
         </div>
 
         <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-gray-500">Funded by</p>
-        <div className="mt-3 grid grid-cols-5 gap-x-12 w-full px-10">
+        <div className="mt-3 grid grid-cols-4 gap-x-12 w-full px-10">
           {funders.map((f) => (
             <LogoCell key={f.name} {...f} height={72} />
           ))}
