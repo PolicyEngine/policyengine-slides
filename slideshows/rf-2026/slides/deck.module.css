@@ -3396,3 +3396,20 @@
 .offerGroups .tile {
   align-items: flex-start;
 }
+
+/* Ways to run it: an example request, and what each route needs. */
+.card .routeQuote {
+  border-left: 3px solid var(--pe-teal);
+  padding-left: calc(var(--u) * 0.8);
+  color: var(--pe-dark);
+  font-style: italic;
+}
+.routeNeeds {
+  margin-top: auto;
+}
+
+/* A row that breaks down the one above it. */
+.subRow {
+  padding-left: calc(var(--u) * 1.2);
+  color: var(--color-gray-700);
+}

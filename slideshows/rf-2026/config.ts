@@ -1,70 +1,55 @@
 import type { SlideshowConfig } from "@/lib/types";
 import {
+  AdoptionSlide,
   BreakdownsSlide,
   BudgetDashboardSlide,
-  CalibrationSlide,
-  CalibrationDashboardSlide,
   ClosingSlide,
+  CompareSlide,
+  CostingsSlide,
   CoverageSlide,
-  DataCompareSlide,
-  EnergySlide,
-  InBriefSlide,
   MicrocosmBuildSlide,
-  NuffieldSlide,
   ModelSlide,
-  OffersSlide,
-  OptionsSlide,
-  AdaptSlide,
-  PilotSlide,
+  NuffieldSlide,
   QuestionsSlide,
-  RulesSlide,
+  ReadinessSlide,
+  ReplicationSlide,
+  ResultsSlide,
+  RoutesSlide,
   TitleSlide,
   WhoSlide,
   whole,
 } from "./slides";
 
-// 20 slides: 19 in four parts, then one backup slide, shown by the part tracker along the top of each
-// slide; there are no divider slides. Builds only where the order carries
-// meaning (none at present); reference slides,
-// which are jumped to in discussion, are shown whole ("whole"). Slides with
-// "builds" reveal their content in steps when presented live;
-// "exportBuilds: 1" gives each one page in a PDF export, where every step is
-// shown (slides/Reveal.tsx).
+// Ten slides for the talk, the closing slide, then six backup slides.
+// "whole" shows a slide without build steps.
 export const rf2026Config: SlideshowConfig = {
   id: "rf-2026",
-  title: "PolicyEngine UK and the Resolution Foundation's modelling",
+  title: "PolicyEngine UK, for the Resolution Foundation",
   description:
-    "PolicyEngine UK and its Microcosm data, and ways for the Resolution Foundation and PolicyEngine to work together.",
+    "What PolicyEngine UK does, how its results compare with official statistics, and a route to running it in-house.",
   date: "2027-01-04",
   location: "Resolution Foundation",
   footerText: "Resolution Foundation · 4 January 2027",
   countSlides: true,
   hideNavHint: true,
   slides: [
-    // Part 1. Introduction.
     TitleSlide,
-    InBriefSlide,
-    whole(WhoSlide),
     whole(NuffieldSlide),
-    // Part 2. The model and the data.
     whole(ModelSlide),
-    whole(RulesSlide),
-    whole(CoverageSlide),
     whole(MicrocosmBuildSlide),
-    whole(CalibrationSlide),
-    CalibrationDashboardSlide,
-    whole(BreakdownsSlide),
-    BudgetDashboardSlide,
-    // Part 3. Working together.
-    whole(OptionsSlide),
-    whole(OffersSlide),
-    whole(AdaptSlide),
-    whole(EnergySlide),
-    whole(PilotSlide),
-    // Part 4. Questions.
-    QuestionsSlide,
+    whole(ResultsSlide),
+    whole(ReplicationSlide),
+    whole(ReadinessSlide),
+    whole(RoutesSlide),
+    whole(AdoptionSlide),
+    whole(QuestionsSlide),
     ClosingSlide,
     // Backup.
-    whole(DataCompareSlide),
+    whole(CompareSlide),
+    whole(CostingsSlide),
+    whole(CoverageSlide),
+    whole(BreakdownsSlide),
+    BudgetDashboardSlide,
+    whole(WhoSlide),
   ],
 };

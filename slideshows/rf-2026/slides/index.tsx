@@ -1,12 +1,7 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
-  IconAlertTriangle,
   IconArrowRight,
   IconAward,
-  IconBrandGithub,
-  IconExternalLink,
-  IconFileCode,
-  IconInfoCircle,
   IconMail,
   IconWorld,
   type Icon,
@@ -16,53 +11,46 @@ import Slide from "@/components/core/Slide";
 import { speakers } from "@/lib/speakers";
 import { SlideshowProvider, useSlideshowContextSafe } from "@/components/core/SlideshowContext";
 import {
+  adoption,
+  adoptionRoles,
   breakdowns,
-  grantTiles,
-  compareShortHeads,
-  pilotRoles,
-  offersNow,
-  offersScoped,
-  adaptGroups,
-  compareRows,
-  calibrationPages,
-  stepsGroups,
-  microcosmFootItems,
-  modelFootItems,
-  rfMethodFootItems,
+  budgetLabel,
+  budgetRows,
   budgetRunLabel,
   budgetTabs,
   budgetViews,
-  calibration,
   closingLinks,
-  compareHeads,
+  compareRows,
+  compareShortHeads,
   coverage,
-  energy,
+  coverageFacts,
+  coverageLabel,
+  fits,
+  funder,
+  grantTiles,
+  hbai,
+  hbaiFoot,
+  hbaiLabel,
   microcosmFlow,
+  microcosmFootItems,
+  microcosmLabel,
   microcosmResult,
   modelFlow,
-  notFound,
-  options,
+  modelFootItems,
   parts,
-  pilotFlow,
   questions,
-  rfMethod,
-  rfReports,
-  rfReportsFoot,
-  rulesCode,
-  rulesCompare,
-  rulesEntities,
-  rulesFacts,
-  rulesRegistry,
+  readiness,
+  replication,
+  replicationFoot,
+  replicationLabel,
+  routes,
   sources,
-  stepsCaution,
-  tags,
   whoWeAre,
-  type CompareRow,
-  type TileItem,
-  type StatusGroup,
-  type WhoUser,
   type PartKey,
+  type StatusGroup,
   type Tag,
+  type TileItem,
+  type WhoUser,
 } from "../content";
 import Embed from "./Embed";
 import { Only, Reveal } from "./Reveal";
@@ -119,7 +107,7 @@ function StatusTag({ tag }: { tag: Tag }) {
 const bodyScale = (scale: number) => ({ "--u": `calc(var(--u0) * ${scale})` }) as CSSProperties;
 
 /**
- * The talk's six parts along the top of a slide, by their short names: the
+ * The talk's parts along the top of a slide, by their short names: the
  * current part in teal, the parts already covered in a lighter grey.
  */
 function PartNav({ section }: { section: Section }) {
@@ -223,18 +211,6 @@ function Flow({ steps, builds, titleLines }: { steps: Step[]; builds?: number[];
   );
 }
 
-function Mini({ icon, title, text }: { icon: Icon; title: string; text?: string }) {
-  return (
-    <div className={styles.mini}>
-      <Badge icon={icon} size="small" />
-      <div>
-        <h3>{title}</h3>
-        {text && <p>{text}</p>}
-      </div>
-    </div>
-  );
-}
-
 type BulletItem = string | { icon: Icon; text: string };
 
 function Bullets({ items }: { items: readonly BulletItem[] }) {
@@ -314,7 +290,7 @@ function Table({
   );
 }
 
-// ---------- 1. Cover ----------
+// ---------- 1. Title ----------
 
 const coverSpeakers = [
   { ...speakers["vahid-ahmadi"], title: "Research Associate", photo: "/images/rf-2026/vahid-ahmadi.jpg" },
@@ -326,11 +302,9 @@ export function TitleSlide() {
     <Slide isCover>
       <div className="relative z-10 flex flex-col items-center justify-center space-y-10">
         <div className="h-1 w-20 rounded-full bg-white/30" />
-        <h1 className="font-display text-center text-5xl font-bold text-white">
-          PolicyEngine UK and the Resolution Foundation’s modelling
-        </h1>
+        <h1 className="font-display text-center text-6xl font-bold text-white">PolicyEngine UK</h1>
         <p className="text-center text-2xl text-balance text-white opacity-80">
-          PolicyEngine UK, its Microcosm data, and ways to work together
+          An open tax and benefit model for policy research
         </p>
         <div className="mt-4 flex items-start justify-center gap-16">
           {coverSpeakers.map((speaker) => (
@@ -351,22 +325,263 @@ export function TitleSlide() {
   );
 }
 
-// ---------- 2. In brief ----------
+// ---------- 2. The Nuffield Foundation grants ----------
 
-export function InBriefSlide() {
+/** Icon tiles: a short title and at most one short line each. */
+function Tiles({ items, count }: { items: readonly TileItem[]; count: number }) {
   return (
-    <Frame section="intro" title="Outline" scale={1.15} subtitle="Four parts, ending in discussion; backup slides after">
-      <ol className={styles.agenda}>
-        {parts.map((part, index) => (
-          <li key={part.key} className={styles.enter} style={enter(index)}>
-            <span className={styles.agendaNumber}>{index + 1}</span>
-            <Badge icon={part.icon} />
-            <div>
-              <div className={styles.agendaHead}>
-                <h2>{part.title}</h2>
+    <div className={styles.tiles} style={columns(count)}>
+      {items.map((item) => (
+        <div key={item.title} className={styles.tile}>
+          <item.icon stroke={1.6} aria-hidden="true" />
+          <div>
+            <p className={styles.tileTitle}>
+              {item.title}
+              {item.tag && (
+                <>
+                  {" "}
+                  <StatusTag tag={item.tag} />
+                </>
+              )}
+            </p>
+            {item.text && <p className={styles.tileText}>{item.text}</p>}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function NuffieldSlide() {
+  return (
+    <Frame section="built" title="What the Nuffield Foundation’s support built" scale={1.15} subtitle="Two grants, and what you can use today">
+      <div className={styles.grantCols}>
+        {grantTiles.map((grant) => (
+          <div key={grant.grant} className={styles.grantCol}>
+            <p className={`${styles.rowLabel} ${styles.footItem}`}>
+              <IconAward stroke={1.75} aria-hidden="true" />
+              {grant.grant} · {grant.meta}
+            </p>
+            <h2 className={styles.grantName}>“{grant.name}”</h2>
+            <Tiles items={grant.tiles} count={1} />
+          </div>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+// ---------- 3. How a run works ----------
+
+export function ModelSlide() {
+  return (
+    <Frame
+      section="built"
+      title="PolicyEngine applies the law to a file of households"
+      scale={1.25}
+      subtitle="Once under current law, once under a reform"
+    >
+      <Flow steps={modelFlow} />
+      <FootItems items={modelFootItems} />
+    </Frame>
+  );
+}
+
+// ---------- 4. The household file ----------
+
+export function MicrocosmBuildSlide() {
+  const blocks = [...microcosmFlow, microcosmResult];
+  const template = blocks.map(() => "minmax(0, 1fr)").join(" auto ");
+  return (
+    <Frame
+      section="built"
+      title="We build the household file from the Family Resources Survey"
+      scale={1.12}
+      subtitle="Then add top incomes, wealth and spending, and reweight it to official statistics"
+    >
+      <div className={styles.buildRow} style={{ gridTemplateColumns: template }}>
+        {blocks.map((step, index) => {
+          const result = index === microcosmFlow.length;
+          return (
+            <Fragment key={step.title}>
+              {index > 0 && (
+                <div className={styles.arrow}>
+                  <IconArrowRight stroke={2.2} aria-hidden="true" />
+                </div>
+              )}
+              <div className={`${styles.buildStep} ${result ? styles.buildResult : ""}`}>
+                <div className={styles.buildTop}>
+                  <Badge icon={step.icon} size="large" />
+                  {!result && <span className={styles.snakeNumber}>{index + 1}</span>}
+                </div>
+                <p className={styles.owner}>{step.owner}</p>
+                <h2>{step.title}</h2>
+                <p>{step.text}</p>
               </div>
-              <p>{part.text}</p>
+            </Fragment>
+          );
+        })}
+      </div>
+      <FootItems items={microcosmFootItems} note={microcosmLabel} />
+    </Frame>
+  );
+}
+
+// ---------- 5. Results beside official statistics ----------
+
+const num = (text: ReactNode) => <span className={styles.num}>{text}</span>;
+
+export function ResultsSlide() {
+  return (
+    <Frame section="results" title={hbai.title} scale={1.03} subtitle={hbai.subtitle}>
+      <div className="grid grid-cols-[1fr_1.25fr] items-start gap-[calc(var(--u)*3.2)]">
+        <div>
+          <p className={`${styles.rowLabel} ${styles.tableLabel}`}>Totals we fit the weights to, 2025</p>
+          <Table
+            template="2.3fr 1.25fr 0.6fr"
+            heads={["", num("Within 10%"), ""]}
+            rows={fits.map((row) => ({
+              key: row.label,
+              step: 1,
+              cells: [<strong key="l">{row.label}</strong>, num(row.count), num(row.share)],
+            }))}
+          />
+        </div>
+        <div>
+          <p className={`${styles.rowLabel} ${styles.tableLabel}`}>HBAI, which we don’t fit to, 2024–25</p>
+          <Table
+            template="2.3fr 1fr 1fr"
+            heads={["", num("DWP"), num("PolicyEngine")]}
+            rows={hbai.rows.map((row) => ({
+              key: row.label,
+              step: 1,
+              cells: [
+                "sub" in row ? <span key="l" className={styles.subRow}>{row.label}</span> : <strong key="l">{row.label}</strong>,
+                num(row.dwp),
+                num(<strong>{row.pe}</strong>),
+              ],
+            }))}
+          />
+        </div>
+      </div>
+      <Foot>
+        {hbaiFoot}
+        <br />
+        <span className={styles.footMuted}>{hbaiLabel}</span>
+      </Foot>
+    </Frame>
+  );
+}
+
+// ---------- 6. Billing me softly ----------
+
+export function ReplicationSlide() {
+  return (
+    <Frame
+      section="results"
+      title="Billing me softly: RF’s figures beside ours"
+      scale={1.08}
+      subtitle="Two income tests for an energy discount, on annual 2024–25 survey incomes"
+    >
+      <Table
+        template="3.6fr 1fr 1fr"
+        heads={["", num("Resolution Foundation"), num("PolicyEngine")]}
+        rows={replication.map((row) => ({
+          key: row.label,
+          step: 1,
+          cells: [<RowLabel key="l" icon={row.icon}>{row.label}</RowLabel>, num(row.rf), num(<strong>{row.pe}</strong>)],
+        }))}
+      />
+      <Foot>
+        {replicationFoot}
+        <br />
+        <span className={styles.footMuted}>{replicationLabel}</span>
+      </Foot>
+    </Frame>
+  );
+}
+
+// ---------- 7. What is ready ----------
+
+/** Three columns by status, each a list of icon tiles. */
+function StatusColumns({ groups }: { groups: readonly StatusGroup[] }) {
+  return (
+    <div className={styles.statusCols}>
+      {groups.map((group, index) => (
+        <Reveal key={group.tag.label} step={index + 1} className={styles.statusCol}>
+          <StatusTag tag={group.tag} />
+          <Tiles items={group.items} count={1} />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function ReadinessSlide() {
+  return (
+    <Frame section="using" title="What you can run today, and what we could build together" scale={1.08}>
+      <StatusColumns groups={readiness} />
+    </Frame>
+  );
+}
+
+// ---------- 8. Ways to run it ----------
+
+export function RoutesSlide() {
+  return (
+    <Frame section="using" title="An analyst can start without writing Python" scale={1.2} subtitle="Three ways to run the same model">
+      <div className={`${styles.cards} ${styles.cardsBoxed}`} style={columns(3)}>
+        {routes.map((route) => (
+          <div key={route.title} className={`${styles.card} ${styles.cardCompact}`}>
+            <div className={styles.cardTitleRow}>
+              <Badge icon={route.icon} size="large" />
+              <h2>{route.title}</h2>
             </div>
+            <p>{route.text}</p>
+            {"quote" in route && <p className={styles.routeQuote}>{route.quote}</p>}
+            {"code" in route && route.code?.map((line) => <code key={line} className={styles.inlineCode}>{line}</code>)}
+            <dl className={`${styles.pairs} ${styles.pairsStacked} ${styles.routeNeeds}`}>
+              <div>
+                <dt>What it needs</dt>
+                <dd>{route.needs}</dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+// ---------- 9. A route to running it at RF ----------
+
+export function AdoptionSlide() {
+  return (
+    <Frame section="using" title="A route to running PolicyEngine at RF" scale={1.02} subtitle="Scope and timing for us to agree">
+      <Flow steps={adoption} />
+      <div className={`${styles.pilotRoles} grid grid-cols-2 gap-[calc(var(--u)*3)]`}>
+        {adoptionRoles.map((role) => (
+          <section key={role.title}>
+            <p className={`${styles.rowLabel} ${styles.tableLabel}`}>{role.title}</p>
+            <Tiles items={role.items} count={1} />
+          </section>
+        ))}
+      </div>
+    </Frame>
+  );
+}
+
+// ---------- 10. Questions ----------
+
+export function QuestionsSlide() {
+  return (
+    <Frame section="next" title="Questions for you" scale={1.15}>
+      <ol className={styles.questions}>
+        {questions.map((question, index) => (
+          <li key={question.text} className={styles.question}>
+            <Badge icon={question.icon} />
+            <span className={styles.questionNumber}>{index + 1}</span>
+            {question.text}
           </li>
         ))}
       </ol>
@@ -374,7 +589,43 @@ export function InBriefSlide() {
   );
 }
 
-// ---------- 3. Who we are ----------
+// ---------- 11. Closing ----------
+
+export function ClosingSlide() {
+  return (
+    <Slide isEnd className={styles.deck}>
+      <h1 className={`${styles.closingTitle} font-display font-bold text-center`}>Thank you</h1>
+      <p className={`${styles.closingSubtitle} text-center text-white/85`}>policyengine.org/uk</p>
+      <div className={`${styles.closingContacts} grid w-full max-w-5xl grid-cols-2 self-center`}>
+        {closingLinks.map(({ label, href }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(event) => event.stopPropagation()}
+            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 transition-colors last:col-span-2 last:justify-center hover:bg-white/20"
+          >
+            <Badge icon={href.startsWith("mailto:") ? IconMail : IconWorld} size="small" />
+            <span className="font-medium">{label}</span>
+          </a>
+        ))}
+      </div>
+      <a
+        href={funder.source.href}
+        target="_blank"
+        rel="noreferrer"
+        onClick={(event) => event.stopPropagation()}
+        className={`${styles.closingFunder} self-center`}
+      >
+        <span>{funder.label}</span>
+        <BasePathImage src={funder.logo} alt={funder.name} width={funder.width} height={funder.height} />
+      </a>
+    </Slide>
+  );
+}
+
+// ---------- Backup: who uses it ----------
 
 function WhoCards({ users, count }: { users: WhoUser[]; count: number }) {
   return (
@@ -413,7 +664,7 @@ export function WhoSlide() {
   const { facts, government, research, others } = whoWeAre;
   return (
     <Frame
-      section="intro"
+      section="backup"
       title="Who we are"
       scale={1.0}
       subtitle="A non-partisan non-profit building open-source tax-benefit models"
@@ -456,7 +707,7 @@ export function WhoSlide() {
           <WhoCards users={research} count={5} />
         </section>
         <section className={styles.whoOthers}>
-          <p className={styles.rowLabel}>Other users and validators</p>
+          <p className={styles.rowLabel}>Other organisations that have used PolicyEngine</p>
           <div className={styles.whoLogos}>
             {others.map((org) => (
               <span key={org.name} className={styles.whoLogoCell}>
@@ -479,154 +730,40 @@ export function WhoSlide() {
   );
 }
 
-// ---------- 6. How a run works ----------
-
-export function ModelSlide() {
-  return (
-    <Frame
-      section="model"
-      title="PolicyEngine UK computes household incomes after taxes and benefits"
-      scale={1.25}
-      subtitle="Rules applied to a household file, twice, and the difference"
-    >
-      <Flow steps={modelFlow} builds={[1, 2, 3, 4]} />
-      <FootItems step={4} items={modelFootItems} />
-    </Frame>
-  );
-}
-
-// ---------- 7. How the rules are encoded ----------
-
-const codeAccent = /(\b(?:class|def|return)\b|"[^"]*")/;
-
-export function RulesSlide() {
-  return (
-    <Frame
-      section="model"
-      title="How the rules are encoded"
-      scale={1.05}
-      subtitle="Public parameters, formulas and tests"
-    >
-      <div className="grid grid-cols-[1.45fr_1fr] items-center gap-[calc(var(--u)*2)]">
-        <Reveal step={1} className={styles.code}>
-          <p className={styles.codeTitle}>
-            <Badge icon={IconFileCode} size="small" />
-            {rulesCode.title}
-          </p>
-          <pre>
-            {rulesCode.code.split(codeAccent).map((part, index) =>
-              index % 2 === 1 ? <span key={index}>{part}</span> : part,
-            )}
-          </pre>
-        </Reveal>
-        <div>
-          <Reveal step={2} className={styles.vsteps}>
-            <p className={styles.rowLabel}>policyengine-uk 3.6.9</p>
-            {rulesFacts.map((fact) => (
-              <div key={fact.label} className={`${styles.stat} ${styles.statMedium}`}>
-                <Badge icon={fact.icon} size="large" />
-                <div>
-                  <p className={styles.statValue}>
-                    {fact.value} <span className={styles.figureTitle}>{fact.label}</span>
-                  </p>
-                  <p className={styles.statLabel}>{fact.text}</p>
-                </div>
-              </div>
-            ))}
-          </Reveal>
-          <Reveal step={3} className={styles.divider}>
-            <p className={styles.rowLabel}>Three entities</p>
-            <div className={styles.chips}>
-              {rulesEntities.map(({ icon, label }) => (
-                <span key={label} className={styles.entity}>
-                  <Badge icon={icon} size="small" />
-                  {label}
-                </span>
-              ))}
-            </div>
-            <p className={styles.registry}>
-              {rulesRegistry.text}
-              <span>{rulesRegistry.label}</span>
-            </p>
-          </Reveal>
-        </div>
-      </div>
-    </Frame>
-  );
-}
-
-// ---------- 8. Coverage ----------
+// ---------- Backup: coverage ----------
 
 export function CoverageSlide() {
   return (
-    <Frame section="model" title="What the UK model covers" scale={1.08} subtitle="Programme coverage in policyengine-uk 3.6.9">
+    <Frame section="backup" title="What the UK model covers" scale={1.08}>
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={{ gridTemplateColumns: "1fr 1.25fr 1.15fr 0.75fr" }}>
-        {coverage.map((group, index) => (
-          <Reveal key={group.title} step={index + 1} className={`${styles.card} ${styles.cardCompact}`}>
+        {coverage.map((group) => (
+          <div key={group.title} className={`${styles.card} ${styles.cardCompact}`}>
             <div className={styles.cardTitleRow}>
               <Badge icon={group.icon} />
               <h2>{group.title}</h2>
             </div>
-            <div className={styles.columnTag}>
-              <StatusTag tag={group.tag} />
-            </div>
+            {group.tag && (
+              <div className={styles.columnTag}>
+                <StatusTag tag={group.tag} />
+              </div>
+            )}
             <Bullets items={group.items} />
-          </Reveal>
+          </div>
         ))}
       </div>
+      <FootItems items={coverageFacts} note={coverageLabel} />
     </Frame>
   );
 }
 
-// ---------- 9. The household file ----------
-
-export function MicrocosmBuildSlide() {
-  const blocks = [...microcosmFlow, microcosmResult];
-  const template = blocks.map(() => "minmax(0, 1fr)").join(" auto ");
-  return (
-    <Frame
-      section="model"
-      title="Microcosm UK 2024–25: how the household file is built"
-      scale={1.12}
-      subtitle="The Family Resources Survey, with top incomes, wealth and spending added, then reweighted to official statistics"
-    >
-      <div className={styles.buildRow} style={{ gridTemplateColumns: template }}>
-        {blocks.map((step, index) => {
-          const result = index === microcosmFlow.length;
-          const at = Math.min(index + 1, microcosmFlow.length);
-          return (
-            <Fragment key={step.title}>
-              {index > 0 && (
-                <Reveal step={at} motion="wipe" className={styles.arrow}>
-                  <IconArrowRight stroke={2.2} aria-hidden="true" />
-                </Reveal>
-              )}
-              <Reveal step={at} ghost className={`${styles.buildStep} ${result ? styles.buildResult : ""}`}>
-                <div className={styles.buildTop}>
-                  <Badge icon={step.icon} size="large" />
-                  {!result && <span className={styles.snakeNumber}>{index + 1}</span>}
-                </div>
-                <p className={styles.owner}>{step.owner}</p>
-                <h2>{step.title}</h2>
-                <p>{step.text}</p>
-              </Reveal>
-            </Fragment>
-          );
-        })}
-      </div>
-      <FootItems step={microcosmFlow.length} items={microcosmFootItems} note="policyengine.py 6.28.3" />
-    </Frame>
-  );
-}
-
-// ---------- 10. Breakdowns ----------
+// ---------- Backup: breakdowns ----------
 
 export function BreakdownsSlide() {
   return (
-    <Frame section="model" title="How far results break down" scale={1.25} subtitle="Standard outputs of a run">
+    <Frame section="backup" title="How results break down" scale={1.25} subtitle="Standard outputs, and Python for the rest">
       <div className={`${styles.cards} ${styles.cardsOpen}`} style={columns(4)}>
-        {breakdowns.map((group, index) => (
-          <Reveal key={group.title} step={index + 1} className={`${styles.card} ${styles.cardCompact}`}>
+        {breakdowns.map((group) => (
+          <div key={group.title} className={`${styles.card} ${styles.cardCompact}`}>
             <div className={styles.cardTitleRow}>
               <Badge icon={group.icon} />
               <h2>{group.title}</h2>
@@ -639,41 +776,14 @@ export function BreakdownsSlide() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         ))}
       </div>
     </Frame>
   );
 }
 
-// ---------- 4. The Nuffield Foundation grants ----------
-
-/** Icon tiles: a short title and at most one short line each. */
-function Tiles({ items, count }: { items: readonly TileItem[]; count: number }) {
-  return (
-    <div className={styles.tiles} style={columns(count)}>
-      {items.map((item) => (
-        <div key={item.title} className={styles.tile}>
-          <item.icon stroke={1.6} aria-hidden="true" />
-          <div>
-            <p className={styles.tileTitle}>
-              {item.title}
-              {item.tag && (
-                <>
-                  {" "}
-                  <StatusTag tag={item.tag} />
-                </>
-              )}
-            </p>
-            {item.text && <p className={styles.tileText}>{item.text}</p>}
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ---------- 5. The Autumn Budget 2026 dashboard ----------
+// ---------- Backup: the Autumn Budget 2026 dashboard ----------
 
 function BudgetCard() {
   const address = new URL(sources.budgetDashboard.href);
@@ -711,30 +821,10 @@ function BudgetCard() {
   );
 }
 
-export function CalibrationDashboardSlide() {
-  return (
-    <Frame
-      section="model"
-      title="Calibration diagnostics"
-      scale={1.1}
-      fill
-      subtitle="In-sample fit for the certified 11 December 2026 build"
-    >
-      <div className={styles.dashCard}>
-        <div className={styles.dashBody}>
-          <h2 className={styles.figureTitle}>Microcosm UK 2024–25</h2>
-          <Tiles items={calibrationPages} count={2} />
-          <p className={styles.targetsFoot}>1,525 of 1,540 published fits are within 10% of target (99.0%).</p>
-        </div>
-      </div>
-    </Frame>
-  );
-}
-
 export function BudgetDashboardSlide() {
   return (
     <Frame
-      section="model"
+      section="backup"
       title="The Autumn Budget 2026 dashboard, by constituency"
       scale={1.1}
       fill
@@ -750,179 +840,46 @@ export function BudgetDashboardSlide() {
   );
 }
 
-// ---------- 11. RF's 2026 reports ----------
+// ---------- Backup: the seven Budget costings beside the OBR's ----------
 
-export function ReportsSlide() {
+const money = (value: number) => `${value < 0 ? "−" : ""}£${Math.abs(value).toLocaleString("en-GB")}m`;
+
+export function CostingsSlide() {
   return (
-    <Frame
-      section="uses"
-      title="The Resolution Foundation’s 2026 research we have read"
-      scale={1.02}
-      subtitle="Six pieces of 2026 work, and the modelling behind each"
-    >
+    <Frame section="backup" title="Our Autumn Budget 2026 costings beside official estimates" scale={1.02} subtitle="Effect on the public finances, by measure; a minus sign is a cost">
       <Table
-        template="1.15fr 0.7fr 2.2fr 2fr"
-        heads={["Report", "Date", "What it does", "Model use"]}
-        rows={rfReports.map((row) => ({
-          key: row.report,
+        dense
+        template="2fr 0.8fr 1fr 1fr 0.7fr 3.6fr"
+        heads={["", "Year", num("PolicyEngine"), num("Official"), num("Ratio"), "Main reason for the gap"]}
+        rows={budgetRows.map((row) => ({
+          key: row.measure,
           step: 1,
-          cells: [<RowLabel key="r" icon={row.icon}>{row.report}</RowLabel>, row.date, row.what, row.use],
+          cells: [
+            <RowLabel key="l" icon={row.icon}>{row.measure.replace(/[*†‡]$/, "")}</RowLabel>,
+            row.year,
+            num(<strong>{money(row.pe)}</strong>),
+            num(money(row.obr)),
+            num(`${Math.round((100 * row.pe) / row.obr)}%`),
+            <span key="r" className={styles.reasonCell}>{row.reason}</span>,
+          ],
         }))}
       />
-      <Foot>{rfReportsFoot}</Foot>
-    </Frame>
-  );
-}
-
-// ---------- 12. RF's projection method ----------
-
-export function MethodSlide() {
-  return (
-    <Frame
-      section="uses"
-      title="How the Resolution Foundation projects incomes, as we read it"
-      scale={1.12}
-      subtitle="From Living Standards Outlook 2026, Annex 1 (10 February 2026). Please correct us"
-    >
-      <Flow
-        steps={rfMethod.map((step) => ({ ...step, teal: step.owner.toLowerCase().includes("model") }))}
-        builds={[1, 2, 3, 4, 5]}
-        titleLines={1}
-      />
-      <div className={styles.ownerKey}>
-        <span>
-          <i className={styles.keyRf} /> RF’s own processing
-        </span>
-        <span>
-          <i className={styles.keyModel} /> The tax-benefit model RF uses (step 3 largely, per Annex 1)
-        </span>
-      </div>
-      <FootItems step={5} label="Not modelled by RF (Annex 1):" items={rfMethodFootItems} note="Nor sanctions in PolicyEngine" />
-    </Frame>
-  );
-}
-
-// ---------- 13 and 14. The mapping tables ----------
-
-/** Three columns by status, each a list of icon tiles. */
-function StatusColumns({ groups }: { groups: readonly StatusGroup[] }) {
-  return (
-    <div className={styles.statusCols}>
-      {groups.map((group, index) => (
-        <Reveal key={group.tag.label} step={index + 1} className={styles.statusCol}>
-          <StatusTag tag={group.tag} />
-          <Tiles items={group.items} count={1} />
-        </Reveal>
-      ))}
-    </div>
-  );
-}
-
-export function StepsSlide() {
-  return (
-    <Frame
-      section="uses"
-      title="Projecting incomes: each step in PolicyEngine today"
-      scale={1.08}
-      subtitle="RF’s steps as we read Annex 1, plus three of ours: VAT, Council Tax Support, RF’s own file"
-    >
-      <StatusColumns groups={stepsGroups} />
-      <Foot step={2} tone="caution">
-        <span className={styles.footItem}>
-          <IconAlertTriangle stroke={1.75} aria-hidden="true" />
-          {stepsCaution}
-        </span>
+      <Foot>
+        <span className={styles.footMuted}>{budgetLabel}</span>
       </Foot>
     </Frame>
   );
 }
 
-// ---------- 15. Billing me softly ----------
+// ---------- Backup: three UK models ----------
 
-export function EnergySlide() {
+export function CompareSlide() {
   return (
     <Frame
-      section="uses"
-      title="An RF proposal already modelled: the targeted energy bill discount"
-      scale={1.12}
-      subtitle="PolicyEngine’s dashboard of the Billing me softly proposal, 5 October 2026"
-    >
-      <div className={`${styles.cards} ${styles.cardsOpen}`} style={columns(2)}>
-        <Reveal step={1} className={`${styles.card} ${styles.cardCompact}`}>
-          <p className={styles.rowLabel}>The proposal (Resolution Foundation, 10 Aug 2026)</p>
-          <div className={styles.minis}>
-            {energy.proposal.map((item) => (
-              <Mini key={item.title} icon={item.icon} title={item.title} text={item.text} />
-            ))}
-          </div>
-        </Reveal>
-        <Reveal step={2} className={`${styles.card} ${styles.cardCompact}`}>
-          <p className={styles.rowLabel}>PolicyEngine’s run (5 Oct 2026)</p>
-          <div className={styles.minis}>
-            {energy.run.map((item) => (
-              <Mini key={item.title} icon={item.icon} title={item.title} text={item.text} />
-            ))}
-          </div>
-          <p className={styles.runLabel}>{energy.runLabel}</p>
-        </Reveal>
-      </div>
-      <Reveal step={2} className={styles.energyFoot}>
-        <div className={styles.linkPills}>
-          <a href={sources.energyDiscount.href} target="_blank" rel="noopener noreferrer" className={`${styles.linkPill} pointer-events-auto`} onClick={(event) => event.stopPropagation()}>
-            <IconExternalLink stroke={1.8} aria-hidden="true" />
-            Open the dashboard
-          </a>
-          <a href={sources.energyCode.href} target="_blank" rel="noopener noreferrer" className={`${styles.linkPill} pointer-events-auto`} onClick={(event) => event.stopPropagation()}>
-            <IconBrandGithub stroke={1.8} aria-hidden="true" />
-            Analysis code
-          </a>
-        </div>
-        <p className={styles.energyNote}>
-          <IconInfoCircle stroke={1.75} aria-hidden="true" />
-          {energy.foot}
-        </p>
-      </Reveal>
-    </Frame>
-  );
-}
-
-// ---------- 16 and 17. Comparison tables ----------
-
-function CompareTable({ rows }: { rows: CompareRow[] }) {
-  return (
-    <Table
-      dense
-      template="1.45fr 2.2fr 2fr 2.2fr"
-      heads={[
-        "",
-        compareHeads[0],
-        <span key="ippr" className={styles.correctHead}>
-          {compareHeads[1]}
-          <em>Please correct us</em>
-        </span>,
-        compareHeads[2],
-      ]}
-      rows={rows.map((row) => ({
-        key: row.label,
-        step: row.step,
-        cells: [
-          <RowLabel key="l" icon={row.icon}>{row.label}</RowLabel>,
-          row.cells[0],
-          <span key="i" className={row.cells[1] === notFound ? styles.notPublic : undefined}>{row.cells[1]}</span>,
-          row.cells[2],
-        ],
-      }))}
-    />
-  );
-}
-
-export function DataCompareSlide() {
-  return (
-    <Frame
-      section="compare"
-      title="PolicyEngine, the IPPR model and UKMOD"
-      scale={1.15}
-      subtitle="Six comparisons, including UKMOD’s April 2026 report. Please correct us on the IPPR model."
+      section="backup"
+      title="Three UK tax-benefit models"
+      scale={1.02}
+      subtitle="The IPPR column uses published sources, including RF’s own reports. Please correct us"
     >
       <div className={styles.cmp}>
         <span />
@@ -946,244 +903,5 @@ export function DataCompareSlide() {
         ))}
       </div>
     </Frame>
-  );
-}
-
-export function RulesCompareSlide() {
-  return (
-    <Frame
-      section="compare"
-      title="The rules engine and access: PolicyEngine, the IPPR model and UKMOD"
-      scale={0.86}
-      subtitle="UKMOD column from CeMPA’s 2026 country report and website; IPPR column from published descriptions, dated"
-    >
-      <CompareTable rows={rulesCompare} />
-    </Frame>
-  );
-}
-
-// ---------- 18. Calibration ----------
-
-export function CalibrationSlide() {
-  const { stats, fits, publishers, foot } = calibration;
-  const total = publishers.reduce((sum, row) => sum + row.count, 0);
-  const max = Math.max(...publishers.map((row) => row.count));
-  return (
-    <Frame
-      section="model"
-      title="Calibration: weights fitted to official statistics"
-      scale={1.1}
-      subtitle="In-sample fit for the certified 11 December 2026 build"
-    >
-      <div className={styles.calib}>
-        <Reveal step={1} className={styles.calibStats}>
-          {stats.map((stat, index) => (
-            <div key={stat.label}>
-              <p className={styles.statValue}>
-                {stat.value}
-              </p>
-              <p className={`${styles.statLabel} ${styles.statLabelIcon}`}>
-                <stat.icon stroke={1.75} aria-hidden="true" />
-                <span>
-                  {stat.label}
-                  {index === 1 && (
-                    <>
-                      {" "}
-                      <StatusTag tag={tags.inSample} />
-                    </>
-                  )}
-                </span>
-              </p>
-            </div>
-          ))}
-        </Reveal>
-        <Reveal step={2}>
-          <p className={styles.rowLabel}>Within 10% of target</p>
-          <div className={styles.beforeAfter} style={{ gridTemplateColumns: "1fr auto auto" }}>
-            {fits.map((row) => (
-              <Fragment key={row.label}>
-                <span className={styles.baLabel}>{row.label}</span>
-                <span className={styles.baBefore}>{row.count}</span>
-                <span className={styles.baAfter}>{row.share}</span>
-              </Fragment>
-            ))}
-          </div>
-        </Reveal>
-        <Reveal step={3}>
-          <p className={styles.rowLabel}>Targets by publisher ({total.toLocaleString("en-GB")})</p>
-          <div className={styles.bars}>
-            {publishers.map((row) => (
-              <Fragment key={row.name}>
-                <span className={styles.barName}>{row.name}</span>
-                <span className={styles.barTrack}>
-                  <span className={styles.barFill} style={{ width: `${(70 * row.count) / max}%` }} />
-                  <span className={styles.barCount}>{row.count}</span>
-                </span>
-              </Fragment>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-      <Foot step={3}>
-        {foot}
-        <br />
-        <span className={styles.footMuted}>{calibration.footNote}</span>
-      </Foot>
-    </Frame>
-  );
-}
-
-// ---------- 19. Autumn Budget 2026 against the OBR ----------
-
-
-// ---------- 20. What we do not claim ----------
-
-// ---------- 21. Routes in ----------
-
-// ---------- 22. Options ----------
-
-export function NuffieldSlide() {
-  return (
-    <Frame
-      section="intro"
-      title="Our Nuffield Foundation work"
-      scale={1.1}
-      subtitle="Two grants: the areas each covers, and what exists today"
-    >
-      <div className={styles.grantCols}>
-        {grantTiles.map((grant) => (
-          <div key={grant.grant} className={styles.grantCol}>
-            <p className={`${styles.rowLabel} ${styles.footItem}`}>
-              <IconAward stroke={1.75} aria-hidden="true" />
-              {grant.grant} · {grant.meta}
-            </p>
-            <h2 className={styles.grantName}>“{grant.name}”</h2>
-            <Tiles items={grant.tiles} count={1} />
-          </div>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
-export function OptionsSlide() {
-  return (
-    <Frame
-      section="uses"
-      title="Three ways to work together"
-      scale={1.15}
-      subtitle="For discussion; they can be combined"
-    >
-      <div className={`${styles.cards} ${styles.cardsBoxed}`} style={columns(3)}>
-        {options.map((item, index) => (
-          <Reveal key={item.title} step={index + 1} ghost className={`${styles.card} ${styles.cardCompact}`}>
-            <div className={styles.cardTitleRow}>
-              <Badge icon={item.icon} size="large" />
-              <h2>{item.title}</h2>
-            </div>
-            <dl className={`${styles.pairs} ${styles.pairsStacked}`}>
-              {item.rows.map((row) => (
-                <div key={row.label}>
-                  <dt>{row.label}</dt>
-                  <dd>{row.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
-        ))}
-      </div>
-    </Frame>
-  );
-}
-
-export function OffersSlide() {
-  return (
-    <Frame section="uses" title="What PolicyEngine can bring" scale={1.3} subtitle="Whichever way RF chooses">
-      <div className={styles.offerGroups}>
-        <section>
-          <StatusTag tag={{ label: "Available now", tone: "built" }} />
-          <Tiles items={offersNow} count={4} />
-        </section>
-        <section>
-          <StatusTag tag={{ label: "To scope with RF", tone: "caution" }} />
-          <Tiles items={offersScoped} count={4} />
-        </section>
-      </div>
-    </Frame>
-  );
-}
-
-export function AdaptSlide() {
-  return (
-    <Frame
-      section="uses"
-      title="Adapting PolicyEngine to RF’s projections"
-      scale={1.1}
-      subtitle="What is ready, what we could work on together, and what could stay with RF"
-    >
-      <StatusColumns groups={adaptGroups} />
-    </Frame>
-  );
-}
-
-// ---------- 23. A possible pilot ----------
-
-export function PilotSlide() {
-  return (
-    <Frame
-      section="uses"
-      title="A suggested pilot project, together"
-      scale={1.15}
-      subtitle="Reproduce one RF chart in PolicyEngine and investigate the differences; scope and timing to agree"
-    >
-      <Flow steps={pilotFlow} />
-      <div className={styles.pilotRoles}>
-        <Tiles items={pilotRoles} count={3} />
-      </div>
-    </Frame>
-  );
-}
-
-// ---------- 24. Questions ----------
-
-export function QuestionsSlide() {
-  return (
-    <Frame section="next" title="Questions for discussion" scale={1.05} subtitle="Where we need RF’s view">
-      <ol className={styles.questions}>
-        {questions.map((question, index) => (
-          <li key={question.text} className={styles.question}>
-            <Badge icon={question.icon} />
-            <span className={styles.questionNumber}>{index + 1}</span>
-            {question.text}
-          </li>
-        ))}
-      </ol>
-    </Frame>
-  );
-}
-
-// ---------- 25. Closing ----------
-
-export function ClosingSlide() {
-  return (
-    <Slide isEnd className={styles.deck}>
-      <h1 className={`${styles.closingTitle} font-display font-bold text-center`}>Thank you</h1>
-      <p className={`${styles.closingSubtitle} text-center text-white/85`}>Sources for every figure are in the speaker notes</p>
-      <div className={`${styles.closingContacts} grid w-full max-w-5xl grid-cols-2 self-center`}>
-        {closingLinks.map(({ label, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            onClick={(event) => event.stopPropagation()}
-            className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2 transition-colors last:col-span-2 last:justify-center hover:bg-white/20"
-          >
-            <Badge icon={href.startsWith("mailto:") ? IconMail : IconWorld} size="small" />
-            <span className="font-medium">{label}</span>
-          </a>
-        ))}
-      </div>
-    </Slide>
   );
 }
