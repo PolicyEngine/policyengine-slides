@@ -31,6 +31,7 @@ import { scottishGovernment2026Config } from "@/slideshows/scottish-government-2
 import { scottishGovernment202612Config } from "@/slideshows/scottish-government-2026-12/config";
 import { goodGrowthFoundation2026Config } from "@/slideshows/good-growth-foundation-2026/config";
 import { bist2026Config } from "@/slideshows/bist-2026/config";
+import { rf2026Config } from "@/slideshows/rf-2026/config";
 import { fpsBerlin2026Config } from "@/slideshows/fps-berlin-2026/config";
 import { autumnBudget2026Config } from "@/slideshows/autumn-budget-2026/config";
 import { prop40Webinar2026Config } from "@/slideshows/prop40-webinar-2026/config";
@@ -39,6 +40,7 @@ import { studentDebt2026Config } from "@/slideshows/student-debt-2026/config";
 import { ncitWebinar2026Config } from "@/slideshows/ncit-webinar-2026/config";
 
 export const slideshows: SlideshowConfig[] = [
+  rf2026Config,
   ncitWebinar2026Config,
   scottishGovernment202612Config,
   fpsBerlin2026Config,
