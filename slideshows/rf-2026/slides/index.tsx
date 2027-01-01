@@ -840,7 +840,7 @@ export function BudgetDashboardSlide() {
   );
 }
 
-// ---------- Backup: the seven Budget costings beside the OBR's ----------
+// ---------- Backup: the seven Budget costings beside official estimates ----------
 
 const money = (value: number) => `${value < 0 ? "−" : ""}£${Math.abs(value).toLocaleString("en-GB")}m`;
 

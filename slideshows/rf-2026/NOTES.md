@@ -1,6 +1,6 @@
 # Presenter notes: PolicyEngine UK, for the Resolution Foundation
 
-4 January 2027, 9:45 to 10:30 ET (14:45 to 15:30 UK). Ten slides, then
+4 January 2027, 45 minutes. Ten slides, then
 "Thank you", then six backup slides. The ten slides take about 13 minutes,
 which leaves about 30 for discussion and next steps.
 
@@ -68,8 +68,8 @@ carry top incomes or capital gains.
 
 "On the left, totals we fit to, so a close match is expected. On the right, a
 check we don't fit to. Relative poverty after housing costs comes out at
-19.6%, which is also DWP's rate. But our median income is 5% high, so our
-poverty line is higher too. On DWP's own line we're about three points lower."
+19.6%, which is also DWP's rate. But our median income after housing costs is
+5.7% higher than DWP's, so our poverty line is higher too. On DWP's own line we're about three points lower."
 
 On DWP's fixed line we have 16.7% against 19.6% after housing costs, and 12.4%
 against 15.9% before. We have yet to establish the full cause. The evidence so far points to the weights. In October we ran the survey's own households at the survey's
@@ -108,13 +108,13 @@ IPPR model's.
   24% on reported receipt and 26% on modelled receipt.
 - Some families that pass only one test would get the discount either way,
   because they receive a qualifying benefit. Leaving them out gives 296,000
-  couples with children and 878,000 pensioner families. The report doesn't
+  working-age couples with children and 878,000 pensioner families. The report doesn't
   publish those two figures.
 - We use annual income. The report's scheme would look at the last three months.
 - Pensioner families: the Enhanced FRS, our earlier data file, gives 824,000. It has fewer
   homes with more than one family, 9% against 21%, which points to household
   composition. We haven't tested that against RF's data.
-- Couples with children: we find fewer that pass the household test, 1.4
+- Working-age couples with children: we find fewer that pass the household test, 1.4
   million against 1.8 million, but more of those fail the individual test.
 - The run is from 5 October 2026. We haven't rerun it on the December build.
 
@@ -197,10 +197,10 @@ there to measure how long it takes.
 **Why is your poverty rate different from HBAI's?**
 After housing costs the overall relative rate is the same, 19.6%. Ours is higher for children
 (28.9% against 27.4%) and for pensioners (15.0% against 13.9%), and lower for
-other adults (17.7% against 18.6%). That match has two parts. Our fitted
-weights put fewer people on low incomes, which lowers poverty on any fixed
-line. They also raise the median, which raises our relative line. On DWP's
-fixed line our rate is 16.7% against 19.6%. Both sets of figures start from
+other adults (17.7% against 18.6%). We find fewer people below DWP's fixed
+line: 16.7% against 19.6%. Our higher median raises our relative line, which
+offsets that. The evidence points to the fitted weights, but we haven't
+established the full cause. Both sets of figures start from
 the same survey. DWP weights it to population totals; we also weight it to tax
 and benefit totals. Work to bring the two closer is public, in
 [microcosm#1710](https://github.com/PolicyEngine/microcosm/issues/1710).

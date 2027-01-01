@@ -364,7 +364,7 @@ export const replication = [
   { icon: IconChartBar, label: "Bottom four income deciles: households passing the individual test", rf: "75%", pe: "71%" },
   { icon: IconChartBar, label: "Bottom four income deciles: households passing the household test", rf: "78%", pe: "72%" },
   { icon: IconCoins, label: "£2bn shared among households passing the individual test, average", rf: "£175", pe: "£185" },
-  { icon: IconUsersGroup, label: "Couples with children passing only the household test", rf: "490,000", pe: "588,000" },
+  { icon: IconUsersGroup, label: "Working-age couples with children passing only the household test", rf: "490,000", pe: "588,000" },
   { icon: IconUserCheck, label: "Pensioner families passing only the individual test", rf: "780,000", pe: "930,000" },
 ];
 export const replicationFoot =
@@ -648,7 +648,7 @@ export const budgetViews = [
   { label: "Household calculator", query: "?tab=household" },
 ];
 
-// ---------- Backup: the seven Budget costings beside the OBR's ----------
+// ---------- Backup: the seven Budget costings beside official estimates ----------
 // "budgetBriefing", 31 October 2026, £m.
 export const budgetRows = [
   {
